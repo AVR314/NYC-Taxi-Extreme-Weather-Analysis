@@ -476,8 +476,13 @@ def build_spec(dataset: str, year: int | None, month: int | None) -> ValidationS
     raise ValueError(f"Unsupported dataset: {dataset}")
 
 
+def read_zone_lookup_csv(path: Path) -> pd.DataFrame:
+    """Read TLC zone categories while treating only empty CSV fields as missing."""
+    return pd.read_csv(path, keep_default_na=False, na_values=[""])
+
+
 def validate_zone_lookup(path: Path, result: dict[str, Any]) -> None:
-    frame = pd.read_csv(path)
+    frame = read_zone_lookup_csv(path)
     result["row_count"] = int(len(frame))
     result["columns"] = frame.columns.tolist()
     result["schema"] = {column: str(dtype) for column, dtype in frame.dtypes.items()}

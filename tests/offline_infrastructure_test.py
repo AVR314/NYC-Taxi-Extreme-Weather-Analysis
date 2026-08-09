@@ -128,6 +128,49 @@ class ZoneLookupTests(unittest.TestCase):
     def test_valid_lookup_passes(self):
         self.assertEqual(self.validate_frame(make_zone_frame())["validation_status"], "passed")
 
+    def test_literal_categories_are_preserved_and_empty_field_is_missing(self):
+        frame = pd.DataFrame(
+            [
+                {
+                    "LocationID": 264,
+                    "Borough": "Unknown",
+                    "Zone": "N/A",
+                    "service_zone": "N/A",
+                },
+                {
+                    "LocationID": 265,
+                    "Borough": "N/A",
+                    "Zone": "Outside of NYC",
+                    "service_zone": "N/A",
+                },
+                {
+                    "LocationID": 266,
+                    "Borough": "Queens",
+                    "Zone": None,
+                    "service_zone": "Boro Zone",
+                },
+            ]
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "taxi_zone_lookup.csv"
+            frame.to_csv(path, index=False)
+            parsed = VALIDATE.read_zone_lookup_csv(path)
+            result = VALIDATE.new_result()
+            VALIDATE.validate_zone_lookup(path, result)
+            result = finish(result)
+
+        self.assertEqual(parsed.loc[0, "Borough"], "Unknown")
+        self.assertEqual(parsed.loc[0, "Zone"], "N/A")
+        self.assertEqual(parsed.loc[0, "service_zone"], "N/A")
+        self.assertEqual(parsed.loc[1, "Borough"], "N/A")
+        self.assertEqual(parsed.loc[1, "Zone"], "Outside of NYC")
+        self.assertEqual(parsed.loc[1, "service_zone"], "N/A")
+        self.assertTrue(pd.isna(parsed.loc[2, "Zone"]))
+        self.assertEqual(
+            result["checks"]["missing_values"]["details"],
+            {"LocationID": 0, "Borough": 0, "Zone": 1, "service_zone": 0},
+        )
+
     def test_duplicate_location_id_fails(self):
         self.assertEqual(
             self.validate_frame(make_zone_frame((1, 1, 2)))["validation_status"],
