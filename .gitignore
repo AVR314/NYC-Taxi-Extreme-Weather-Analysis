@@ -1,0 +1,56 @@
+# Course reference material (not part of the NYC taxi project)
+/course_reference/
+
+# Local presentation and reference PDFs
+/פרזנטציה.pdf
+/פרזנטציה.pptx
+/הוראות פרויקט סוף תאוריה סטטיסטית (1).pdf
+/דוגמא לעבודת סוף טובה.pdf
+
+# Python bytecode, caches, and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+.jupyter_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Reproducible generated outputs
+/figures/
+/results/
+/output/
+/outputs/
+/processed_data/
+/generated/
+
+# Large raw data and archives (pending final data strategy)
+/raw_data/
+/data/raw/
+*.parquet
+*.feather
+*.arrow
+*.zip
+*.gz
+
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
