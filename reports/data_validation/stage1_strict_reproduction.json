@@ -1,0 +1,138 @@
+{
+  "daily_output": {
+    "file_size_bytes": 2160,
+    "path": "C:/Users/avish/Desktop/Statistical_Theory_Final_Project/data/processed/taxi_daily_stage1_strict_2024.parquet",
+    "row_count": 366,
+    "sha256": "a0dedeeae15542ea48bc921a936f0b335ae955c3ea8f8c4e120ccec9e2ca8afb"
+  },
+  "deduplication_applied": false,
+  "expected_total": 39119562,
+  "month_by_source_file": [
+    {
+      "retained_rows": 2826816,
+      "source_month": "01"
+    },
+    {
+      "retained_rows": 2856552,
+      "source_month": "02"
+    },
+    {
+      "retained_rows": 3386644,
+      "source_month": "03"
+    },
+    {
+      "retained_rows": 3361741,
+      "source_month": "04"
+    },
+    {
+      "retained_rows": 3564134,
+      "source_month": "05"
+    },
+    {
+      "retained_rows": 3377823,
+      "source_month": "06"
+    },
+    {
+      "retained_rows": 2931229,
+      "source_month": "07"
+    },
+    {
+      "retained_rows": 2826075,
+      "source_month": "08"
+    },
+    {
+      "retained_rows": 3432624,
+      "source_month": "09"
+    },
+    {
+      "retained_rows": 3625994,
+      "source_month": "10"
+    },
+    {
+      "retained_rows": 3462344,
+      "source_month": "11"
+    },
+    {
+      "retained_rows": 3467586,
+      "source_month": "12"
+    }
+  ],
+  "observed_total": 39119562,
+  "original_rule_order_preserved": true,
+  "pipeline_version": "1.0.0",
+  "purpose": "Stage-1 strict demand robustness reproduction only",
+  "sequential_attrition": [
+    {
+      "cumulative_retention_percent": 99.99986397770012,
+      "rows_failing_at_stage": 56,
+      "rows_remaining": 41169664,
+      "rule": "pickup_in_2024",
+      "stage_retention_percent": 99.99986397770012,
+      "starting_rows": 41169720
+    },
+    {
+      "cumulative_retention_percent": 99.99986397770012,
+      "rows_failing_at_stage": 0,
+      "rows_remaining": 41169664,
+      "rule": "dropoff_in_original_boundary",
+      "stage_retention_percent": 100.0,
+      "starting_rows": 41169664
+    },
+    {
+      "cumulative_retention_percent": 99.96704859785298,
+      "rows_failing_at_stage": 13510,
+      "rows_remaining": 41156154,
+      "rule": "dropoff_after_pickup",
+      "stage_retention_percent": 99.96718457551657,
+      "starting_rows": 41169664
+    },
+    {
+      "cumulative_retention_percent": 98.72004716087454,
+      "rows_failing_at_stage": 513387,
+      "rows_remaining": 40642767,
+      "rule": "duration_1_180_min",
+      "stage_retention_percent": 98.75258752311987,
+      "starting_rows": 41156154
+    },
+    {
+      "cumulative_retention_percent": 97.49207427206208,
+      "rows_failing_at_stage": 505553,
+      "rows_remaining": 40137214,
+      "rule": "distance_0_1_100_miles",
+      "stage_retention_percent": 98.7561058527339,
+      "starting_rows": 40642767
+    },
+    {
+      "cumulative_retention_percent": 96.23389228782708,
+      "rows_failing_at_stage": 517990,
+      "rows_remaining": 39619224,
+      "rule": "total_amount_0_01_500",
+      "stage_retention_percent": 98.70945203122469,
+      "starting_rows": 40137214
+    },
+    {
+      "cumulative_retention_percent": 95.94795883965206,
+      "rows_failing_at_stage": 117718,
+      "rows_remaining": 39501506,
+      "rule": "fare_amount_0_500",
+      "stage_retention_percent": 99.7028765631553,
+      "starting_rows": 39619224
+    },
+    {
+      "cumulative_retention_percent": 95.94778395383791,
+      "rows_failing_at_stage": 72,
+      "rows_remaining": 39501434,
+      "rule": "tip_amount_0_200",
+      "stage_retention_percent": 99.99981772846837,
+      "starting_rows": 39501506
+    },
+    {
+      "cumulative_retention_percent": 95.02022845916854,
+      "rows_failing_at_stage": 381872,
+      "rows_remaining": 39119562,
+      "rule": "passenger_missing_or_1_8",
+      "stage_retention_percent": 99.03327053898853,
+      "starting_rows": 39501434
+    }
+  ]
+}

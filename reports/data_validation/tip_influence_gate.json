@@ -1,0 +1,931 @@
+{
+  "automatic_materiality_decision_made": false,
+  "candidate_definition": {
+    "fare_requirement": "finite and > 0",
+    "payment_type": 1,
+    "tip_requirement": "finite and >= 0",
+    "trip_tip_pct_formula": "100 * tip_amount / fare_amount"
+  },
+  "daily_candidate_output_column": "avg_tip_pct_card_candidate",
+  "daily_estimand_correlations": {
+    "arithmetic_mean__median": 0.19814615584633968,
+    "arithmetic_mean__ratio_of_sums": 0.19105572533626583,
+    "ratio_of_sums__median": 0.7912838448931224
+  },
+  "daily_estimand_descriptions": {
+    "arithmetic_mean_trip_percentages": {
+      "count": 366,
+      "maximum": 89.47317900727461,
+      "mean": 26.188099664793686,
+      "median": 25.13227078170029,
+      "minimum": 23.49561932204866,
+      "standard_deviation_sample": 4.51183715833006
+    },
+    "median_trip_percentage": {
+      "count": 366,
+      "maximum": 27.476635514018692,
+      "mean": 25.779810505167937,
+      "median": 25.88235294117647,
+      "minimum": 24.705882352941178,
+      "standard_deviation_sample": 0.4182755197157603
+    },
+    "ratio_of_sums": {
+      "count": 366,
+      "maximum": 23.623767282576605,
+      "mean": 21.910226809868846,
+      "median": 21.992829446047008,
+      "minimum": 20.4759054448482,
+      "standard_deviation_sample": 0.5507664995316198
+    }
+  },
+  "daily_extreme_ratio_influence": {
+    "100": {
+      "absolute_change_percentage_points": {
+        "maximum": 64.08951486324277,
+        "median": 0.48150466841202366,
+        "p95": 7.3538091745923495,
+        "p99": 17.231868680448045
+      },
+      "affected_days": 366,
+      "largest_daily_influences": [
+        {
+          "above_threshold_fraction": 0.0016762842859473974,
+          "above_threshold_rows": 113,
+          "absolute_change_percentage_points": 64.08951486324277,
+          "date": "2024-01-29",
+          "eligible_rows": 67411,
+          "mean_all": 89.47317900727461,
+          "mean_omitting_above_threshold": 25.383664144031837,
+          "relative_change_percent": 71.62986223841669
+        },
+        {
+          "above_threshold_fraction": 0.002315000884201727,
+          "above_threshold_rows": 144,
+          "absolute_change_percentage_points": 21.45233132052172,
+          "date": "2024-11-29",
+          "eligible_rows": 62203,
+          "mean_all": 46.678042465295256,
+          "mean_omitting_above_threshold": 25.225711144773538,
+          "relative_change_percent": 45.95807833302211
+        },
+        {
+          "above_threshold_fraction": 0.001506163379090753,
+          "above_threshold_rows": 114,
+          "absolute_change_percentage_points": 20.156833137043982,
+          "date": "2024-04-15",
+          "eligible_rows": 75689,
+          "mean_all": 45.08104680893915,
+          "mean_omitting_above_threshold": 24.924213671895167,
+          "relative_change_percent": 44.71243363640587
+        },
+        {
+          "above_threshold_fraction": 0.0015584415584415584,
+          "above_threshold_rows": 123,
+          "absolute_change_percentage_points": 18.148208288550713,
+          "date": "2024-09-16",
+          "eligible_rows": 78925,
+          "mean_all": 42.77127495563876,
+          "mean_omitting_above_threshold": 24.623066667088047,
+          "relative_change_percent": 42.43083309387798
+        },
+        {
+          "above_threshold_fraction": 0.0013972671382041744,
+          "above_threshold_rows": 145,
+          "absolute_change_percentage_points": 16.738455045315792,
+          "date": "2024-11-16",
+          "eligible_rows": 103774,
+          "mean_all": 40.350968271697226,
+          "mean_omitting_above_threshold": 23.612513226381434,
+          "relative_change_percent": 41.48216452356212
+        },
+        {
+          "above_threshold_fraction": 0.0016647647177284017,
+          "above_threshold_rows": 124,
+          "absolute_change_percentage_points": 16.407497496510697,
+          "date": "2024-07-26",
+          "eligible_rows": 74485,
+          "mean_all": 40.54418183203591,
+          "mean_omitting_above_threshold": 24.136684335525214,
+          "relative_change_percent": 40.46819236477067
+        },
+        {
+          "above_threshold_fraction": 0.0013432667343944013,
+          "above_threshold_rows": 119,
+          "absolute_change_percentage_points": 16.115678919806683,
+          "date": "2024-01-25",
+          "eligible_rows": 88590,
+          "mean_all": 41.34135032021539,
+          "mean_omitting_above_threshold": 25.225671400408707,
+          "relative_change_percent": 38.98198485289031
+        },
+        {
+          "above_threshold_fraction": 0.0012658458400116566,
+          "above_threshold_rows": 139,
+          "absolute_change_percentage_points": 14.05193260340095,
+          "date": "2024-11-14",
+          "eligible_rows": 109808,
+          "mean_all": 38.671415838348715,
+          "mean_omitting_above_threshold": 24.619483234947765,
+          "relative_change_percent": 36.336742006395006
+        },
+        {
+          "above_threshold_fraction": 0.0013791660325673414,
+          "above_threshold_rows": 145,
+          "absolute_change_percentage_points": 11.951742859866918,
+          "date": "2024-05-16",
+          "eligible_rows": 105136,
+          "mean_all": 36.603431684026035,
+          "mean_omitting_above_threshold": 24.651688824159116,
+          "relative_change_percent": 32.65197362651309
+        },
+        {
+          "above_threshold_fraction": 0.0014845266643827796,
+          "above_threshold_rows": 130,
+          "absolute_change_percentage_points": 10.939431849729402,
+          "date": "2024-02-27",
+          "eligible_rows": 87570,
+          "mean_all": 36.38760779927123,
+          "mean_omitting_above_threshold": 25.448175949541827,
+          "relative_change_percent": 30.063619213650252
+        }
+      ],
+      "relative_change_percent": {
+        "maximum": 71.62986223841669,
+        "median": 1.9371458672492161,
+        "p95": 23.40570211277636,
+        "p99": 41.81419852317269
+      }
+    },
+    "1000": {
+      "absolute_change_percentage_points": {
+        "maximum": 63.79821480243493,
+        "median": 0.15776246370308833,
+        "p95": 7.031951165416477,
+        "p99": 17.016120524693726
+      },
+      "affected_days": 362,
+      "largest_daily_influences": [
+        {
+          "above_threshold_fraction": 0.0001038406194834671,
+          "above_threshold_rows": 7,
+          "absolute_change_percentage_points": 63.79821480243493,
+          "date": "2024-01-29",
+          "eligible_rows": 67411,
+          "mean_all": 89.47317900727461,
+          "mean_omitting_above_threshold": 25.674964204839686,
+          "relative_change_percent": 71.30428974391064
+        },
+        {
+          "above_threshold_fraction": 0.00012861116023342925,
+          "above_threshold_rows": 8,
+          "absolute_change_percentage_points": 21.038917925741035,
+          "date": "2024-11-29",
+          "eligible_rows": 62203,
+          "mean_all": 46.678042465295256,
+          "mean_omitting_above_threshold": 25.63912453955422,
+          "relative_change_percent": 45.072408384270396
+        },
+        {
+          "above_threshold_fraction": 3.963587839712508e-05,
+          "above_threshold_rows": 3,
+          "absolute_change_percentage_points": 19.881013972547972,
+          "date": "2024-04-15",
+          "eligible_rows": 75689,
+          "mean_all": 45.08104680893915,
+          "mean_omitting_above_threshold": 25.200032836391177,
+          "relative_change_percent": 44.10060408935702
+        },
+        {
+          "above_threshold_fraction": 7.602153943617358e-05,
+          "above_threshold_rows": 6,
+          "absolute_change_percentage_points": 17.86842408328332,
+          "date": "2024-09-16",
+          "eligible_rows": 78925,
+          "mean_all": 42.77127495563876,
+          "mean_omitting_above_threshold": 24.90285087235544,
+          "relative_change_percent": 41.776692656031365
+        },
+        {
+          "above_threshold_fraction": 6.74542756374429e-05,
+          "above_threshold_rows": 7,
+          "absolute_change_percentage_points": 16.47120513477582,
+          "date": "2024-11-16",
+          "eligible_rows": 103774,
+          "mean_all": 40.350968271697226,
+          "mean_omitting_above_threshold": 23.879763136921408,
+          "relative_change_percent": 40.819851022829035
+        },
+        {
+          "above_threshold_fraction": 0.00010740417533731624,
+          "above_threshold_rows": 8,
+          "absolute_change_percentage_points": 16.110709523907552,
+          "date": "2024-07-26",
+          "eligible_rows": 74485,
+          "mean_all": 40.54418183203591,
+          "mean_omitting_above_threshold": 24.43347230812836,
+          "relative_change_percent": 39.7361811138527
+        },
+        {
+          "above_threshold_fraction": 6.772773450728073e-05,
+          "above_threshold_rows": 6,
+          "absolute_change_percentage_points": 15.873199884213175,
+          "date": "2024-01-25",
+          "eligible_rows": 88590,
+          "mean_all": 41.34135032021539,
+          "mean_omitting_above_threshold": 25.468150436002215,
+          "relative_change_percent": 38.39545578764365
+        },
+        {
+          "above_threshold_fraction": 0.00010017485064840449,
+          "above_threshold_rows": 11,
+          "absolute_change_percentage_points": 13.814737104018935,
+          "date": "2024-11-14",
+          "eligible_rows": 109808,
+          "mean_all": 38.671415838348715,
+          "mean_omitting_above_threshold": 24.85667873432978,
+          "relative_change_percent": 35.72338070518607
+        },
+        {
+          "above_threshold_fraction": 0.00011413787855729722,
+          "above_threshold_rows": 12,
+          "absolute_change_percentage_points": 11.701379438622354,
+          "date": "2024-05-16",
+          "eligible_rows": 105136,
+          "mean_all": 36.603431684026035,
+          "mean_omitting_above_threshold": 24.90205224540368,
+          "relative_change_percent": 31.967984695076847
+        },
+        {
+          "above_threshold_fraction": 7.993605115907275e-05,
+          "above_threshold_rows": 7,
+          "absolute_change_percentage_points": 10.671347676187253,
+          "date": "2024-02-27",
+          "eligible_rows": 87570,
+          "mean_all": 36.38760779927123,
+          "mean_omitting_above_threshold": 25.716260123083977,
+          "relative_change_percent": 29.326873409911208
+        }
+      ],
+      "relative_change_percent": {
+        "maximum": 71.30428974391064,
+        "median": 0.633954879659854,
+        "p95": 22.378070114270912,
+        "p99": 41.19301925977793
+      }
+    },
+    "200": {
+      "absolute_change_percentage_points": {
+        "maximum": 63.969518521113656,
+        "median": 0.34707682656387817,
+        "p95": 7.217424518264401,
+        "p99": 17.1251054398217
+      },
+      "affected_days": 366,
+      "largest_daily_influences": [
+        {
+          "above_threshold_fraction": 0.0005637062200531071,
+          "above_threshold_rows": 38,
+          "absolute_change_percentage_points": 63.969518521113656,
+          "date": "2024-01-29",
+          "eligible_rows": 67411,
+          "mean_all": 89.47317900727461,
+          "mean_omitting_above_threshold": 25.503660486160957,
+          "relative_change_percent": 71.49574792230487
+        },
+        {
+          "above_threshold_fraction": 0.0007234377763130395,
+          "above_threshold_rows": 45,
+          "absolute_change_percentage_points": 21.280004408284913,
+          "date": "2024-11-29",
+          "eligible_rows": 62203,
+          "mean_all": 46.678042465295256,
+          "mean_omitting_above_threshold": 25.398038057010343,
+          "relative_change_percent": 45.58889637264978
+        },
+        {
+          "above_threshold_fraction": 0.00044920662183408423,
+          "above_threshold_rows": 34,
+          "absolute_change_percentage_points": 20.03503798949078,
+          "date": "2024-04-15",
+          "eligible_rows": 75689,
+          "mean_all": 45.08104680893915,
+          "mean_omitting_above_threshold": 25.046008819448367,
+          "relative_change_percent": 44.44226433871988
+        },
+        {
+          "above_threshold_fraction": 0.0005448210326259107,
+          "above_threshold_rows": 43,
+          "absolute_change_percentage_points": 18.029144675552278,
+          "date": "2024-09-16",
+          "eligible_rows": 78925,
+          "mean_all": 42.77127495563876,
+          "mean_omitting_above_threshold": 24.74213028008648,
+          "relative_change_percent": 42.15246025340987
+        },
+        {
+          "above_threshold_fraction": 0.00052999788000848,
+          "above_threshold_rows": 55,
+          "absolute_change_percentage_points": 16.638315082120567,
+          "date": "2024-11-16",
+          "eligible_rows": 103774,
+          "mean_all": 40.350968271697226,
+          "mean_omitting_above_threshold": 23.71265318957666,
+          "relative_change_percent": 41.23399213146251
+        },
+        {
+          "above_threshold_fraction": 0.0006041484862724038,
+          "above_threshold_rows": 45,
+          "absolute_change_percentage_points": 16.291537131558055,
+          "date": "2024-07-26",
+          "eligible_rows": 74485,
+          "mean_all": 40.54418183203591,
+          "mean_omitting_above_threshold": 24.252644700477855,
+          "relative_change_percent": 40.18218248687245
+        },
+        {
+          "above_threshold_fraction": 0.0005079580088046055,
+          "above_threshold_rows": 45,
+          "absolute_change_percentage_points": 16.022761919453437,
+          "date": "2024-01-25",
+          "eligible_rows": 88590,
+          "mean_all": 41.34135032021539,
+          "mean_omitting_above_threshold": 25.318588400761953,
+          "relative_change_percent": 38.757229251939826
+        },
+        {
+          "above_threshold_fraction": 0.0004644470348244208,
+          "above_threshold_rows": 51,
+          "absolute_change_percentage_points": 13.962111358367896,
+          "date": "2024-11-14",
+          "eligible_rows": 109808,
+          "mean_all": 38.671415838348715,
+          "mean_omitting_above_threshold": 24.70930447998082,
+          "relative_change_percent": 36.1044742109553
+        },
+        {
+          "above_threshold_fraction": 0.00048508598386851314,
+          "above_threshold_rows": 51,
+          "absolute_change_percentage_points": 11.850822764147143,
+          "date": "2024-05-16",
+          "eligible_rows": 105136,
+          "mean_all": 36.603431684026035,
+          "mean_omitting_above_threshold": 24.75260891987889,
+          "relative_change_percent": 32.37626151134599
+        },
+        {
+          "above_threshold_fraction": 0.0005481329222336417,
+          "above_threshold_rows": 48,
+          "absolute_change_percentage_points": 10.828161069844118,
+          "date": "2024-02-27",
+          "eligible_rows": 87570,
+          "mean_all": 36.38760779927123,
+          "mean_omitting_above_threshold": 25.559446729427112,
+          "relative_change_percent": 29.75782615217971
+        }
+      ],
+      "relative_change_percent": {
+        "maximum": 71.49574792230487,
+        "median": 1.3996181748732512,
+        "p95": 22.97391552895417,
+        "p99": 41.5554559741441
+      }
+    },
+    "50": {
+      "absolute_change_percentage_points": {
+        "maximum": 64.58908076975217,
+        "median": 0.9065025700755118,
+        "p95": 7.748759704588798,
+        "p99": 17.60784824164338
+      },
+      "affected_days": 366,
+      "largest_daily_influences": [
+        {
+          "above_threshold_fraction": 0.015917283529394314,
+          "above_threshold_rows": 1073,
+          "absolute_change_percentage_points": 64.58908076975217,
+          "date": "2024-01-29",
+          "eligible_rows": 67411,
+          "mean_all": 89.47317900727461,
+          "mean_omitting_above_threshold": 24.88409823752243,
+          "relative_change_percent": 72.188203757129
+        },
+        {
+          "above_threshold_fraction": 0.017796569297300772,
+          "above_threshold_rows": 1107,
+          "absolute_change_percentage_points": 22.016381351228937,
+          "date": "2024-11-29",
+          "eligible_rows": 62203,
+          "mean_all": 46.678042465295256,
+          "mean_omitting_above_threshold": 24.66166111406632,
+          "relative_change_percent": 47.16646240595444
+        },
+        {
+          "above_threshold_fraction": 0.014216068385102195,
+          "above_threshold_rows": 1076,
+          "absolute_change_percentage_points": 20.61756352805271,
+          "date": "2024-04-15",
+          "eligible_rows": 75689,
+          "mean_all": 45.08104680893915,
+          "mean_omitting_above_threshold": 24.46348328088644,
+          "relative_change_percent": 45.73443827831532
+        },
+        {
+          "above_threshold_fraction": 0.01367120684193855,
+          "above_threshold_rows": 1079,
+          "absolute_change_percentage_points": 18.58856038867136,
+          "date": "2024-09-16",
+          "eligible_rows": 78925,
+          "mean_all": 42.77127495563876,
+          "mean_omitting_above_threshold": 24.182714566967398,
+          "relative_change_percent": 43.46038411983493
+        },
+        {
+          "above_threshold_fraction": 0.010301231522346637,
+          "above_threshold_rows": 1069,
+          "absolute_change_percentage_points": 17.079772470166727,
+          "date": "2024-11-16",
+          "eligible_rows": 103774,
+          "mean_all": 40.350968271697226,
+          "mean_omitting_above_threshold": 23.2711958015305,
+          "relative_change_percent": 42.32803623239627
+        },
+        {
+          "above_threshold_fraction": 0.013774585487010807,
+          "above_threshold_rows": 1026,
+          "absolute_change_percentage_points": 16.860885432060282,
+          "date": "2024-07-26",
+          "eligible_rows": 74485,
+          "mean_all": 40.54418183203591,
+          "mean_omitting_above_threshold": 23.683296399975628,
+          "relative_change_percent": 41.58644883231479
+        },
+        {
+          "above_threshold_fraction": 0.014121232644768033,
+          "above_threshold_rows": 1251,
+          "absolute_change_percentage_points": 16.56813201121755,
+          "date": "2024-01-25",
+          "eligible_rows": 88590,
+          "mean_all": 41.34135032021539,
+          "mean_omitting_above_threshold": 24.77321830899784,
+          "relative_change_percent": 40.0764171534957
+        },
+        {
+          "above_threshold_fraction": 0.011775098353489728,
+          "above_threshold_rows": 1293,
+          "absolute_change_percentage_points": 14.42796046874593,
+          "date": "2024-11-14",
+          "eligible_rows": 109808,
+          "mean_all": 38.671415838348715,
+          "mean_omitting_above_threshold": 24.243455369602785,
+          "relative_change_percent": 37.30910843568951
+        },
+        {
+          "above_threshold_fraction": 0.012222264495510577,
+          "above_threshold_rows": 1285,
+          "absolute_change_percentage_points": 12.338821057893192,
+          "date": "2024-05-16",
+          "eligible_rows": 105136,
+          "mean_all": 36.603431684026035,
+          "mean_omitting_above_threshold": 24.264610626132843,
+          "relative_change_percent": 33.709465179129445
+        },
+        {
+          "above_threshold_fraction": 0.015530432796619847,
+          "above_threshold_rows": 1360,
+          "absolute_change_percentage_points": 11.428434401650208,
+          "date": "2024-02-27",
+          "eligible_rows": 87570,
+          "mean_all": 36.38760779927123,
+          "mean_omitting_above_threshold": 24.959173397621022,
+          "relative_change_percent": 31.40749033213196
+        }
+      ],
+      "relative_change_percent": {
+        "maximum": 72.188203757129,
+        "median": 3.6821988883541574,
+        "p95": 24.661783431996366,
+        "p99": 42.72435799299983
+      }
+    },
+    "500": {
+      "absolute_change_percentage_points": {
+        "maximum": 63.87151193811352,
+        "median": 0.23579117332192645,
+        "p95": 7.093450477397435,
+        "p99": 17.01210599265741
+      },
+      "affected_days": 366,
+      "largest_daily_influences": [
+        {
+          "above_threshold_fraction": 0.00022251561317885804,
+          "above_threshold_rows": 15,
+          "absolute_change_percentage_points": 63.87151193811352,
+          "date": "2024-01-29",
+          "eligible_rows": 67411,
+          "mean_all": 89.47317900727461,
+          "mean_omitting_above_threshold": 25.60166706916109,
+          "relative_change_percent": 71.3862105345787
+        },
+        {
+          "above_threshold_fraction": 0.00028937511052521585,
+          "above_threshold_rows": 18,
+          "absolute_change_percentage_points": 21.150125923140646,
+          "date": "2024-11-29",
+          "eligible_rows": 62203,
+          "mean_all": 46.678042465295256,
+          "mean_omitting_above_threshold": 25.52791654215461,
+          "relative_change_percent": 45.31065315959981
+        },
+        {
+          "above_threshold_fraction": 0.00011890763519137524,
+          "above_threshold_rows": 9,
+          "absolute_change_percentage_points": 19.9377161930211,
+          "date": "2024-04-15",
+          "eligible_rows": 75689,
+          "mean_all": 45.08104680893915,
+          "mean_omitting_above_threshold": 25.14333061591805,
+          "relative_change_percent": 44.22638249178286
+        },
+        {
+          "above_threshold_fraction": 0.00015204307887234716,
+          "above_threshold_rows": 12,
+          "absolute_change_percentage_points": 17.917477161659424,
+          "date": "2024-09-16",
+          "eligible_rows": 78925,
+          "mean_all": 42.77127495563876,
+          "mean_omitting_above_threshold": 24.853797793979336,
+          "relative_change_percent": 41.891379623925076
+        },
+        {
+          "above_threshold_fraction": 0.00014454487636594908,
+          "above_threshold_rows": 15,
+          "absolute_change_percentage_points": 16.524598440117813,
+          "date": "2024-11-16",
+          "eligible_rows": 103774,
+          "mean_all": 40.350968271697226,
+          "mean_omitting_above_threshold": 23.826369831579413,
+          "relative_change_percent": 40.9521732634813
+        },
+        {
+          "above_threshold_fraction": 0.0002148083506746325,
+          "above_threshold_rows": 16,
+          "absolute_change_percentage_points": 16.18271680209463,
+          "date": "2024-07-26",
+          "eligible_rows": 74485,
+          "mean_all": 40.54418183203591,
+          "mean_omitting_above_threshold": 24.36146502994128,
+          "relative_change_percent": 39.91378311476467
+        },
+        {
+          "above_threshold_fraction": 0.00013545546901456146,
+          "above_threshold_rows": 12,
+          "absolute_change_percentage_points": 15.91861501198165,
+          "date": "2024-01-25",
+          "eligible_rows": 88590,
+          "mean_all": 41.34135032021539,
+          "mean_omitting_above_threshold": 25.42273530823374,
+          "relative_change_percent": 38.50530978954902
+        },
+        {
+          "above_threshold_fraction": 0.0002094565059012094,
+          "above_threshold_rows": 23,
+          "absolute_change_percentage_points": 13.890604400403745,
+          "date": "2024-11-14",
+          "eligible_rows": 109808,
+          "mean_all": 38.671415838348715,
+          "mean_omitting_above_threshold": 24.78081143794497,
+          "relative_change_percent": 35.9195651342795
+        },
+        {
+          "above_threshold_fraction": 0.00021876426723481965,
+          "above_threshold_rows": 23,
+          "absolute_change_percentage_points": 11.77715569784656,
+          "date": "2024-05-16",
+          "eligible_rows": 105136,
+          "mean_all": 36.603431684026035,
+          "mean_omitting_above_threshold": 24.826275986179475,
+          "relative_change_percent": 32.175004244168136
+        },
+        {
+          "above_threshold_fraction": 0.0001256137946785429,
+          "above_threshold_rows": 11,
+          "absolute_change_percentage_points": 10.701849364270796,
+          "date": "2024-02-27",
+          "eligible_rows": 87570,
+          "mean_all": 36.38760779927123,
+          "mean_omitting_above_threshold": 25.685758435000434,
+          "relative_change_percent": 29.41069779389326
+        }
+      ],
+      "relative_change_percent": {
+        "maximum": 71.3862105345787,
+        "median": 0.9523948398472348,
+        "p95": 22.623012385518976,
+        "p99": 41.28089548963664
+      }
+    }
+  },
+  "fare_amount": {
+    "count_0_lt_fare_lt_0_5": 306,
+    "count_0_lt_fare_lt_1": 347,
+    "count_0_lt_fare_lt_2": 474,
+    "count_0_lt_fare_lt_5": 356306,
+    "eligible_rows": 30450777,
+    "fraction_0_lt_fare_lt_0_5": 1.0049004660866289e-05,
+    "fraction_0_lt_fare_lt_1": 1.1395439925884321e-05,
+    "fraction_0_lt_fare_lt_2": 1.5566105258988957e-05,
+    "fraction_0_lt_fare_lt_5": 0.011701047891158903,
+    "maximum": 2500.0,
+    "mean": 19.914863041792966,
+    "median": 13.5,
+    "minimum": 0.01,
+    "quantiles_percent": {
+      "0": 0.01,
+      "0.1": 3.7,
+      "1": 4.4,
+      "100": 2500.0,
+      "25": 9.3,
+      "5": 5.8,
+      "50": 13.5,
+      "75": 21.9,
+      "95": 70.0,
+      "99": 82.0,
+      "99.5": 94.0,
+      "99.9": 150.0,
+      "99.99": 299.0
+    }
+  },
+  "gate_version": "1.0.0",
+  "inference_run": false,
+  "input_specification_sha256": "47fe37bdbd47b529ce91072edf5f111bedaf4afbc8bd84458cf1814a3ca74cab",
+  "largest_absolute_daily_differences": {
+    "arithmetic_mean__vs__median": [
+      {
+        "absolute_difference": 63.0629225970182,
+        "date": "2024-01-29",
+        "left_value": 89.47317900727461,
+        "relative_difference_percent_vs_right": 238.78193993045727,
+        "right_value": 26.410256410256412
+      },
+      {
+        "absolute_difference": 20.30363488235687,
+        "date": "2024-11-29",
+        "left_value": 46.678042465295256,
+        "relative_difference_percent_vs_right": 76.98233531315904,
+        "right_value": 26.374407582938385
+      },
+      {
+        "absolute_difference": 18.948971337241034,
+        "date": "2024-04-15",
+        "left_value": 45.08104680893915,
+        "relative_difference_percent_vs_right": 72.51230908835917,
+        "right_value": 26.132075471698116
+      },
+      {
+        "absolute_difference": 16.888922014462285,
+        "date": "2024-09-16",
+        "left_value": 42.77127495563876,
+        "relative_difference_percent_vs_right": 65.25265323769518,
+        "right_value": 25.882352941176475
+      },
+      {
+        "absolute_difference": 15.220078219341207,
+        "date": "2024-11-16",
+        "left_value": 40.350968271697226,
+        "relative_difference_percent_vs_right": 60.5632279144619,
+        "right_value": 25.13089005235602
+      },
+      {
+        "absolute_difference": 15.09135032021539,
+        "date": "2024-01-25",
+        "left_value": 41.34135032021539,
+        "relative_difference_percent_vs_right": 57.4908583627253,
+        "right_value": 26.25
+      },
+      {
+        "absolute_difference": 14.829896117750195,
+        "date": "2024-07-26",
+        "left_value": 40.54418183203591,
+        "relative_difference_percent_vs_right": 57.6718182356952,
+        "right_value": 25.714285714285715
+      },
+      {
+        "absolute_difference": 12.919203448968187,
+        "date": "2024-11-14",
+        "left_value": 38.671415838348715,
+        "relative_difference_percent_vs_right": 50.16735359908609,
+        "right_value": 25.752212389380528
+      },
+      {
+        "absolute_difference": 10.741933625108473,
+        "date": "2024-05-16",
+        "left_value": 36.603431684026035,
+        "relative_difference_percent_vs_right": 41.53639360193382,
+        "right_value": 25.86149805891756
+      },
+      {
+        "absolute_difference": 9.941326807535692,
+        "date": "2024-02-27",
+        "left_value": 36.38760779927123,
+        "relative_difference_percent_vs_right": 37.590641990994335,
+        "right_value": 26.446280991735538
+      }
+    ],
+    "arithmetic_mean__vs__ratio_of_sums": [
+      {
+        "absolute_difference": 66.9255100238038,
+        "date": "2024-01-29",
+        "left_value": 89.47317900727461,
+        "relative_difference_percent_vs_right": 296.81786650702287,
+        "right_value": 22.547668983470814
+      },
+      {
+        "absolute_difference": 24.326318656518712,
+        "date": "2024-11-29",
+        "left_value": 46.678042465295256,
+        "relative_difference_percent_vs_right": 108.83419491326583,
+        "right_value": 22.351723808776544
+      },
+      {
+        "absolute_difference": 22.96313843901184,
+        "date": "2024-04-15",
+        "left_value": 45.08104680893915,
+        "relative_difference_percent_vs_right": 103.82147378019592,
+        "right_value": 22.11790836992731
+      },
+      {
+        "absolute_difference": 20.866057019546737,
+        "date": "2024-09-16",
+        "left_value": 42.77127495563876,
+        "relative_difference_percent_vs_right": 95.2561032737633,
+        "right_value": 21.905217936092022
+      },
+      {
+        "absolute_difference": 19.186274006080115,
+        "date": "2024-07-26",
+        "left_value": 40.54418183203591,
+        "relative_difference_percent_vs_right": 89.83217908059075,
+        "right_value": 21.357907825955795
+      },
+      {
+        "absolute_difference": 18.87081209225097,
+        "date": "2024-11-16",
+        "left_value": 40.350968271697226,
+        "relative_difference_percent_vs_right": 87.85230393393464,
+        "right_value": 21.480156179446258
+      },
+      {
+        "absolute_difference": 18.56578758850528,
+        "date": "2024-01-25",
+        "left_value": 41.34135032021539,
+        "relative_difference_percent_vs_right": 81.51626287879326,
+        "right_value": 22.77556273171011
+      },
+      {
+        "absolute_difference": 16.354682140895783,
+        "date": "2024-11-14",
+        "left_value": 38.671415838348715,
+        "relative_difference_percent_vs_right": 73.28438992289622,
+        "right_value": 22.316733697452932
+      },
+      {
+        "absolute_difference": 14.335416544603525,
+        "date": "2024-05-16",
+        "left_value": 36.603431684026035,
+        "relative_difference_percent_vs_right": 64.37671456053849,
+        "right_value": 22.26801513942251
+      },
+      {
+        "absolute_difference": 13.719046991562664,
+        "date": "2024-02-27",
+        "left_value": 36.38760779927123,
+        "relative_difference_percent_vs_right": 60.520149946605464,
+        "right_value": 22.668560807708566
+      }
+    ],
+    "ratio_of_sums__vs__median": [
+      {
+        "absolute_difference": 5.255111601902119,
+        "date": "2024-07-05",
+        "left_value": 20.67081432402381,
+        "relative_difference_percent_vs_right": 20.269716178765314,
+        "right_value": 25.925925925925927
+      },
+      {
+        "absolute_difference": 4.884749883364027,
+        "date": "2024-07-03",
+        "left_value": 21.0411760425619,
+        "relative_difference_percent_vs_right": 18.841178121546957,
+        "right_value": 25.925925925925927
+      },
+      {
+        "absolute_difference": 4.8690777464464965,
+        "date": "2024-08-26",
+        "left_value": 21.05684817947943,
+        "relative_difference_percent_vs_right": 18.780728450579343,
+        "right_value": 25.925925925925927
+      },
+      {
+        "absolute_difference": 4.793233765642093,
+        "date": "2024-07-04",
+        "left_value": 20.52322193056044,
+        "relative_difference_percent_vs_right": 18.933273374286266,
+        "right_value": 25.31645569620253
+      },
+      {
+        "absolute_difference": 4.749161635347782,
+        "date": "2024-08-16",
+        "left_value": 21.176764290578145,
+        "relative_difference_percent_vs_right": 18.318194879198586,
+        "right_value": 25.925925925925927
+      },
+      {
+        "absolute_difference": 4.675146423358157,
+        "date": "2024-11-28",
+        "left_value": 21.50906410295763,
+        "relative_difference_percent_vs_right": 17.854830561568843,
+        "right_value": 26.184210526315788
+      },
+      {
+        "absolute_difference": 4.663623365265103,
+        "date": "2024-08-12",
+        "left_value": 21.21872957591137,
+        "relative_difference_percent_vs_right": 18.018544820342438,
+        "right_value": 25.882352941176475
+      },
+      {
+        "absolute_difference": 4.658141298963098,
+        "date": "2024-07-01",
+        "left_value": 21.046084053149578,
+        "relative_difference_percent_vs_right": 18.122083957609863,
+        "right_value": 25.704225352112676
+      },
+      {
+        "absolute_difference": 4.652616991219951,
+        "date": "2024-07-02",
+        "left_value": 21.273308934705977,
+        "relative_difference_percent_vs_right": 17.945808394705523,
+        "right_value": 25.925925925925927
+      },
+      {
+        "absolute_difference": 4.6268463089397756,
+        "date": "2024-08-09",
+        "left_value": 21.299079616986152,
+        "relative_difference_percent_vs_right": 17.84640719162485,
+        "right_value": 25.925925925925927
+      }
+    ]
+  },
+  "pipeline_version": "1.0.0",
+  "prohibited_transformations_applied": [],
+  "status_reason": "The prespecified candidate estimand is conditional and no numeric definition of material domination was approved. The complete gate must receive human review before card-tip inference.",
+  "tip_gate_status": "requires_human_review",
+  "trip_tip_pct": {
+    "maximum": 4280000.0,
+    "mean": 26.192596883643226,
+    "median": 25.752212389380528,
+    "minimum": 0.0,
+    "quantiles_percent": {
+      "0": 0.0,
+      "0.1": 0.0,
+      "1": 0.0,
+      "100": 4280000.0,
+      "25": 19.886363636363633,
+      "5": 0.0,
+      "50": 25.752212389380528,
+      "75": 30.379746835443036,
+      "95": 40.20942408376963,
+      "99": 53.333333333333336,
+      "99.5": 63.291139240506325,
+      "99.9": 138.46153846153845,
+      "99.99": 795.2899393969865
+    }
+  },
+  "trip_tip_pct_exceedance": {
+    "100": {
+      "count": 50075,
+      "fraction": 0.0016444572169701942,
+      "percent": 0.16444572169701943
+    },
+    "1000": {
+      "count": 2077,
+      "fraction": 6.820844013274276e-05,
+      "percent": 0.006820844013274275
+    },
+    "200": {
+      "count": 16826,
+      "fraction": 0.0005525638968095954,
+      "percent": 0.055256389680959535
+    },
+    "50": {
+      "count": 410940,
+      "fraction": 0.0134952221416222,
+      "percent": 1.3495222141622198
+    },
+    "500": {
+      "count": 5505,
+      "fraction": 0.0001807835642420553,
+      "percent": 0.01807835642420553
+    }
+  }
+}

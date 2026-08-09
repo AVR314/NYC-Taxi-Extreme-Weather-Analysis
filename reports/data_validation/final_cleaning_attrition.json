@@ -1,0 +1,383 @@
+{
+  "daily_validation": {
+    "primary": {
+      "dates": 366,
+      "distinct_dates": 366,
+      "maximum_date": "2024-12-31",
+      "minimum_date": "2024-01-01",
+      "trip_sum": 41169660
+    },
+    "stage1_strict": {
+      "dates": 366,
+      "distinct_dates": 366,
+      "maximum_date": "2024-12-31",
+      "minimum_date": "2024-01-01",
+      "trip_sum": 39119562
+    }
+  },
+  "dataset": "NYC TLC Yellow Taxi 2024",
+  "general_sample": {
+    "cumulative_retention_percent": 99.99985426182155,
+    "deduplication_stage_retention_percent": 99.99999028410822,
+    "exact_duplicate_excess_rows": 4,
+    "in_year_pickup_rows": 41169664,
+    "out_of_year_pickup_failures": 56,
+    "pickup_year_stage_retention_percent": 99.99986397770012,
+    "raw_rows": 41169720,
+    "remaining_primary_demand_rows": 41169660
+  },
+  "input_integrity": {
+    "file_count": 12,
+    "files": [
+      {
+        "file_size_bytes": 49961641,
+        "parquet_metadata_rows": 2964624,
+        "path": "data/raw/taxi/yellow_tripdata_2024-01.parquet",
+        "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510"
+      },
+      {
+        "file_size_bytes": 50349284,
+        "parquet_metadata_rows": 3007526,
+        "path": "data/raw/taxi/yellow_tripdata_2024-02.parquet",
+        "sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20"
+      },
+      {
+        "file_size_bytes": 60078280,
+        "parquet_metadata_rows": 3582628,
+        "path": "data/raw/taxi/yellow_tripdata_2024-03.parquet",
+        "sha256": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823"
+      },
+      {
+        "file_size_bytes": 59133625,
+        "parquet_metadata_rows": 3514289,
+        "path": "data/raw/taxi/yellow_tripdata_2024-04.parquet",
+        "sha256": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89"
+      },
+      {
+        "file_size_bytes": 62553128,
+        "parquet_metadata_rows": 3723833,
+        "path": "data/raw/taxi/yellow_tripdata_2024-05.parquet",
+        "sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23"
+      },
+      {
+        "file_size_bytes": 59859922,
+        "parquet_metadata_rows": 3539193,
+        "path": "data/raw/taxi/yellow_tripdata_2024-06.parquet",
+        "sha256": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c"
+      },
+      {
+        "file_size_bytes": 52299432,
+        "parquet_metadata_rows": 3076903,
+        "path": "data/raw/taxi/yellow_tripdata_2024-07.parquet",
+        "sha256": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070"
+      },
+      {
+        "file_size_bytes": 51067350,
+        "parquet_metadata_rows": 2979183,
+        "path": "data/raw/taxi/yellow_tripdata_2024-08.parquet",
+        "sha256": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb"
+      },
+      {
+        "file_size_bytes": 61170186,
+        "parquet_metadata_rows": 3633030,
+        "path": "data/raw/taxi/yellow_tripdata_2024-09.parquet",
+        "sha256": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843"
+      },
+      {
+        "file_size_bytes": 64346071,
+        "parquet_metadata_rows": 3833771,
+        "path": "data/raw/taxi/yellow_tripdata_2024-10.parquet",
+        "sha256": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650"
+      },
+      {
+        "file_size_bytes": 60658709,
+        "parquet_metadata_rows": 3646369,
+        "path": "data/raw/taxi/yellow_tripdata_2024-11.parquet",
+        "sha256": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b"
+      },
+      {
+        "file_size_bytes": 61524085,
+        "parquet_metadata_rows": 3668371,
+        "path": "data/raw/taxi/yellow_tripdata_2024-12.parquet",
+        "sha256": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78"
+      }
+    ],
+    "specification_sha256": "47fe37bdbd47b529ce91072edf5f111bedaf4afbc8bd84458cf1814a3ca74cab",
+    "total_raw_bytes": 693001713,
+    "total_raw_rows": 41169720
+  },
+  "outcome_specific": {
+    "card_tip_candidate": {
+      "eligible_percent": 73.96412066555808,
+      "eligible_rows": 30450777,
+      "general_sample_rows": 41169660,
+      "marginal_negative_tip_rows": 186,
+      "marginal_nonpositive_fare_rows": 1347,
+      "missing_or_nonfinite_fare_or_tip": 0,
+      "negative_tip_failures_after_positive_fare": 0,
+      "nonpositive_fare_and_negative_tip_overlap": 186,
+      "nonpositive_fare_failures": 1347,
+      "not_card_rows": 10717536
+    },
+    "distance": {
+      "eligible_percent": 98.11046289913494,
+      "eligible_rows": 40391744,
+      "general_sample_rows": 41169660,
+      "lower_bound_failures": 776303,
+      "missing_or_nonfinite_failures": 0,
+      "upper_bound_failures": 1613
+    },
+    "duration": {
+      "eligible_percent": 99.90566596857977,
+      "eligible_rows": 41130823,
+      "general_sample_rows": 41169660,
+      "lower_bound_failures": 13510,
+      "missing_or_nonfinite_failures": 0,
+      "upper_bound_failures": 25327
+    },
+    "passenger_count": {
+      "eligible_percent": 89.08754165081761,
+      "eligible_rows": 36677038,
+      "general_sample_rows": 41169660,
+      "lower_bound_failures": 401354,
+      "missing_or_nonfinite_failures": 4091232,
+      "upper_bound_failures": 36
+    },
+    "total_amount": {
+      "eligible_percent": 98.505608256177,
+      "eligible_rows": 40554424,
+      "general_sample_rows": 41169660,
+      "lower_bound_failures": 614405,
+      "missing_or_nonfinite_failures": 0,
+      "upper_bound_failures": 831
+    }
+  },
+  "output_files": {
+    "primary_csv": {
+      "file_size_bytes": 96622,
+      "path": "C:/Users/avish/Desktop/Statistical_Theory_Final_Project/data/processed/taxi_daily_primary_2024.csv",
+      "sha256": "cb732324209722d1e4ced6674240e11ebf6338221ae481b7cb6b0ef5146d87ec"
+    },
+    "primary_parquet": {
+      "file_size_bytes": 40285,
+      "path": "C:/Users/avish/Desktop/Statistical_Theory_Final_Project/data/processed/taxi_daily_primary_2024.parquet",
+      "row_count": 366,
+      "sha256": "b2f4e6a0e42e0ad846f9e2aefda5dde3e577f0f5f8499f48267040ed5b9306b8"
+    },
+    "stage1_csv": {
+      "file_size_bytes": 6487,
+      "path": "C:/Users/avish/Desktop/Statistical_Theory_Final_Project/data/processed/taxi_daily_stage1_strict_2024.csv",
+      "sha256": "ccd7c542a3042dad390c533fcf58680482009d8a067c45f212e514a81b27c59a"
+    },
+    "stage1_parquet": {
+      "file_size_bytes": 2160,
+      "path": "C:/Users/avish/Desktop/Statistical_Theory_Final_Project/data/processed/taxi_daily_stage1_strict_2024.parquet",
+      "row_count": 366,
+      "sha256": "a0dedeeae15542ea48bc921a936f0b335ae955c3ea8f8c4e120ccec9e2ca8afb"
+    }
+  },
+  "overlaps_and_monthly": {
+    "failure_count_distribution": [
+      {
+        "failure_count": 0,
+        "row_count": 29856590
+      },
+      {
+        "failure_count": 1,
+        "row_count": 6334076
+      },
+      {
+        "failure_count": 2,
+        "row_count": 4631143
+      },
+      {
+        "failure_count": 3,
+        "row_count": 344330
+      },
+      {
+        "failure_count": 4,
+        "row_count": 3463
+      },
+      {
+        "failure_count": 5,
+        "row_count": 58
+      }
+    ],
+    "failure_count_summary": {
+      "exactly_0": 29856590,
+      "exactly_1": 6334076,
+      "exactly_2": 4631143,
+      "three_or_more": 347851
+    },
+    "marginal_failure_counts": {
+      "card_tip_failure": 10718883,
+      "distance_failure": 777916,
+      "duration_failure": 38837,
+      "passenger_failure": 4492622,
+      "total_amount_failure": 615236
+    },
+    "month_by_actual_pickup_month": [
+      {
+        "actual_pickup_month": "01",
+        "card_tip_eligible": 2318856,
+        "distance_eligible": 2904186,
+        "duration_eligible": 2961764,
+        "passenger_eligible": 2792989,
+        "payment_type_0_rows": 140162,
+        "primary_demand_rows": 2964617,
+        "total_amount_eligible": 2928635
+      },
+      {
+        "actual_pickup_month": "02",
+        "card_tip_eligible": 2341868,
+        "distance_eligible": 2939237,
+        "duration_eligible": 3004781,
+        "passenger_eligible": 2787824,
+        "payment_type_0_rows": 185610,
+        "primary_demand_rows": 3007532,
+        "total_amount_eligible": 2970960
+      },
+      {
+        "actual_pickup_month": "03",
+        "card_tip_eligible": 2596903,
+        "distance_eligible": 3495321,
+        "duration_eligible": 3579312,
+        "passenger_eligible": 3116046,
+        "payment_type_0_rows": 426190,
+        "primary_demand_rows": 3582611,
+        "total_amount_eligible": 3537818
+      },
+      {
+        "actual_pickup_month": "04",
+        "card_tip_eligible": 2555460,
+        "distance_eligible": 3468332,
+        "duration_eligible": 3510946,
+        "passenger_eligible": 3066124,
+        "payment_type_0_rows": 408576,
+        "primary_demand_rows": 3514295,
+        "total_amount_eligible": 3470078
+      },
+      {
+        "actual_pickup_month": "05",
+        "card_tip_eligible": 2727762,
+        "distance_eligible": 3673897,
+        "duration_eligible": 3720395,
+        "passenger_eligible": 3279426,
+        "payment_type_0_rows": 404666,
+        "primary_demand_rows": 3723843,
+        "total_amount_eligible": 3674412
+      },
+      {
+        "actual_pickup_month": "06",
+        "card_tip_eligible": 2570225,
+        "distance_eligible": 3486048,
+        "duration_eligible": 3535807,
+        "passenger_eligible": 3092549,
+        "payment_type_0_rows": 410781,
+        "primary_demand_rows": 3539170,
+        "total_amount_eligible": 3489989
+      },
+      {
+        "actual_pickup_month": "07",
+        "card_tip_eligible": 2252587,
+        "distance_eligible": 3028672,
+        "duration_eligible": 3073758,
+        "passenger_eligible": 2768789,
+        "payment_type_0_rows": 278989,
+        "primary_demand_rows": 3076875,
+        "total_amount_eligible": 3026086
+      },
+      {
+        "actual_pickup_month": "08",
+        "card_tip_eligible": 2176435,
+        "distance_eligible": 2921623,
+        "duration_eligible": 2976084,
+        "passenger_eligible": 2694255,
+        "payment_type_0_rows": 258667,
+        "primary_demand_rows": 2979192,
+        "total_amount_eligible": 2925739
+      },
+      {
+        "actual_pickup_month": "09",
+        "card_tip_eligible": 2604581,
+        "distance_eligible": 3551737,
+        "duration_eligible": 3629900,
+        "passenger_eligible": 3118943,
+        "payment_type_0_rows": 483731,
+        "primary_demand_rows": 3633025,
+        "total_amount_eligible": 3576406
+      },
+      {
+        "actual_pickup_month": "10",
+        "card_tip_eligible": 2854023,
+        "distance_eligible": 3752011,
+        "duration_eligible": 3830731,
+        "passenger_eligible": 3404108,
+        "payment_type_0_rows": 393895,
+        "primary_demand_rows": 3833778,
+        "total_amount_eligible": 3771867
+      },
+      {
+        "actual_pickup_month": "11",
+        "card_tip_eligible": 2718819,
+        "distance_eligible": 3577909,
+        "duration_eligible": 3642382,
+        "passenger_eligible": 3244325,
+        "payment_type_0_rows": 373674,
+        "primary_demand_rows": 3646372,
+        "total_amount_eligible": 3585264
+      },
+      {
+        "actual_pickup_month": "12",
+        "card_tip_eligible": 2733258,
+        "distance_eligible": 3592771,
+        "duration_eligible": 3664963,
+        "passenger_eligible": 3311660,
+        "payment_type_0_rows": 326291,
+        "primary_demand_rows": 3668350,
+        "total_amount_eligible": 3597170
+      }
+    ],
+    "overlap_note": "Marginal and pairwise counts overlap and must not be added as sequential attrition. Card-tip failure includes non-card rows.",
+    "pairwise_failure_overlaps": {
+      "distance_failure__and__card_tip_failure": 515066,
+      "distance_failure__and__passenger_failure": 291050,
+      "distance_failure__and__total_amount_failure": 54376,
+      "duration_failure__and__card_tip_failure": 17753,
+      "duration_failure__and__distance_failure": 11827,
+      "duration_failure__and__passenger_failure": 4636,
+      "duration_failure__and__total_amount_failure": 995,
+      "passenger_failure__and__card_tip_failure": 4171401,
+      "total_amount_failure__and__card_tip_failure": 615154,
+      "total_amount_failure__and__passenger_failure": 3233
+    }
+  },
+  "performance": {
+    "approximate_peak_temporary_disk_bytes_sampled": 274432,
+    "duckdb_memory_limit": "2GB",
+    "duckdb_threads": 1,
+    "full_annual_pandas_load_used": false,
+    "runtime_seconds": 481.33877059999213,
+    "temporary_storage": "Isolated OS temporary DuckDB database/spill directory removed after successful aggregation"
+  },
+  "pipeline_version": "1.0.0",
+  "safety": {
+    "full_trip_level_processed_copy_created": false,
+    "inferential_model_run": false,
+    "p_value_used_for_cleaning": false,
+    "raw_data_modified": false,
+    "weather_join_performed": false
+  },
+  "sensitivities": {
+    "annual_eligible_counts": {
+      "card_tip_signed_eligible": 30450777,
+      "demand_excluding_payment_type_0": 37078428,
+      "distance_all_positive_for_median": 40393357,
+      "distance_stage1_eligible": 40211685,
+      "duration_360_eligible": 41134149,
+      "duration_stage1_eligible": 40642765,
+      "total_amount_1000_eligible": 40555212,
+      "total_amount_signed_eligible": 41168591
+    }
+  }
+}
