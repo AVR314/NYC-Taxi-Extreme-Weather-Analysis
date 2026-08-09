@@ -1,0 +1,4 @@
+# Data acquisition and validation runtime (Python 3.12)
+pandas==3.0.1
+pyarrow==21.0.0
+duckdb==1.4.1
