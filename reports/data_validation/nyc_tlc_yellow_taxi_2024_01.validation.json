@@ -1,0 +1,408 @@
+{
+  "acquisition_metadata": {
+    "acquisition_file_size": 49961641,
+    "acquisition_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "byte_origin": "downloaded",
+    "content_type": "binary/octet-stream",
+    "documentation_url": "https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf",
+    "downloader_version": "2.0.0",
+    "http_etag": "\"d6ebae95a45f284994e283e2df97c06f-3\"",
+    "http_last_modified": "Thu, 21 Mar 2024 15:35:44 GMT",
+    "http_status": 200,
+    "requested_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+    "resolved_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+    "retrieval_timestamp": "2026-08-09T14:29:58.546431+00:00"
+  },
+  "checks": {
+    "datetime_ranges": {
+      "details": {
+        "dropoff_maximum": "2024-02-02T13:56:52",
+        "dropoff_minimum": "2002-12-31T23:05:41",
+        "invalid_dropoff": 0,
+        "invalid_pickup": 0,
+        "pickup_maximum": "2024-02-01T00:01:15",
+        "pickup_minimum": "2002-12-31T22:59:39"
+      },
+      "status": "passed"
+    },
+    "distance_diagnostics": {
+      "details": {
+        "diagnostic_threshold_miles": 100.0,
+        "interpretation": "The >100-mile threshold is diagnostic only and is not a cleaning rule.",
+        "maximum": 312722.3,
+        "minimum": 0,
+        "negative_count": 0,
+        "over_100_miles_count": 59,
+        "zero_count": 60371
+      },
+      "status": "warning"
+    },
+    "duplicate_detection": {
+      "details": {
+        "composite_key": {
+          "duplicate_groups": 0,
+          "excess_rows": 0,
+          "rows_participating": 0
+        },
+        "composite_key_columns": [
+          "tpep_pickup_datetime",
+          "tpep_dropoff_datetime",
+          "PULocationID",
+          "DOLocationID",
+          "trip_distance",
+          "fare_amount",
+          "total_amount"
+        ],
+        "cross_file_only": false,
+        "engine": "DuckDB exact out-of-core GROUP BY",
+        "full_row": {
+          "duplicate_groups": 0,
+          "excess_rows": 0,
+          "rows_participating": 0
+        },
+        "memory_limit": "1GB",
+        "threads": 2
+      },
+      "status": "passed"
+    },
+    "duration_diagnostics": {
+      "details": {
+        "interpretation": "Diagnostics only; no duration cleaning rule is applied.",
+        "maximum_seconds": 567324,
+        "minimum_seconds": -814,
+        "nonpositive_count": 870,
+        "over_24_hours_count": 16
+      },
+      "status": "warning"
+    },
+    "file_identity": {
+      "details": {
+        "byte_origin": "downloaded",
+        "current_file_size": 49961641,
+        "current_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+        "recorded_file_size": 49961641,
+        "recorded_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510"
+      },
+      "status": "passed"
+    },
+    "invalid_numerical_values": {
+      "details": {
+        "invalid_DOLocationID_format": 0,
+        "invalid_PULocationID_format": 0,
+        "negative_fare_amount": 37448,
+        "negative_passenger_count": 0,
+        "negative_tip_amount": 102,
+        "negative_total_amount": 35504,
+        "non_finite": {
+          "DOLocationID": 0,
+          "PULocationID": 0,
+          "fare_amount": 0,
+          "passenger_count": 0,
+          "payment_type": 0,
+          "tip_amount": 0,
+          "total_amount": 0,
+          "trip_distance": 0
+        },
+        "non_numeric_or_missing_type_conversion": {
+          "DOLocationID": 0,
+          "PULocationID": 0,
+          "fare_amount": 0,
+          "passenger_count": 0,
+          "payment_type": 0,
+          "tip_amount": 0,
+          "total_amount": 0,
+          "trip_distance": 0
+        },
+        "nonpositive_trip_distance": 60371,
+        "nonpositive_trip_duration": 870,
+        "trip_duration_over_24_hours": 16
+      },
+      "status": "warning"
+    },
+    "missing_values": {
+      "details": {
+        "Airport_fee": 140162,
+        "DOLocationID": 0,
+        "PULocationID": 0,
+        "RatecodeID": 140162,
+        "VendorID": 0,
+        "congestion_surcharge": 140162,
+        "extra": 0,
+        "fare_amount": 0,
+        "improvement_surcharge": 0,
+        "mta_tax": 0,
+        "passenger_count": 140162,
+        "payment_type": 0,
+        "store_and_fwd_flag": 140162,
+        "tip_amount": 0,
+        "tolls_amount": 0,
+        "total_amount": 0,
+        "tpep_dropoff_datetime": 0,
+        "tpep_pickup_datetime": 0,
+        "trip_distance": 0
+      },
+      "status": "passed"
+    },
+    "monetary_diagnostics": {
+      "details": {
+        "fare_amount": {
+          "absolute_value_over_1000_count": 7,
+          "diagnostic_absolute_threshold": 1000.0,
+          "maximum": 5000,
+          "minimum": -899,
+          "negative_count": 37448,
+          "zero_count": 893
+        },
+        "interpretation": "Diagnostics only; negative charges may represent reversals or corrections and are not automatically errors.",
+        "tip_amount": {
+          "absolute_value_over_1000_count": 0,
+          "diagnostic_absolute_threshold": 1000.0,
+          "maximum": 428,
+          "minimum": -80,
+          "negative_count": 102,
+          "zero_count": 710292
+        },
+        "total_amount": {
+          "absolute_value_over_1000_count": 7,
+          "diagnostic_absolute_threshold": 1000.0,
+          "maximum": 5000,
+          "minimum": -900,
+          "negative_count": 35504,
+          "zero_count": 416
+        }
+      },
+      "status": "warning"
+    },
+    "nominal_month_boundaries": {
+      "details": {
+        "dropoff": {
+          "before_analysis_year": 8,
+          "before_nominal_month": 8,
+          "beyond_expected_immediate_boundary": 1,
+          "exact_anomalous_dates": {
+            "2002-12-31": 2,
+            "2009-01-01": 1,
+            "2009-01-02": 2,
+            "2023-12-31": 3,
+            "2024-02-02": 1
+          },
+          "inside_nominal_month": 2964013,
+          "next_month_boundary_dropoffs": 602,
+          "nominal_month_pickups_dropping_off_just_after_month_end": 599
+        },
+        "dropoffs_after_immediately_following_month": 0,
+        "dropoffs_before_nominal_month": 8,
+        "dropoffs_in_immediately_following_month_cross_boundary_diagnostic": 603,
+        "interpretation": "Dropoffs on the first day after nominal month-end are separated from suspicious dates. All boundary counts are diagnostic and no records are automatically removed.",
+        "nominal_interval": "[2024-01-01T00:00:00, 2024-02-01T00:00:00)",
+        "pickup": {
+          "after_analysis_year": 0,
+          "before_analysis_year": 15,
+          "exact_out_of_month_dates": {
+            "2002-12-31": 2,
+            "2009-01-01": 3,
+            "2023-12-31": 10,
+            "2024-02-01": 3
+          },
+          "in_another_month_of_analysis_year": 3,
+          "inside_nominal_month": 2964606,
+          "outside_nominal_month_total": 18
+        },
+        "pickup_records_outside_nominal_month": 18
+      },
+      "status": "warning"
+    },
+    "parquet_metadata": {
+      "details": {
+        "row_groups": 3,
+        "rows": 2964624
+      },
+      "status": "passed"
+    },
+    "passenger_count_diagnostics": {
+      "details": {
+        "diagnostic_expected_range": [
+          0,
+          6
+        ],
+        "interpretation": "Diagnostics only; no passenger-count cleaning cutoff is applied.",
+        "missing_count": 140162,
+        "observed_value_distribution": {
+          "0": 31465,
+          "1": 2188739,
+          "2": 405103,
+          "3": 91262,
+          "4": 51974,
+          "5": 33506,
+          "6": 22353,
+          "7": 8,
+          "8": 51,
+          "9": 1
+        },
+        "outside_0_6_count": 60,
+        "unexpected_values": {
+          "7": 8,
+          "8": 51,
+          "9": 1
+        }
+      },
+      "status": "warning"
+    },
+    "payment_type_diagnostics": {
+      "details": {
+        "interpretation": "Code 0 is an observed value, not a missing Parquet value; unexpected codes are diagnostic and are not automatically removed.",
+        "missing_count": 0,
+        "observed_value_distribution": {
+          "0": 140162,
+          "1": 2319046,
+          "2": 439191,
+          "3": 19597,
+          "4": 46628
+        },
+        "official_tlc_codes": {
+          "1": "Credit card",
+          "2": "Cash",
+          "3": "No charge",
+          "4": "Dispute",
+          "5": "Unknown",
+          "6": "Voided trip"
+        },
+        "payment_type_zero_count": 140162,
+        "unexpected_code_count": 140162,
+        "unexpected_codes": {
+          "0": 140162
+        }
+      },
+      "status": "warning"
+    },
+    "performance_metadata": {
+      "details": {
+        "batch_size": 200000,
+        "duckdb_memory_limit": "1GB",
+        "duckdb_threads": 2,
+        "duplicate_engine": "DuckDB exact out-of-core GROUP BY",
+        "full_file_pandas_load_used": false,
+        "number_of_batches": 15,
+        "parquet_metadata_row_count": 2964624,
+        "row_group_count": 3,
+        "streamed_row_count": 2964624
+      },
+      "status": "passed"
+    },
+    "required_columns": {
+      "details": {
+        "missing": []
+      },
+      "status": "passed"
+    },
+    "required_dtypes": {
+      "details": [],
+      "status": "passed"
+    },
+    "streamed_row_count": {
+      "details": {
+        "batch_size": 200000,
+        "metadata_rows": 2964624,
+        "number_of_batches": 15,
+        "processed_rows": 2964624
+      },
+      "status": "passed"
+    },
+    "zone_lookup_compatibility": {
+      "details": {
+        "incompatible_row_counts": {
+          "DOLocationID": 0,
+          "PULocationID": 0
+        },
+        "incompatible_unique_ids": {
+          "DOLocationID": [],
+          "PULocationID": []
+        },
+        "invalid_format_counts": {
+          "DOLocationID": 0,
+          "PULocationID": 0
+        },
+        "lookup_status": "validated and byte-identical",
+        "unmatched_dropoff_distinct_ids": [],
+        "unmatched_dropoff_row_count": 0,
+        "unmatched_pickup_distinct_ids": [],
+        "unmatched_pickup_row_count": 0
+      },
+      "status": "passed"
+    }
+  },
+  "columns": [
+    "VendorID",
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime",
+    "passenger_count",
+    "trip_distance",
+    "RatecodeID",
+    "store_and_fwd_flag",
+    "PULocationID",
+    "DOLocationID",
+    "payment_type",
+    "fare_amount",
+    "extra",
+    "mta_tax",
+    "tip_amount",
+    "tolls_amount",
+    "improvement_surcharge",
+    "total_amount",
+    "congestion_surcharge",
+    "Airport_fee"
+  ],
+  "current_file_size": 49961641,
+  "current_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "dataset": "nyc_tlc_yellow_taxi_2024_01",
+  "dataset_version": "TLC Yellow Taxi monthly release 2024-01",
+  "dependency_versions": {
+    "duckdb": "1.4.1",
+    "pandas": "3.0.1",
+    "pyarrow": "21.0.0",
+    "python": "3.12.13"
+  },
+  "errors": [],
+  "file_identity_status": "downloaded_and_unchanged",
+  "label": "NYC TLC Yellow Taxi 2024-01",
+  "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-01.parquet",
+  "maximum_date": "2024-02-01T00:01:15",
+  "minimum_date": "2002-12-31T22:59:39",
+  "organization": "New York City Taxi and Limousine Commission",
+  "requested_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+  "row_count": 2964624,
+  "schema": {
+    "Airport_fee": "double",
+    "DOLocationID": "int32",
+    "PULocationID": "int32",
+    "RatecodeID": "int64",
+    "VendorID": "int32",
+    "congestion_surcharge": "double",
+    "extra": "double",
+    "fare_amount": "double",
+    "improvement_surcharge": "double",
+    "mta_tax": "double",
+    "passenger_count": "int64",
+    "payment_type": "int64",
+    "store_and_fwd_flag": "large_string",
+    "tip_amount": "double",
+    "tolls_amount": "double",
+    "total_amount": "double",
+    "tpep_dropoff_datetime": "timestamp[us]",
+    "tpep_pickup_datetime": "timestamp[us]",
+    "trip_distance": "double"
+  },
+  "source_format": "NYC TLC monthly Yellow Taxi Apache Parquet",
+  "source_metadata": {},
+  "unit_convention": "TLC data-dictionary units: trip distance in miles, monetary fields in US dollars, and NYC local wall-clock pickup/dropoff timestamps",
+  "validation_status": "passed_with_warnings",
+  "validation_timestamp": "2026-08-09T14:43:31.290388+00:00",
+  "validator_version": "2.1.0",
+  "warnings": [
+    "18 pickups fall outside the nominal month.",
+    "Some dropoffs fall well outside the expected cross-boundary window.",
+    "60 passenger_count values fall outside 0-6.",
+    "140162 payment_type values are outside official TLC codes 1-6.",
+    "Taxi numerical/date diagnostics found suspect records; monetary negatives are reported as warnings because corrections/refunds can occur."
+  ]
+}

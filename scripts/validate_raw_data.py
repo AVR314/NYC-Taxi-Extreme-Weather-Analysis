@@ -20,6 +20,7 @@ import json
 import os
 import sys
 import tempfile
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -38,7 +39,7 @@ except ImportError as exc:  # pragma: no cover - depends on local installation
     ) from exc
 
 
-VALIDATOR_VERSION = "2.0.0"
+VALIDATOR_VERSION = "2.1.0"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = PROJECT_ROOT / "data_manifest.json"
 REPORT_DIRECTORY = PROJECT_ROOT / "reports" / "data_validation"
@@ -114,6 +115,16 @@ WEATHER_END = pd.Timestamp("2024-12-31")
 TAXI_BATCH_SIZE = 200_000
 DUCKDB_MEMORY_LIMIT = "1GB"
 DUCKDB_THREADS = 2
+TAXI_DISTANCE_DIAGNOSTIC_MILES = 100.0
+TAXI_MONETARY_DIAGNOSTIC_ABS = 1_000.0
+TLC_PAYMENT_TYPE_CODES = {
+    1: "Credit card",
+    2: "Cash",
+    3: "No charge",
+    4: "Dispute",
+    5: "Unknown",
+    6: "Voided trip",
+}
 
 
 @dataclass(frozen=True)
@@ -1033,6 +1044,48 @@ def update_maximum(current: pd.Timestamp | None, candidate: Any) -> pd.Timestamp
     return value if current is None or value > current else current
 
 
+def update_numeric_extrema(
+    current_minimum: float | None,
+    current_maximum: float | None,
+    values: pd.Series,
+) -> tuple[float | None, float | None]:
+    observed = values.dropna()
+    if observed.empty:
+        return current_minimum, current_maximum
+    candidate_minimum = float(observed.min())
+    candidate_maximum = float(observed.max())
+    if current_minimum is None or candidate_minimum < current_minimum:
+        current_minimum = candidate_minimum
+    if current_maximum is None or candidate_maximum > current_maximum:
+        current_maximum = candidate_maximum
+    return current_minimum, current_maximum
+
+
+def diagnostic_number(value: float | None) -> int | float | None:
+    if value is None:
+        return None
+    return int(value) if float(value).is_integer() else float(value)
+
+
+def numeric_distribution_key(value: Any) -> str:
+    numeric = float(value)
+    return str(int(numeric)) if numeric.is_integer() else format(numeric, ".15g")
+
+
+def update_numeric_distribution(counter: Counter[str], values: pd.Series) -> None:
+    for value, count in values.dropna().value_counts().items():
+        counter[numeric_distribution_key(value)] += int(count)
+
+
+def update_date_distribution(counter: Counter[str], values: pd.Series) -> None:
+    for value, count in values.dropna().dt.strftime("%Y-%m-%d").value_counts().items():
+        counter[str(value)] += int(count)
+
+
+def sorted_counter(counter: Counter[str]) -> dict[str, int]:
+    return {key: int(counter[key]) for key in sorted(counter)}
+
+
 def validate_taxi(
     spec: ValidationSpec,
     result: dict[str, Any],
@@ -1103,16 +1156,58 @@ def validate_taxi(
     dropoff_before_month = 0
     dropoff_in_next_month = 0
     dropoff_after_next_month = 0
+    pickup_inside_month = 0
+    pickup_other_month_same_year = 0
+    pickup_before_analysis_year = 0
+    pickup_after_analysis_year = 0
+    pickup_out_of_month_dates: Counter[str] = Counter()
+    dropoff_inside_month = 0
+    dropoff_next_month_boundary = 0
+    legitimate_cross_boundary_dropoffs = 0
+    dropoff_before_analysis_year = 0
+    dropoff_beyond_immediate_boundary = 0
+    dropoff_anomalous_dates: Counter[str] = Counter()
+    duration_minimum_seconds: float | None = None
+    duration_maximum_seconds: float | None = None
+    distance_details = {
+        "negative_count": 0,
+        "zero_count": 0,
+        "over_100_miles_count": 0,
+        "minimum": None,
+        "maximum": None,
+    }
+    monetary_details = {
+        column: {
+            "negative_count": 0,
+            "zero_count": 0,
+            "absolute_value_over_1000_count": 0,
+            "minimum": None,
+            "maximum": None,
+        }
+        for column in ("fare_amount", "tip_amount", "total_amount")
+    }
+    passenger_distribution: Counter[str] = Counter()
+    passenger_unexpected_distribution: Counter[str] = Counter()
+    passenger_outside_range = 0
+    payment_distribution: Counter[str] = Counter()
+    payment_unexpected_distribution: Counter[str] = Counter()
+    payment_zero_count = 0
+    payment_unexpected_count = 0
     processed_rows = 0
+    batch_count = 0
 
     nominal_start = pd.Timestamp(year=spec.year, month=spec.month, day=1)
     nominal_end = nominal_start + pd.offsets.MonthBegin(1)
     following_month_end = nominal_end + pd.offsets.MonthBegin(1)
+    immediate_boundary_end = nominal_end + pd.Timedelta(days=1)
+    analysis_year_start = pd.Timestamp(year=spec.year, month=1, day=1)
+    analysis_year_end = pd.Timestamp(year=spec.year + 1, month=1, day=1)
 
     print(
         f"Streaming {result['row_count']:,} rows in batches of at most {TAXI_BATCH_SIZE:,}..."
     )
     for batch in parquet.iter_batches(batch_size=TAXI_BATCH_SIZE, columns=schema.names):
+        batch_count += 1
         batch_rows = batch.num_rows
         processed_rows += batch_rows
         for index, column in enumerate(batch.schema.names):
@@ -1131,18 +1226,64 @@ def validate_taxi(
         dropoff_min = update_minimum(dropoff_min, dropoff.min())
         dropoff_max = update_maximum(dropoff_max, dropoff.max())
 
-        pickup_outside += int(
-            (pickup.notna() & ((pickup < nominal_start) | (pickup >= nominal_end))).sum()
+        pickup_valid = pickup.notna()
+        pickup_inside_mask = pickup_valid & pickup.between(
+            nominal_start, nominal_end, inclusive="left"
         )
-        dropoff_before_month += int((dropoff.notna() & (dropoff < nominal_start)).sum())
-        dropoff_in_next_month += int(
-            (dropoff.notna() & (dropoff >= nominal_end) & (dropoff < following_month_end)).sum()
+        pickup_other_month_mask = (
+            pickup_valid
+            & pickup.between(analysis_year_start, analysis_year_end, inclusive="left")
+            & ~pickup_inside_mask
         )
-        dropoff_after_next_month += int(
-            (dropoff.notna() & (dropoff >= following_month_end)).sum()
+        pickup_before_year_mask = pickup_valid & (pickup < analysis_year_start)
+        pickup_after_year_mask = pickup_valid & (pickup >= analysis_year_end)
+        pickup_outside_mask = pickup_valid & ~pickup_inside_mask
+        pickup_inside_month += int(pickup_inside_mask.sum())
+        pickup_other_month_same_year += int(pickup_other_month_mask.sum())
+        pickup_before_analysis_year += int(pickup_before_year_mask.sum())
+        pickup_after_analysis_year += int(pickup_after_year_mask.sum())
+        pickup_outside += int(pickup_outside_mask.sum())
+        update_date_distribution(
+            pickup_out_of_month_dates, pickup.loc[pickup_outside_mask]
+        )
+
+        dropoff_valid = dropoff.notna()
+        dropoff_inside_mask = dropoff_valid & dropoff.between(
+            nominal_start, nominal_end, inclusive="left"
+        )
+        dropoff_boundary_mask = dropoff_valid & dropoff.between(
+            nominal_end, immediate_boundary_end, inclusive="left"
+        )
+        legitimate_boundary_mask = pickup_inside_mask & dropoff_boundary_mask
+        dropoff_before_year_mask = dropoff_valid & (dropoff < analysis_year_start)
+        dropoff_before_month_mask = dropoff_valid & (dropoff < nominal_start)
+        dropoff_in_next_month_mask = dropoff_valid & dropoff.between(
+            nominal_end, following_month_end, inclusive="left"
+        )
+        dropoff_beyond_boundary_mask = dropoff_valid & (
+            dropoff >= immediate_boundary_end
+        )
+        dropoff_after_next_month_mask = dropoff_valid & (
+            dropoff >= following_month_end
+        )
+        dropoff_anomalous_mask = dropoff_before_month_mask | dropoff_beyond_boundary_mask
+        dropoff_inside_month += int(dropoff_inside_mask.sum())
+        dropoff_next_month_boundary += int(dropoff_boundary_mask.sum())
+        legitimate_cross_boundary_dropoffs += int(legitimate_boundary_mask.sum())
+        dropoff_before_analysis_year += int(dropoff_before_year_mask.sum())
+        dropoff_before_month += int(dropoff_before_month_mask.sum())
+        dropoff_in_next_month += int(dropoff_in_next_month_mask.sum())
+        dropoff_beyond_immediate_boundary += int(dropoff_beyond_boundary_mask.sum())
+        dropoff_after_next_month += int(dropoff_after_next_month_mask.sum())
+        update_date_distribution(
+            dropoff_anomalous_dates, dropoff.loc[dropoff_anomalous_mask]
         )
 
         duration = dropoff - pickup
+        duration_seconds = duration.dt.total_seconds()
+        duration_minimum_seconds, duration_maximum_seconds = update_numeric_extrema(
+            duration_minimum_seconds, duration_maximum_seconds, duration_seconds
+        )
         invalid["nonpositive_trip_duration"] += int((duration <= pd.Timedelta(0)).sum())
         invalid["trip_duration_over_24_hours"] += int((duration > pd.Timedelta(hours=24)).sum())
 
@@ -1156,6 +1297,53 @@ def validate_taxi(
             non_finite = numeric.isin([float("inf"), float("-inf")])
             invalid["non_finite"][column] += int(non_finite.sum())
             numeric_values[column] = numeric.mask(non_finite)
+
+        distance = numeric_values["trip_distance"]
+        distance_details["negative_count"] += int((distance < 0).sum())
+        distance_details["zero_count"] += int((distance == 0).sum())
+        distance_details["over_100_miles_count"] += int(
+            (distance > TAXI_DISTANCE_DIAGNOSTIC_MILES).sum()
+        )
+        distance_details["minimum"], distance_details["maximum"] = (
+            update_numeric_extrema(
+                distance_details["minimum"], distance_details["maximum"], distance
+            )
+        )
+
+        for column in ("fare_amount", "tip_amount", "total_amount"):
+            monetary = numeric_values[column]
+            details = monetary_details[column]
+            details["negative_count"] += int((monetary < 0).sum())
+            details["zero_count"] += int((monetary == 0).sum())
+            details["absolute_value_over_1000_count"] += int(
+                (monetary.abs() > TAXI_MONETARY_DIAGNOSTIC_ABS).sum()
+            )
+            details["minimum"], details["maximum"] = update_numeric_extrema(
+                details["minimum"], details["maximum"], monetary
+            )
+
+        passenger = numeric_values["passenger_count"]
+        update_numeric_distribution(passenger_distribution, passenger)
+        passenger_unexpected_mask = passenger.notna() & (
+            (passenger < 0) | (passenger > 6)
+        )
+        passenger_outside_range += int(passenger_unexpected_mask.sum())
+        update_numeric_distribution(
+            passenger_unexpected_distribution,
+            passenger.loc[passenger_unexpected_mask],
+        )
+
+        payment = numeric_values["payment_type"]
+        update_numeric_distribution(payment_distribution, payment)
+        payment_zero_count += int((payment == 0).sum())
+        payment_unexpected_mask = payment.notna() & ~payment.isin(
+            TLC_PAYMENT_TYPE_CODES
+        )
+        payment_unexpected_count += int(payment_unexpected_mask.sum())
+        update_numeric_distribution(
+            payment_unexpected_distribution,
+            payment.loc[payment_unexpected_mask],
+        )
 
         invalid["negative_passenger_count"] += int((numeric_values["passenger_count"] < 0).sum())
         invalid["nonpositive_trip_distance"] += int((numeric_values["trip_distance"] <= 0).sum())
@@ -1178,7 +1366,12 @@ def validate_taxi(
         result,
         "streamed_row_count",
         "passed" if processed_rows == result["row_count"] else "failed",
-        {"metadata_rows": result["row_count"], "processed_rows": processed_rows},
+        {
+            "metadata_rows": result["row_count"],
+            "processed_rows": processed_rows,
+            "batch_size": TAXI_BATCH_SIZE,
+            "number_of_batches": batch_count,
+        },
     )
     if processed_rows != result["row_count"]:
         result["errors"].append("Streamed row count disagrees with Parquet metadata.")
@@ -1208,16 +1401,146 @@ def validate_taxi(
         "dropoffs_before_nominal_month": dropoff_before_month,
         "dropoffs_in_immediately_following_month_cross_boundary_diagnostic": dropoff_in_next_month,
         "dropoffs_after_immediately_following_month": dropoff_after_next_month,
+        "pickup": {
+            "inside_nominal_month": pickup_inside_month,
+            "in_another_month_of_analysis_year": pickup_other_month_same_year,
+            "before_analysis_year": pickup_before_analysis_year,
+            "after_analysis_year": pickup_after_analysis_year,
+            "outside_nominal_month_total": pickup_outside,
+            "exact_out_of_month_dates": sorted_counter(pickup_out_of_month_dates),
+        },
+        "dropoff": {
+            "inside_nominal_month": dropoff_inside_month,
+            "next_month_boundary_dropoffs": dropoff_next_month_boundary,
+            "nominal_month_pickups_dropping_off_just_after_month_end": (
+                legitimate_cross_boundary_dropoffs
+            ),
+            "before_nominal_month": dropoff_before_month,
+            "before_analysis_year": dropoff_before_analysis_year,
+            "beyond_expected_immediate_boundary": dropoff_beyond_immediate_boundary,
+            "exact_anomalous_dates": sorted_counter(dropoff_anomalous_dates),
+        },
         "interpretation": (
-            "Immediate next-month dropoffs can be legitimate trips crossing midnight; "
-            "they are diagnostic, not automatically invalid."
+            "Dropoffs on the first day after nominal month-end are separated from "
+            "suspicious dates. All boundary counts are diagnostic and no records are "
+            "automatically removed."
         ),
     }
-    add_check(result, "nominal_month_boundaries", "warning" if pickup_outside or dropoff_before_month or dropoff_after_next_month else "passed", month_details)
+    add_check(
+        result,
+        "nominal_month_boundaries",
+        "warning"
+        if pickup_outside or dropoff_before_month or dropoff_beyond_immediate_boundary
+        else "passed",
+        month_details,
+    )
     if pickup_outside:
         result["warnings"].append(f"{pickup_outside} pickups fall outside the nominal month.")
-    if dropoff_before_month or dropoff_after_next_month:
+    if dropoff_before_month or dropoff_beyond_immediate_boundary:
         result["warnings"].append("Some dropoffs fall well outside the expected cross-boundary window.")
+
+    duration_details = {
+        "minimum_seconds": diagnostic_number(duration_minimum_seconds),
+        "maximum_seconds": diagnostic_number(duration_maximum_seconds),
+        "nonpositive_count": invalid["nonpositive_trip_duration"],
+        "over_24_hours_count": invalid["trip_duration_over_24_hours"],
+        "interpretation": "Diagnostics only; no duration cleaning rule is applied.",
+    }
+    add_check(
+        result,
+        "duration_diagnostics",
+        "warning"
+        if duration_details["nonpositive_count"]
+        or duration_details["over_24_hours_count"]
+        else "passed",
+        duration_details,
+    )
+
+    distance_details["minimum"] = diagnostic_number(distance_details["minimum"])
+    distance_details["maximum"] = diagnostic_number(distance_details["maximum"])
+    distance_details["diagnostic_threshold_miles"] = TAXI_DISTANCE_DIAGNOSTIC_MILES
+    distance_details["interpretation"] = (
+        "The >100-mile threshold is diagnostic only and is not a cleaning rule."
+    )
+    add_check(
+        result,
+        "distance_diagnostics",
+        "warning"
+        if distance_details["negative_count"]
+        or distance_details["zero_count"]
+        or distance_details["over_100_miles_count"]
+        else "passed",
+        distance_details,
+    )
+
+    for details in monetary_details.values():
+        details["minimum"] = diagnostic_number(details["minimum"])
+        details["maximum"] = diagnostic_number(details["maximum"])
+        details["diagnostic_absolute_threshold"] = TAXI_MONETARY_DIAGNOSTIC_ABS
+    monetary_check_warning = any(
+        details["negative_count"]
+        or details["zero_count"]
+        or details["absolute_value_over_1000_count"]
+        for details in monetary_details.values()
+    )
+    add_check(
+        result,
+        "monetary_diagnostics",
+        "warning" if monetary_check_warning else "passed",
+        {
+            **monetary_details,
+            "interpretation": (
+                "Diagnostics only; negative charges may represent reversals or "
+                "corrections and are not automatically errors."
+            ),
+        },
+    )
+
+    passenger_details = {
+        "missing_count": missingness["passenger_count"],
+        "observed_value_distribution": sorted_counter(passenger_distribution),
+        "diagnostic_expected_range": [0, 6],
+        "outside_0_6_count": passenger_outside_range,
+        "unexpected_values": sorted_counter(passenger_unexpected_distribution),
+        "interpretation": "Diagnostics only; no passenger-count cleaning cutoff is applied.",
+    }
+    add_check(
+        result,
+        "passenger_count_diagnostics",
+        "warning"
+        if passenger_details["missing_count"] or passenger_outside_range
+        else "passed",
+        passenger_details,
+    )
+    if passenger_outside_range:
+        result["warnings"].append(
+            f"{passenger_outside_range} passenger_count values fall outside 0-6."
+        )
+
+    payment_details = {
+        "missing_count": missingness["payment_type"],
+        "observed_value_distribution": sorted_counter(payment_distribution),
+        "payment_type_zero_count": payment_zero_count,
+        "official_tlc_codes": {
+            str(code): label for code, label in TLC_PAYMENT_TYPE_CODES.items()
+        },
+        "unexpected_code_count": payment_unexpected_count,
+        "unexpected_codes": sorted_counter(payment_unexpected_distribution),
+        "interpretation": (
+            "Code 0 is an observed value, not a missing Parquet value; unexpected "
+            "codes are diagnostic and are not automatically removed."
+        ),
+    }
+    add_check(
+        result,
+        "payment_type_diagnostics",
+        "warning" if payment_unexpected_count else "passed",
+        payment_details,
+    )
+    if payment_unexpected_count:
+        result["warnings"].append(
+            f"{payment_unexpected_count} payment_type values are outside official TLC codes 1-6."
+        )
 
     invalid_total = sum(value for value in invalid.values() if isinstance(value, int)) + sum(invalid["non_finite"].values()) + sum(invalid["non_numeric_or_missing_type_conversion"].values())
     add_check(result, "invalid_numerical_values", "warning" if invalid_total else "passed", invalid)
@@ -1232,6 +1555,18 @@ def validate_taxi(
         "incompatible_unique_ids": {
             column: sorted(values) for column, values in zone_incompatible_values.items()
         },
+        "invalid_format_counts": {
+            "PULocationID": invalid["invalid_PULocationID_format"],
+            "DOLocationID": invalid["invalid_DOLocationID_format"],
+        },
+        "unmatched_pickup_row_count": zone_incompatible["PULocationID"],
+        "unmatched_pickup_distinct_ids": sorted(
+            zone_incompatible_values["PULocationID"]
+        ),
+        "unmatched_dropoff_row_count": zone_incompatible["DOLocationID"],
+        "unmatched_dropoff_distinct_ids": sorted(
+            zone_incompatible_values["DOLocationID"]
+        ),
     }
     add_check(result, "zone_lookup_compatibility", "warning" if zone_ids is None or any(zone_incompatible.values()) else "passed", zone_details)
     if any(zone_incompatible.values()):
@@ -1251,6 +1586,23 @@ def validate_taxi(
         result["warnings"].append(
             f"Found {duplicates['full_row']['excess_rows']} excess exact duplicate full rows."
         )
+
+    add_check(
+        result,
+        "performance_metadata",
+        "passed",
+        {
+            "parquet_metadata_row_count": result["row_count"],
+            "streamed_row_count": processed_rows,
+            "row_group_count": int(parquet.metadata.num_row_groups),
+            "batch_size": TAXI_BATCH_SIZE,
+            "number_of_batches": batch_count,
+            "duckdb_memory_limit": duplicates["memory_limit"],
+            "duckdb_threads": duplicates["threads"],
+            "full_file_pandas_load_used": False,
+            "duplicate_engine": duplicates["engine"],
+        },
+    )
 
 
 def validate_annual_taxi(year: int) -> tuple[ValidationSpec, dict[str, Any], dict[str, Any]]:

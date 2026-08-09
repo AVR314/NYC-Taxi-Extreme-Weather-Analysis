@@ -594,6 +594,42 @@ class TaxiRuntimeTests(unittest.TestCase):
                         "total_amount": -4.0,
                         "payment_type": 1.0,
                     },
+                    {
+                        "tpep_pickup_datetime": pd.Timestamp("2024-01-05 10:00:00"),
+                        "tpep_dropoff_datetime": pd.Timestamp("2024-01-06 11:00:00"),
+                        "passenger_count": 8.0,
+                        "trip_distance": 150.0,
+                        "PULocationID": 1.0,
+                        "DOLocationID": 2.0,
+                        "fare_amount": 1500.0,
+                        "tip_amount": 1200.0,
+                        "total_amount": 2700.0,
+                        "payment_type": 0.0,
+                    },
+                    {
+                        "tpep_pickup_datetime": pd.Timestamp("2023-12-31 23:00:00"),
+                        "tpep_dropoff_datetime": pd.Timestamp("2023-12-31 23:10:00"),
+                        "passenger_count": 1.0,
+                        "trip_distance": 1.0,
+                        "PULocationID": 1.0,
+                        "DOLocationID": 2.0,
+                        "fare_amount": 8.0,
+                        "tip_amount": 1.0,
+                        "total_amount": 9.0,
+                        "payment_type": 1.0,
+                    },
+                    {
+                        "tpep_pickup_datetime": pd.Timestamp("2025-12-31 23:00:00"),
+                        "tpep_dropoff_datetime": pd.Timestamp("2025-12-31 23:10:00"),
+                        "passenger_count": 1.0,
+                        "trip_distance": 1.0,
+                        "PULocationID": 1.0,
+                        "DOLocationID": 2.0,
+                        "fare_amount": 8.0,
+                        "tip_amount": 1.0,
+                        "total_amount": 9.0,
+                        "payment_type": 7.0,
+                    },
                 ]
                 rows.append(dict(rows[0]))
                 composite_duplicate = dict(rows[0])
@@ -661,15 +697,172 @@ class TaxiRuntimeTests(unittest.TestCase):
                 report_path = VALIDATE.persist_validation(spec, result, manifest)
                 report = json.loads(report_path.read_text(encoding="utf-8"))
 
-                self.assertEqual(report["checks"]["streamed_row_count"]["details"]["processed_rows"], 8)
-                self.assertEqual(report["checks"]["nominal_month_boundaries"]["details"]["pickup_records_outside_nominal_month"], 1)
-                self.assertEqual(report["checks"]["nominal_month_boundaries"]["details"]["dropoffs_in_immediately_following_month_cross_boundary_diagnostic"], 2)
-                self.assertEqual(report["checks"]["missing_values"]["details"]["passenger_count"], 1)
-                self.assertEqual(report["checks"]["duplicate_detection"]["details"]["full_row"]["excess_rows"], 1)
-                self.assertEqual(report["checks"]["duplicate_detection"]["details"]["composite_key"]["excess_rows"], 2)
-                self.assertEqual(report["checks"]["invalid_numerical_values"]["details"]["non_finite"]["fare_amount"], 1)
-                self.assertEqual(report["checks"]["invalid_numerical_values"]["details"]["invalid_PULocationID_format"], 1)
-                self.assertEqual(report["checks"]["zone_lookup_compatibility"]["details"]["incompatible_row_counts"]["DOLocationID"], 1)
+                checks = report["checks"]
+                self.assertEqual(
+                    checks["streamed_row_count"]["details"],
+                    {
+                        "metadata_rows": 11,
+                        "processed_rows": 11,
+                        "batch_size": 3,
+                        "number_of_batches": 4,
+                    },
+                )
+
+                boundaries = checks["nominal_month_boundaries"]["details"]
+                self.assertEqual(boundaries["pickup_records_outside_nominal_month"], 3)
+                self.assertEqual(
+                    boundaries["dropoffs_in_immediately_following_month_cross_boundary_diagnostic"],
+                    2,
+                )
+                self.assertEqual(
+                    boundaries["pickup"],
+                    {
+                        "inside_nominal_month": 8,
+                        "in_another_month_of_analysis_year": 1,
+                        "before_analysis_year": 1,
+                        "after_analysis_year": 1,
+                        "outside_nominal_month_total": 3,
+                        "exact_out_of_month_dates": {
+                            "2023-12-31": 1,
+                            "2024-02-01": 1,
+                            "2025-12-31": 1,
+                        },
+                    },
+                )
+                self.assertEqual(
+                    boundaries["dropoff"],
+                    {
+                        "inside_nominal_month": 7,
+                        "next_month_boundary_dropoffs": 2,
+                        "nominal_month_pickups_dropping_off_just_after_month_end": 1,
+                        "before_nominal_month": 1,
+                        "before_analysis_year": 1,
+                        "beyond_expected_immediate_boundary": 1,
+                        "exact_anomalous_dates": {
+                            "2023-12-31": 1,
+                            "2025-12-31": 1,
+                        },
+                    },
+                )
+
+                self.assertEqual(
+                    checks["duration_diagnostics"]["details"]["minimum_seconds"],
+                    -60,
+                )
+                self.assertEqual(
+                    checks["duration_diagnostics"]["details"]["maximum_seconds"],
+                    90_000,
+                )
+                self.assertEqual(
+                    checks["duration_diagnostics"]["details"]["nonpositive_count"],
+                    1,
+                )
+                self.assertEqual(
+                    checks["duration_diagnostics"]["details"]["over_24_hours_count"],
+                    1,
+                )
+
+                distance = checks["distance_diagnostics"]["details"]
+                self.assertEqual(distance["negative_count"], 1)
+                self.assertEqual(distance["zero_count"], 0)
+                self.assertEqual(distance["over_100_miles_count"], 1)
+                self.assertEqual(distance["minimum"], -2)
+                self.assertEqual(distance["maximum"], 150)
+
+                monetary = checks["monetary_diagnostics"]["details"]
+                self.assertEqual(
+                    monetary["fare_amount"],
+                    {
+                        "negative_count": 1,
+                        "zero_count": 0,
+                        "absolute_value_over_1000_count": 1,
+                        "minimum": -3,
+                        "maximum": 1500,
+                        "diagnostic_absolute_threshold": 1000.0,
+                    },
+                )
+                self.assertEqual(
+                    monetary["tip_amount"],
+                    {
+                        "negative_count": 1,
+                        "zero_count": 1,
+                        "absolute_value_over_1000_count": 1,
+                        "minimum": -1,
+                        "maximum": 1200,
+                        "diagnostic_absolute_threshold": 1000.0,
+                    },
+                )
+                self.assertEqual(
+                    monetary["total_amount"],
+                    {
+                        "negative_count": 1,
+                        "zero_count": 0,
+                        "absolute_value_over_1000_count": 1,
+                        "minimum": -4,
+                        "maximum": 2700,
+                        "diagnostic_absolute_threshold": 1000.0,
+                    },
+                )
+
+                passenger = checks["passenger_count_diagnostics"]["details"]
+                self.assertEqual(passenger["missing_count"], 1)
+                self.assertEqual(
+                    passenger["observed_value_distribution"],
+                    {"-1": 1, "1": 7, "2": 1, "8": 1},
+                )
+                self.assertEqual(passenger["outside_0_6_count"], 2)
+                self.assertEqual(passenger["unexpected_values"], {"-1": 1, "8": 1})
+
+                payment = checks["payment_type_diagnostics"]["details"]
+                self.assertEqual(
+                    payment["observed_value_distribution"],
+                    {"0": 1, "1": 8, "2": 1, "7": 1},
+                )
+                self.assertEqual(payment["payment_type_zero_count"], 1)
+                self.assertEqual(payment["unexpected_code_count"], 2)
+                self.assertEqual(payment["unexpected_codes"], {"0": 1, "7": 1})
+
+                duplicates = checks["duplicate_detection"]["details"]
+                self.assertEqual(
+                    duplicates["full_row"],
+                    {
+                        "duplicate_groups": 1,
+                        "rows_participating": 2,
+                        "excess_rows": 1,
+                    },
+                )
+                self.assertEqual(
+                    duplicates["composite_key"],
+                    {
+                        "duplicate_groups": 1,
+                        "rows_participating": 3,
+                        "excess_rows": 2,
+                    },
+                )
+
+                self.assertEqual(
+                    checks["invalid_numerical_values"]["details"]["non_finite"]["fare_amount"],
+                    1,
+                )
+                location = checks["zone_lookup_compatibility"]["details"]
+                self.assertEqual(
+                    location["invalid_format_counts"],
+                    {"PULocationID": 1, "DOLocationID": 0},
+                )
+                self.assertEqual(location["unmatched_pickup_row_count"], 0)
+                self.assertEqual(location["unmatched_pickup_distinct_ids"], [])
+                self.assertEqual(location["unmatched_dropoff_row_count"], 1)
+                self.assertEqual(location["unmatched_dropoff_distinct_ids"], [999])
+
+                performance = checks["performance_metadata"]["details"]
+                self.assertEqual(performance["parquet_metadata_row_count"], 11)
+                self.assertEqual(performance["streamed_row_count"], 11)
+                self.assertEqual(performance["row_group_count"], 4)
+                self.assertEqual(performance["batch_size"], 3)
+                self.assertEqual(performance["number_of_batches"], 4)
+                self.assertEqual(performance["duckdb_memory_limit"], "1GB")
+                self.assertEqual(performance["duckdb_threads"], 2)
+                self.assertFalse(performance["full_file_pandas_load_used"])
         finally:
             for name, value in original_values.items():
                 setattr(VALIDATE, name, value)
