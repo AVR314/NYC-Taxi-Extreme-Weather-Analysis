@@ -1,0 +1,2468 @@
+{
+  "audit_status": "passed_with_warnings",
+  "audit_timestamp_utc": "2026-08-09T15:47:47.835805Z",
+  "audit_version": "1.0.0",
+  "composite_key_duplicate_findings": {
+    "composite_key": [
+      "tpep_pickup_datetime",
+      "tpep_dropoff_datetime",
+      "PULocationID",
+      "DOLocationID",
+      "trip_distance",
+      "fare_amount",
+      "total_amount"
+    ],
+    "cross_file_groups": [],
+    "summary": {
+      "annual_total_duplicate_excess_rows": 4,
+      "cross_file_definition": "Incremental excess attributable to file overlap after retaining one representative per source file: distinct source files minus one per group.",
+      "cross_file_duplicate_groups": 0,
+      "cross_file_group_participating_rows": 0,
+      "cross_file_groups_differing_nonkey_fields": 0,
+      "cross_file_groups_full_rows_identical": 0,
+      "cross_file_groups_involving_nonadjacent_months": 0,
+      "cross_file_groups_limited_to_adjacent_months": 0,
+      "cross_file_incremental_excess_rows": 0,
+      "exact_candidate_verification_method": "DuckDB computes 64-bit hashes only to discover candidate groups under the memory cap; every candidate is then grouped/compared on the complete 19-column row or complete 7-column composite key. A hash collision therefore cannot create a reported duplicate.",
+      "monthly_validator_within_file_duplicate_groups": 4,
+      "monthly_validator_within_file_excess_rows": 4,
+      "within_file_excess_inside_cross_file_groups": 0
+    }
+  },
+  "dataset": "nyc_tlc_yellow_taxi_2024_annual_raw_crossfile_audit",
+  "dependency_versions": {
+    "duckdb": "1.4.1",
+    "pandas": "3.0.1",
+    "pyarrow": "21.0.0",
+    "python": "3.12.13"
+  },
+  "dropoff_beyond_immediate_boundary": {
+    "annual_first_day_next_month_dropoffs": 12706,
+    "annual_nominal_month_pickup_next_month_dropoffs": 12572,
+    "classification_counts": [
+      {
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "row_count": 13
+      },
+      {
+        "audit_classification": "temporally_coherent_long_trip_crossing_boundary",
+        "row_count": 7
+      }
+    ],
+    "classification_rule": "Pickup outside its nominal source month takes precedence; otherwise negative duration, dropoff >=31 days past nominal month-end, or duration >7 days is suspicious. Remaining positive <=7-day cases are temporally coherent long boundary crossings. Diagnostic only.",
+    "monthly_report_beyond_boundary_total": 20,
+    "records": [
+      {
+        "DOLocationID": 260,
+        "PULocationID": 207,
+        "audit_classification": "temporally_coherent_long_trip_crossing_boundary",
+        "duration_hours": 49.291111111111114,
+        "fare_amount": 3.0,
+        "payment_type": 2,
+        "source_month": "01",
+        "total_amount": 4.5,
+        "tpep_dropoff_datetime": "2024-02-02T13:56:52",
+        "tpep_pickup_datetime": "2024-01-31T12:39:24",
+        "trip_distance": 0.0
+      },
+      {
+        "DOLocationID": 207,
+        "PULocationID": 207,
+        "audit_classification": "temporally_coherent_long_trip_crossing_boundary",
+        "duration_hours": 151.5425,
+        "fare_amount": 3.0,
+        "payment_type": 2,
+        "source_month": "03",
+        "total_amount": 4.5,
+        "tpep_dropoff_datetime": "2024-04-02T18:08:46",
+        "tpep_pickup_datetime": "2024-03-27T10:36:13",
+        "trip_distance": 0.0
+      },
+      {
+        "DOLocationID": 132,
+        "PULocationID": 230,
+        "audit_classification": "temporally_coherent_long_trip_crossing_boundary",
+        "duration_hours": 42.70194444444444,
+        "fare_amount": 70.0,
+        "payment_type": 2,
+        "source_month": "03",
+        "total_amount": 74.0,
+        "tpep_dropoff_datetime": "2024-04-02T09:10:04",
+        "tpep_pickup_datetime": "2024-03-31T14:27:57",
+        "trip_distance": 0.05
+      },
+      {
+        "DOLocationID": 170,
+        "PULocationID": 107,
+        "audit_classification": "temporally_coherent_long_trip_crossing_boundary",
+        "duration_hours": 47.54555555555555,
+        "fare_amount": 3.0,
+        "payment_type": 2,
+        "source_month": "05",
+        "total_amount": 8.0,
+        "tpep_dropoff_datetime": "2024-06-02T00:18:18",
+        "tpep_pickup_datetime": "2024-05-31T00:45:34",
+        "trip_distance": 0.03
+      },
+      {
+        "DOLocationID": 170,
+        "PULocationID": 162,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 0.14027777777777778,
+        "fare_amount": 9.3,
+        "payment_type": 1,
+        "source_month": "05",
+        "total_amount": 15.73,
+        "tpep_dropoff_datetime": "2024-06-02T00:02:39",
+        "tpep_pickup_datetime": "2024-06-01T23:54:14",
+        "trip_distance": 1.1
+      },
+      {
+        "DOLocationID": 138,
+        "PULocationID": 138,
+        "audit_classification": "temporally_coherent_long_trip_crossing_boundary",
+        "duration_hours": 84.69444444444444,
+        "fare_amount": 37.3,
+        "payment_type": 2,
+        "source_month": "06",
+        "total_amount": 45.55,
+        "tpep_dropoff_datetime": "2024-07-03T22:49:39",
+        "tpep_pickup_datetime": "2024-06-30T10:07:59",
+        "trip_distance": 9.39
+      },
+      {
+        "DOLocationID": 233,
+        "PULocationID": 138,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 0.3488888888888889,
+        "fare_amount": 42.2,
+        "payment_type": 1,
+        "source_month": "06",
+        "total_amount": 73.07,
+        "tpep_dropoff_datetime": "2026-06-26T23:47:51",
+        "tpep_pickup_datetime": "2026-06-26T23:26:55",
+        "trip_distance": 10.96
+      },
+      {
+        "DOLocationID": 264,
+        "PULocationID": 233,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 21.099444444444444,
+        "fare_amount": 5.8,
+        "payment_type": 1,
+        "source_month": "06",
+        "total_amount": 13.5,
+        "tpep_dropoff_datetime": "2026-06-27T20:59:10",
+        "tpep_pickup_datetime": "2026-06-26T23:53:12",
+        "trip_distance": 0.56
+      },
+      {
+        "DOLocationID": 17,
+        "PULocationID": 132,
+        "audit_classification": "temporally_coherent_long_trip_crossing_boundary",
+        "duration_hours": 95.70166666666667,
+        "fare_amount": 76.5,
+        "payment_type": 2,
+        "source_month": "07",
+        "total_amount": 79.75,
+        "tpep_dropoff_datetime": "2024-08-02T14:48:03",
+        "tpep_pickup_datetime": "2024-07-29T15:05:57",
+        "trip_distance": 17.19
+      },
+      {
+        "DOLocationID": 133,
+        "PULocationID": 79,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 0.4583333333333333,
+        "fare_amount": 39.4,
+        "payment_type": 1,
+        "source_month": "07",
+        "total_amount": 53.28,
+        "tpep_dropoff_datetime": "2024-08-02T00:19:27",
+        "tpep_pickup_datetime": "2024-08-01T23:51:57",
+        "trip_distance": 8.59
+      },
+      {
+        "DOLocationID": 143,
+        "PULocationID": 239,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 0.06194444444444445,
+        "fare_amount": 5.8,
+        "payment_type": 2,
+        "source_month": "08",
+        "total_amount": 10.8,
+        "tpep_dropoff_datetime": "2024-09-10T12:15:25",
+        "tpep_pickup_datetime": "2024-09-10T12:11:42",
+        "trip_distance": 0.44
+      },
+      {
+        "DOLocationID": 48,
+        "PULocationID": 163,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 7.307777777777778,
+        "fare_amount": 16.3,
+        "payment_type": 2,
+        "source_month": "08",
+        "total_amount": 21.3,
+        "tpep_dropoff_datetime": "2024-09-10T19:45:57",
+        "tpep_pickup_datetime": "2024-09-10T12:27:29",
+        "trip_distance": 2.05
+      },
+      {
+        "DOLocationID": 260,
+        "PULocationID": 132,
+        "audit_classification": "temporally_coherent_long_trip_crossing_boundary",
+        "duration_hours": 88.80916666666667,
+        "fare_amount": 14.2,
+        "payment_type": 2,
+        "source_month": "09",
+        "total_amount": 20.95,
+        "tpep_dropoff_datetime": "2024-10-02T17:28:37",
+        "tpep_pickup_datetime": "2024-09-29T00:40:04",
+        "trip_distance": 2.41
+      },
+      {
+        "DOLocationID": 142,
+        "PULocationID": 238,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 23.605,
+        "fare_amount": 13.5,
+        "payment_type": 1,
+        "source_month": "10",
+        "total_amount": 23.0,
+        "tpep_dropoff_datetime": "2024-11-02T16:25:32",
+        "tpep_pickup_datetime": "2024-11-01T16:49:14",
+        "trip_distance": 1.99
+      },
+      {
+        "DOLocationID": 142,
+        "PULocationID": 162,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 0.1947222222222222,
+        "fare_amount": 12.8,
+        "payment_type": 1,
+        "source_month": "10",
+        "total_amount": 21.36,
+        "tpep_dropoff_datetime": "2024-11-14T18:41:41",
+        "tpep_pickup_datetime": "2024-11-14T18:30:00",
+        "trip_distance": 2.07
+      },
+      {
+        "DOLocationID": 52,
+        "PULocationID": 164,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 7.387777777777778,
+        "fare_amount": 33.1,
+        "payment_type": 1,
+        "source_month": "12",
+        "total_amount": 47.62,
+        "tpep_dropoff_datetime": "2025-01-06T21:16:06",
+        "tpep_pickup_datetime": "2025-01-06T13:52:50",
+        "trip_distance": 7.45
+      },
+      {
+        "DOLocationID": 68,
+        "PULocationID": 43,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 7.263055555555556,
+        "fare_amount": 14.2,
+        "payment_type": 1,
+        "source_month": "12",
+        "total_amount": 20.7,
+        "tpep_dropoff_datetime": "2025-01-16T17:32:36",
+        "tpep_pickup_datetime": "2025-01-16T10:16:49",
+        "trip_distance": 1.54
+      },
+      {
+        "DOLocationID": 68,
+        "PULocationID": 68,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 0.5411111111111111,
+        "fare_amount": 29.6,
+        "payment_type": 1,
+        "source_month": "12",
+        "total_amount": 43.25,
+        "tpep_dropoff_datetime": "2025-02-09T04:18:38",
+        "tpep_pickup_datetime": "2025-02-09T03:46:10",
+        "trip_distance": 4.02
+      },
+      {
+        "DOLocationID": 163,
+        "PULocationID": 234,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 0.57,
+        "fare_amount": 28.2,
+        "payment_type": 2,
+        "source_month": "12",
+        "total_amount": 33.2,
+        "tpep_dropoff_datetime": "2025-03-02T12:12:43",
+        "tpep_pickup_datetime": "2025-03-02T11:38:31",
+        "trip_distance": 2.71
+      },
+      {
+        "DOLocationID": 239,
+        "PULocationID": 48,
+        "audit_classification": "pickup_already_outside_nominal_month_or_year",
+        "duration_hours": 2.1805555555555554,
+        "fare_amount": 11.4,
+        "payment_type": 1,
+        "source_month": "12",
+        "total_amount": 19.68,
+        "tpep_dropoff_datetime": "2025-03-23T22:52:56",
+        "tpep_pickup_datetime": "2025-03-23T20:42:06",
+        "trip_distance": 2.19
+      }
+    ],
+    "total_records": 20
+  },
+  "errors": [],
+  "exact_duplicate_findings": {
+    "cross_file_groups": [],
+    "summary": {
+      "annual_total_duplicate_excess_rows": 4,
+      "cross_file_definition": "Incremental excess attributable to file overlap after retaining one representative per source file: distinct source files minus one per group.",
+      "cross_file_duplicate_groups": 0,
+      "cross_file_group_participating_rows": 0,
+      "cross_file_groups_involving_nonadjacent_months": 0,
+      "cross_file_groups_limited_to_adjacent_months": 0,
+      "cross_file_incremental_excess_rows": 0,
+      "exact_candidate_verification_method": "DuckDB computes 64-bit hashes only to discover candidate groups under the memory cap; every candidate is then grouped/compared on the complete 19-column row or complete 7-column composite key. A hash collision therefore cannot create a reported duplicate.",
+      "monthly_validator_within_file_duplicate_groups": 4,
+      "monthly_validator_within_file_excess_rows": 4,
+      "within_file_excess_inside_cross_file_groups": 0
+    }
+  },
+  "hypothetical_scenario_counts": {
+    "A_no_deduplication": 41169720,
+    "B_remove_exact_duplicates_only": 41169716,
+    "C_remove_composite_key_duplicates_only": 41169716,
+    "D_calendar_year_2024_pickups_no_deduplication": 41169664,
+    "E_calendar_year_2024_pickups_remove_exact_duplicates": 41169660,
+    "exact_duplicate_excess_within_calendar_year_2024": 4,
+    "note": "Counterfactual counts only; no rows were removed and no rule was adopted."
+  },
+  "month_boundary_overlap": {
+    "adjacent_month_pair_bidirectional_overlap": [
+      {
+        "forward": {
+          "actual_month": "02",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 3,
+          "source_month": "01"
+        },
+        "month_pair": [
+          "01",
+          "02"
+        ],
+        "reverse": {
+          "actual_month": "01",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 11,
+          "source_month": "02"
+        }
+      },
+      {
+        "forward": {
+          "actual_month": "03",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 2,
+          "source_month": "02"
+        },
+        "month_pair": [
+          "02",
+          "03"
+        ],
+        "reverse": {
+          "actual_month": "02",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 19,
+          "source_month": "03"
+        }
+      },
+      {
+        "forward": {
+          "actual_month": "04",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 2,
+          "source_month": "03"
+        },
+        "month_pair": [
+          "03",
+          "04"
+        ],
+        "reverse": {
+          "actual_month": "03",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 4,
+          "source_month": "04"
+        }
+      },
+      {
+        "forward": {
+          "actual_month": "05",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 1,
+          "source_month": "04"
+        },
+        "month_pair": [
+          "04",
+          "05"
+        ],
+        "reverse": {
+          "actual_month": "04",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 13,
+          "source_month": "05"
+        }
+      },
+      {
+        "forward": {
+          "actual_month": "06",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 13,
+          "source_month": "05"
+        },
+        "month_pair": [
+          "05",
+          "06"
+        ],
+        "reverse": {
+          "actual_month": "05",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 42,
+          "source_month": "06"
+        }
+      },
+      {
+        "forward": {
+          "actual_month": "07",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 3,
+          "source_month": "06"
+        },
+        "month_pair": [
+          "06",
+          "07"
+        ],
+        "reverse": {
+          "actual_month": "06",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 15,
+          "source_month": "07"
+        }
+      },
+      {
+        "forward": {
+          "actual_month": "08",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 29,
+          "source_month": "07"
+        },
+        "month_pair": [
+          "07",
+          "08"
+        ],
+        "reverse": {
+          "actual_month": "07",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 17,
+          "source_month": "08"
+        }
+      },
+      {
+        "forward": {
+          "actual_month": "09",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 32,
+          "source_month": "08"
+        },
+        "month_pair": [
+          "08",
+          "09"
+        ],
+        "reverse": {
+          "actual_month": "08",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 31,
+          "source_month": "09"
+        }
+      },
+      {
+        "forward": {
+          "actual_month": "10",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 15,
+          "source_month": "09"
+        },
+        "month_pair": [
+          "09",
+          "10"
+        ],
+        "reverse": {
+          "actual_month": "09",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 12,
+          "source_month": "10"
+        }
+      },
+      {
+        "forward": {
+          "actual_month": "11",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 27,
+          "source_month": "10"
+        },
+        "month_pair": [
+          "10",
+          "11"
+        ],
+        "reverse": {
+          "actual_month": "10",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 34,
+          "source_month": "11"
+        }
+      },
+      {
+        "forward": {
+          "actual_month": "12",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 13,
+          "source_month": "11"
+        },
+        "month_pair": [
+          "11",
+          "12"
+        ],
+        "reverse": {
+          "actual_month": "11",
+          "adjacent_month": true,
+          "composite_match_rows_in_actual_month_file": 0,
+          "exact_match_rows_in_actual_month_file": 0,
+          "row_count": 26,
+          "source_month": "12"
+        }
+      }
+    ],
+    "interpretation": "Matching against the actual-month file is exact/composite and read-only; it diagnoses potential annual double counting but does not adopt a cleaning rule.",
+    "same_year_wrong_month_pickups": 364,
+    "source_file_vs_actual_pickup_month_matrix": {
+      "01": {
+        "01": 2964606,
+        "02": 3,
+        "03": 0,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 0,
+        "08": 0,
+        "09": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "02": {
+        "01": 11,
+        "02": 3007511,
+        "03": 2,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 0,
+        "08": 0,
+        "09": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "03": {
+        "01": 0,
+        "02": 19,
+        "03": 3582605,
+        "04": 2,
+        "05": 0,
+        "06": 0,
+        "07": 0,
+        "08": 0,
+        "09": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "04": {
+        "01": 0,
+        "02": 0,
+        "03": 4,
+        "04": 3514280,
+        "05": 1,
+        "06": 0,
+        "07": 0,
+        "08": 0,
+        "09": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "05": {
+        "01": 0,
+        "02": 0,
+        "03": 0,
+        "04": 13,
+        "05": 3723800,
+        "06": 13,
+        "07": 0,
+        "08": 0,
+        "09": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "06": {
+        "01": 0,
+        "02": 0,
+        "03": 0,
+        "04": 0,
+        "05": 42,
+        "06": 3539142,
+        "07": 3,
+        "08": 0,
+        "09": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "07": {
+        "01": 0,
+        "02": 0,
+        "03": 0,
+        "04": 0,
+        "05": 0,
+        "06": 15,
+        "07": 3076856,
+        "08": 29,
+        "09": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "08": {
+        "01": 0,
+        "02": 0,
+        "03": 0,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 17,
+        "08": 2979132,
+        "09": 32,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "09": {
+        "01": 0,
+        "02": 0,
+        "03": 0,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 0,
+        "08": 31,
+        "09": 3632981,
+        "10": 15,
+        "11": 0,
+        "12": 0
+      },
+      "10": {
+        "01": 0,
+        "02": 0,
+        "03": 0,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 0,
+        "08": 0,
+        "09": 12,
+        "10": 3833731,
+        "11": 27,
+        "12": 0
+      },
+      "11": {
+        "01": 0,
+        "02": 0,
+        "03": 0,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 0,
+        "08": 0,
+        "09": 0,
+        "10": 34,
+        "11": 3646319,
+        "12": 13
+      },
+      "12": {
+        "01": 0,
+        "02": 0,
+        "03": 0,
+        "04": 0,
+        "05": 0,
+        "06": 0,
+        "07": 0,
+        "08": 0,
+        "09": 0,
+        "10": 0,
+        "11": 26,
+        "12": 3668337
+      }
+    },
+    "wrong_month_pairs": [
+      {
+        "actual_month": "02",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 3,
+        "source_month": "01"
+      },
+      {
+        "actual_month": "01",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 11,
+        "source_month": "02"
+      },
+      {
+        "actual_month": "03",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 2,
+        "source_month": "02"
+      },
+      {
+        "actual_month": "02",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 19,
+        "source_month": "03"
+      },
+      {
+        "actual_month": "04",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 2,
+        "source_month": "03"
+      },
+      {
+        "actual_month": "03",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 4,
+        "source_month": "04"
+      },
+      {
+        "actual_month": "05",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 1,
+        "source_month": "04"
+      },
+      {
+        "actual_month": "04",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 13,
+        "source_month": "05"
+      },
+      {
+        "actual_month": "06",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 13,
+        "source_month": "05"
+      },
+      {
+        "actual_month": "05",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 42,
+        "source_month": "06"
+      },
+      {
+        "actual_month": "07",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 3,
+        "source_month": "06"
+      },
+      {
+        "actual_month": "06",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 15,
+        "source_month": "07"
+      },
+      {
+        "actual_month": "08",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 29,
+        "source_month": "07"
+      },
+      {
+        "actual_month": "07",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 17,
+        "source_month": "08"
+      },
+      {
+        "actual_month": "09",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 32,
+        "source_month": "08"
+      },
+      {
+        "actual_month": "08",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 31,
+        "source_month": "09"
+      },
+      {
+        "actual_month": "10",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 15,
+        "source_month": "09"
+      },
+      {
+        "actual_month": "09",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 12,
+        "source_month": "10"
+      },
+      {
+        "actual_month": "11",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 27,
+        "source_month": "10"
+      },
+      {
+        "actual_month": "10",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 34,
+        "source_month": "11"
+      },
+      {
+        "actual_month": "12",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 13,
+        "source_month": "11"
+      },
+      {
+        "actual_month": "11",
+        "adjacent_month": true,
+        "composite_match_rows_in_actual_month_file": 0,
+        "exact_match_rows_in_actual_month_file": 0,
+        "row_count": 26,
+        "source_month": "12"
+      }
+    ]
+  },
+  "out_of_year_pickups": {
+    "after_2024": 7,
+    "before_2024": 49,
+    "classification_counts": [
+      {
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "row_count": 41
+      },
+      {
+        "audit_classification": "future_record_after_2024",
+        "row_count": 5
+      },
+      {
+        "audit_classification": "plausible_cross_boundary_record",
+        "row_count": 10
+      }
+    ],
+    "classification_rule": "Adjacent Dec-31/Jan-1 records with ordered nearby dropoff are plausible boundary records; years outside 2023-2025 or negative durations are flagged as apparent corruption; remaining records retain historical/future labels.",
+    "records": [
+      {
+        "DOLocationID": 263,
+        "PULocationID": 138,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 37.3,
+        "payment_type": 1,
+        "source_month": "05",
+        "total_amount": 62.68,
+        "tpep_dropoff_datetime": "2002-12-31T17:24:07",
+        "tpep_pickup_datetime": "2002-12-31T16:46:07",
+        "trip_distance": 7.77
+      },
+      {
+        "DOLocationID": 231,
+        "PULocationID": 170,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 33.1,
+        "payment_type": 1,
+        "source_month": "04",
+        "total_amount": 45.72,
+        "tpep_dropoff_datetime": "2002-12-31T22:14:22",
+        "tpep_pickup_datetime": "2002-12-31T22:10:04",
+        "trip_distance": 7.55
+      },
+      {
+        "DOLocationID": 162,
+        "PULocationID": 50,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 10.0,
+        "payment_type": 1,
+        "source_month": "03",
+        "total_amount": 18.0,
+        "tpep_dropoff_datetime": "2002-12-31T22:42:24",
+        "tpep_pickup_datetime": "2002-12-31T22:17:10",
+        "trip_distance": 1.4
+      },
+      {
+        "DOLocationID": 140,
+        "PULocationID": 237,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 7.9,
+        "payment_type": 2,
+        "source_month": "11",
+        "total_amount": 11.9,
+        "tpep_dropoff_datetime": "2002-12-31T22:23:55",
+        "tpep_pickup_datetime": "2002-12-31T22:17:43",
+        "trip_distance": 0.67
+      },
+      {
+        "DOLocationID": 68,
+        "PULocationID": 246,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 7.2,
+        "payment_type": 2,
+        "source_month": "04",
+        "total_amount": 11.2,
+        "tpep_dropoff_datetime": "2003-01-01T18:58:09",
+        "tpep_pickup_datetime": "2002-12-31T22:19:28",
+        "trip_distance": 0.55
+      },
+      {
+        "DOLocationID": 170,
+        "PULocationID": 170,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": -6.5,
+        "payment_type": 3,
+        "source_month": "01",
+        "total_amount": -10.5,
+        "tpep_dropoff_datetime": "2002-12-31T23:05:41",
+        "tpep_pickup_datetime": "2002-12-31T22:59:39",
+        "trip_distance": 0.63
+      },
+      {
+        "DOLocationID": 170,
+        "PULocationID": 170,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 6.5,
+        "payment_type": 3,
+        "source_month": "01",
+        "total_amount": 10.5,
+        "tpep_dropoff_datetime": "2002-12-31T23:05:41",
+        "tpep_pickup_datetime": "2002-12-31T22:59:39",
+        "trip_distance": 0.63
+      },
+      {
+        "DOLocationID": 124,
+        "PULocationID": 132,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 21.9,
+        "payment_type": 2,
+        "source_month": "03",
+        "total_amount": 25.15,
+        "tpep_dropoff_datetime": "2003-01-01T14:58:35",
+        "tpep_pickup_datetime": "2002-12-31T23:08:30",
+        "trip_distance": 5.34
+      },
+      {
+        "DOLocationID": 148,
+        "PULocationID": 234,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 17.7,
+        "payment_type": 2,
+        "source_month": "04",
+        "total_amount": 22.7,
+        "tpep_dropoff_datetime": "2003-01-01T20:22:32",
+        "tpep_pickup_datetime": "2002-12-31T23:09:40",
+        "trip_distance": 2.12
+      },
+      {
+        "DOLocationID": 138,
+        "PULocationID": 162,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 45.7,
+        "payment_type": 1,
+        "source_month": "05",
+        "total_amount": 70.97,
+        "tpep_dropoff_datetime": "2003-01-01T15:12:59",
+        "tpep_pickup_datetime": "2002-12-31T23:10:22",
+        "trip_distance": 11.08
+      },
+      {
+        "DOLocationID": 177,
+        "PULocationID": 138,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 48.5,
+        "payment_type": 1,
+        "source_month": "05",
+        "total_amount": 69.3,
+        "tpep_dropoff_datetime": "2003-01-01T21:07:48",
+        "tpep_pickup_datetime": "2002-12-31T23:19:30",
+        "trip_distance": 12.21
+      },
+      {
+        "DOLocationID": 264,
+        "PULocationID": 193,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 49.9,
+        "payment_type": 2,
+        "source_month": "06",
+        "total_amount": 53.9,
+        "tpep_dropoff_datetime": "2008-12-31T23:01:42",
+        "tpep_pickup_datetime": "2008-12-31T00:00:00",
+        "trip_distance": 5.19
+      },
+      {
+        "DOLocationID": 211,
+        "PULocationID": 141,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 11.4,
+        "payment_type": 1,
+        "source_month": "02",
+        "total_amount": 19.9,
+        "tpep_dropoff_datetime": "2008-12-31T23:04:09",
+        "tpep_pickup_datetime": "2008-12-31T22:52:49",
+        "trip_distance": 1.62
+      },
+      {
+        "DOLocationID": 1,
+        "PULocationID": 230,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 99.3,
+        "payment_type": 2,
+        "source_month": "11",
+        "total_amount": 121.3,
+        "tpep_dropoff_datetime": "2009-01-01T16:38:13",
+        "tpep_pickup_datetime": "2008-12-31T23:03:07",
+        "trip_distance": 20.74
+      },
+      {
+        "DOLocationID": 237,
+        "PULocationID": 163,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 7.2,
+        "payment_type": 2,
+        "source_month": "09",
+        "total_amount": 12.2,
+        "tpep_dropoff_datetime": "2009-01-01T20:25:11",
+        "tpep_pickup_datetime": "2008-12-31T23:03:46",
+        "trip_distance": 0.71
+      },
+      {
+        "DOLocationID": 170,
+        "PULocationID": 43,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 19.8,
+        "payment_type": 1,
+        "source_month": "12",
+        "total_amount": 29.75,
+        "tpep_dropoff_datetime": "2009-01-01T16:16:12",
+        "tpep_pickup_datetime": "2008-12-31T23:03:59",
+        "trip_distance": 2.4
+      },
+      {
+        "DOLocationID": 211,
+        "PULocationID": 132,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 70.0,
+        "payment_type": 1,
+        "source_month": "05",
+        "total_amount": 83.0,
+        "tpep_dropoff_datetime": "2009-01-01T09:31:29",
+        "tpep_pickup_datetime": "2008-12-31T23:04:30",
+        "trip_distance": 19.06
+      },
+      {
+        "DOLocationID": 100,
+        "PULocationID": 132,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 70.0,
+        "payment_type": 1,
+        "source_month": "09",
+        "total_amount": 105.23,
+        "tpep_dropoff_datetime": "2009-01-01T19:10:54",
+        "tpep_pickup_datetime": "2008-12-31T23:05:26",
+        "trip_distance": 17.86
+      },
+      {
+        "DOLocationID": 161,
+        "PULocationID": 132,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 70.0,
+        "payment_type": 1,
+        "source_month": "04",
+        "total_amount": 95.69,
+        "tpep_dropoff_datetime": "2009-01-01T16:10:33",
+        "tpep_pickup_datetime": "2008-12-31T23:06:01",
+        "trip_distance": 16.87
+      },
+      {
+        "DOLocationID": 132,
+        "PULocationID": 230,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 70.0,
+        "payment_type": 1,
+        "source_month": "06",
+        "total_amount": 97.13,
+        "tpep_dropoff_datetime": "2009-01-01T16:23:07",
+        "tpep_pickup_datetime": "2008-12-31T23:36:56",
+        "trip_distance": 18.93
+      },
+      {
+        "DOLocationID": 162,
+        "PULocationID": 132,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 70.0,
+        "payment_type": 1,
+        "source_month": "12",
+        "total_amount": 99.23,
+        "tpep_dropoff_datetime": "2009-01-01T13:22:34",
+        "tpep_pickup_datetime": "2008-12-31T23:58:01",
+        "trip_distance": 17.77
+      },
+      {
+        "DOLocationID": 163,
+        "PULocationID": 161,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 11.4,
+        "payment_type": 1,
+        "source_month": "05",
+        "total_amount": 19.68,
+        "tpep_dropoff_datetime": "2009-01-01T21:39:10",
+        "tpep_pickup_datetime": "2009-01-01T00:01:41",
+        "trip_distance": 1.24
+      },
+      {
+        "DOLocationID": 148,
+        "PULocationID": 79,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 9.3,
+        "payment_type": 1,
+        "source_month": "02",
+        "total_amount": 17.16,
+        "tpep_dropoff_datetime": "2009-01-01T00:48:28",
+        "tpep_pickup_datetime": "2009-01-01T00:02:13",
+        "trip_distance": 0.57
+      },
+      {
+        "DOLocationID": 164,
+        "PULocationID": 163,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 16.3,
+        "payment_type": 1,
+        "source_month": "07",
+        "total_amount": 29.64,
+        "tpep_dropoff_datetime": "2009-01-01T17:31:49",
+        "tpep_pickup_datetime": "2009-01-01T00:02:24",
+        "trip_distance": 1.52
+      },
+      {
+        "DOLocationID": 161,
+        "PULocationID": 237,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 11.4,
+        "payment_type": 2,
+        "source_month": "07",
+        "total_amount": 17.9,
+        "tpep_dropoff_datetime": "2009-01-01T00:13:25",
+        "tpep_pickup_datetime": "2009-01-01T00:02:36",
+        "trip_distance": 1.32
+      },
+      {
+        "DOLocationID": 262,
+        "PULocationID": 229,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 10.7,
+        "payment_type": 1,
+        "source_month": "08",
+        "total_amount": 18.84,
+        "tpep_dropoff_datetime": "2009-01-01T22:05:41",
+        "tpep_pickup_datetime": "2009-01-01T00:02:52",
+        "trip_distance": 1.92
+      },
+      {
+        "DOLocationID": 114,
+        "PULocationID": 138,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 44.3,
+        "payment_type": 2,
+        "source_month": "07",
+        "total_amount": 56.05,
+        "tpep_dropoff_datetime": "2009-01-01T00:31:45",
+        "tpep_pickup_datetime": "2009-01-01T00:03:01",
+        "trip_distance": 10.43
+      },
+      {
+        "DOLocationID": 79,
+        "PULocationID": 90,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 17.7,
+        "payment_type": 1,
+        "source_month": "08",
+        "total_amount": 26.7,
+        "tpep_dropoff_datetime": "2009-01-01T20:28:16",
+        "tpep_pickup_datetime": "2009-01-01T00:05:17",
+        "trip_distance": 2.5
+      },
+      {
+        "DOLocationID": 182,
+        "PULocationID": 138,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 45.7,
+        "payment_type": 2,
+        "source_month": "12",
+        "total_amount": 60.89,
+        "tpep_dropoff_datetime": "2009-01-01T00:30:36",
+        "tpep_pickup_datetime": "2009-01-01T00:06:17",
+        "trip_distance": 11.17
+      },
+      {
+        "DOLocationID": 238,
+        "PULocationID": 132,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 70.0,
+        "payment_type": 2,
+        "source_month": "05",
+        "total_amount": 87.69,
+        "tpep_dropoff_datetime": "2009-01-01T01:05:22",
+        "tpep_pickup_datetime": "2009-01-01T00:13:29",
+        "trip_distance": 19.97
+      },
+      {
+        "DOLocationID": 264,
+        "PULocationID": 138,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 50.6,
+        "payment_type": 2,
+        "source_month": "01",
+        "total_amount": 68.29,
+        "tpep_dropoff_datetime": "2009-01-01T01:13:00",
+        "tpep_pickup_datetime": "2009-01-01T00:24:09",
+        "trip_distance": 10.88
+      },
+      {
+        "DOLocationID": 13,
+        "PULocationID": 132,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 70.0,
+        "payment_type": 2,
+        "source_month": "10",
+        "total_amount": 82.69,
+        "tpep_dropoff_datetime": "2009-01-01T01:29:28",
+        "tpep_pickup_datetime": "2009-01-01T00:35:59",
+        "trip_distance": 28.8
+      },
+      {
+        "DOLocationID": 231,
+        "PULocationID": 100,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 17.7,
+        "payment_type": 2,
+        "source_month": "11",
+        "total_amount": 21.7,
+        "tpep_dropoff_datetime": "2009-01-01T00:55:12",
+        "tpep_pickup_datetime": "2009-01-01T00:38:49",
+        "trip_distance": 2.99
+      },
+      {
+        "DOLocationID": 129,
+        "PULocationID": 138,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 16.3,
+        "payment_type": 2,
+        "source_month": "06",
+        "total_amount": 25.55,
+        "tpep_dropoff_datetime": "2009-01-01T02:52:13",
+        "tpep_pickup_datetime": "2009-01-01T02:39:53",
+        "trip_distance": 2.98
+      },
+      {
+        "DOLocationID": 61,
+        "PULocationID": 132,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 43.6,
+        "payment_type": 2,
+        "source_month": "05",
+        "total_amount": 47.85,
+        "tpep_dropoff_datetime": "2009-01-01T06:08:16",
+        "tpep_pickup_datetime": "2009-01-01T05:36:19",
+        "trip_distance": 9.65
+      },
+      {
+        "DOLocationID": 230,
+        "PULocationID": 68,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 22.6,
+        "payment_type": 1,
+        "source_month": "09",
+        "total_amount": 33.25,
+        "tpep_dropoff_datetime": "2009-01-01T14:28:23",
+        "tpep_pickup_datetime": "2009-01-01T14:02:23",
+        "trip_distance": 2.05
+      },
+      {
+        "DOLocationID": 137,
+        "PULocationID": 138,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 40.8,
+        "payment_type": 1,
+        "source_month": "06",
+        "total_amount": 70.19,
+        "tpep_dropoff_datetime": "2009-01-02T14:18:27",
+        "tpep_pickup_datetime": "2009-01-01T22:52:24",
+        "trip_distance": 8.5
+      },
+      {
+        "DOLocationID": 264,
+        "PULocationID": 237,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 45.0,
+        "payment_type": 2,
+        "source_month": "01",
+        "total_amount": 50.0,
+        "tpep_dropoff_datetime": "2009-01-02T00:01:39",
+        "tpep_pickup_datetime": "2009-01-01T23:30:39",
+        "trip_distance": 10.99
+      },
+      {
+        "DOLocationID": 264,
+        "PULocationID": 137,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 4.4,
+        "payment_type": 2,
+        "source_month": "01",
+        "total_amount": 9.4,
+        "tpep_dropoff_datetime": "2009-01-02T00:01:40",
+        "tpep_pickup_datetime": "2009-01-01T23:58:40",
+        "trip_distance": 0.46
+      },
+      {
+        "DOLocationID": 68,
+        "PULocationID": 90,
+        "audit_classification": "plausible_cross_boundary_record",
+        "fare_amount": 5.1,
+        "payment_type": 1,
+        "source_month": "01",
+        "total_amount": 10.1,
+        "tpep_dropoff_datetime": "2023-12-31T23:42:00",
+        "tpep_pickup_datetime": "2023-12-31T23:39:17",
+        "trip_distance": 0.47
+      },
+      {
+        "DOLocationID": 246,
+        "PULocationID": 246,
+        "audit_classification": "plausible_cross_boundary_record",
+        "fare_amount": 7.2,
+        "payment_type": 2,
+        "source_month": "01",
+        "total_amount": 12.2,
+        "tpep_dropoff_datetime": "2023-12-31T23:48:03",
+        "tpep_pickup_datetime": "2023-12-31T23:41:02",
+        "trip_distance": 0.4
+      },
+      {
+        "DOLocationID": 137,
+        "PULocationID": 68,
+        "audit_classification": "plausible_cross_boundary_record",
+        "fare_amount": 10.7,
+        "payment_type": 1,
+        "source_month": "01",
+        "total_amount": 18.84,
+        "tpep_dropoff_datetime": "2023-12-31T23:57:07",
+        "tpep_pickup_datetime": "2023-12-31T23:47:28",
+        "trip_distance": 1.44
+      },
+      {
+        "DOLocationID": 237,
+        "PULocationID": 234,
+        "audit_classification": "plausible_cross_boundary_record",
+        "fare_amount": 17.0,
+        "payment_type": 1,
+        "source_month": "01",
+        "total_amount": 28.6,
+        "tpep_dropoff_datetime": "2024-01-01T00:04:32",
+        "tpep_pickup_datetime": "2023-12-31T23:49:12",
+        "trip_distance": 3.14
+      },
+      {
+        "DOLocationID": 244,
+        "PULocationID": 229,
+        "audit_classification": "plausible_cross_boundary_record",
+        "fare_amount": 33.1,
+        "payment_type": 1,
+        "source_month": "01",
+        "total_amount": 45.72,
+        "tpep_dropoff_datetime": "2024-01-01T00:13:12",
+        "tpep_pickup_datetime": "2023-12-31T23:54:27",
+        "trip_distance": 7.7
+      },
+      {
+        "DOLocationID": 237,
+        "PULocationID": 163,
+        "audit_classification": "plausible_cross_boundary_record",
+        "fare_amount": 6.5,
+        "payment_type": 1,
+        "source_month": "01",
+        "total_amount": 13.5,
+        "tpep_dropoff_datetime": "2024-01-01T00:00:28",
+        "tpep_pickup_datetime": "2023-12-31T23:56:45",
+        "trip_distance": 0.97
+      },
+      {
+        "DOLocationID": 142,
+        "PULocationID": 236,
+        "audit_classification": "plausible_cross_boundary_record",
+        "fare_amount": 15.6,
+        "payment_type": 1,
+        "source_month": "01",
+        "total_amount": 21.6,
+        "tpep_dropoff_datetime": "2024-01-01T00:12:06",
+        "tpep_pickup_datetime": "2023-12-31T23:56:46",
+        "trip_distance": 2.38
+      },
+      {
+        "DOLocationID": 211,
+        "PULocationID": 144,
+        "audit_classification": "plausible_cross_boundary_record",
+        "fare_amount": 5.8,
+        "payment_type": 1,
+        "source_month": "01",
+        "total_amount": 12.96,
+        "tpep_dropoff_datetime": "2024-01-01T00:01:50",
+        "tpep_pickup_datetime": "2023-12-31T23:57:17",
+        "trip_distance": 0.53
+      },
+      {
+        "DOLocationID": 217,
+        "PULocationID": 138,
+        "audit_classification": "plausible_cross_boundary_record",
+        "fare_amount": 33.1,
+        "payment_type": 2,
+        "source_month": "01",
+        "total_amount": 42.35,
+        "tpep_dropoff_datetime": "2024-01-01T00:13:06",
+        "tpep_pickup_datetime": "2023-12-31T23:58:35",
+        "trip_distance": 8.39
+      },
+      {
+        "DOLocationID": 170,
+        "PULocationID": 161,
+        "audit_classification": "plausible_cross_boundary_record",
+        "fare_amount": 10.0,
+        "payment_type": 1,
+        "source_month": "01",
+        "total_amount": 18.75,
+        "tpep_dropoff_datetime": "2024-01-01T00:08:37",
+        "tpep_pickup_datetime": "2023-12-31T23:58:37",
+        "trip_distance": 0.59
+      },
+      {
+        "DOLocationID": 52,
+        "PULocationID": 164,
+        "audit_classification": "future_record_after_2024",
+        "fare_amount": 33.1,
+        "payment_type": 1,
+        "source_month": "12",
+        "total_amount": 47.62,
+        "tpep_dropoff_datetime": "2025-01-06T21:16:06",
+        "tpep_pickup_datetime": "2025-01-06T13:52:50",
+        "trip_distance": 7.45
+      },
+      {
+        "DOLocationID": 68,
+        "PULocationID": 43,
+        "audit_classification": "future_record_after_2024",
+        "fare_amount": 14.2,
+        "payment_type": 1,
+        "source_month": "12",
+        "total_amount": 20.7,
+        "tpep_dropoff_datetime": "2025-01-16T17:32:36",
+        "tpep_pickup_datetime": "2025-01-16T10:16:49",
+        "trip_distance": 1.54
+      },
+      {
+        "DOLocationID": 68,
+        "PULocationID": 68,
+        "audit_classification": "future_record_after_2024",
+        "fare_amount": 29.6,
+        "payment_type": 1,
+        "source_month": "12",
+        "total_amount": 43.25,
+        "tpep_dropoff_datetime": "2025-02-09T04:18:38",
+        "tpep_pickup_datetime": "2025-02-09T03:46:10",
+        "trip_distance": 4.02
+      },
+      {
+        "DOLocationID": 163,
+        "PULocationID": 234,
+        "audit_classification": "future_record_after_2024",
+        "fare_amount": 28.2,
+        "payment_type": 2,
+        "source_month": "12",
+        "total_amount": 33.2,
+        "tpep_dropoff_datetime": "2025-03-02T12:12:43",
+        "tpep_pickup_datetime": "2025-03-02T11:38:31",
+        "trip_distance": 2.71
+      },
+      {
+        "DOLocationID": 239,
+        "PULocationID": 48,
+        "audit_classification": "future_record_after_2024",
+        "fare_amount": 11.4,
+        "payment_type": 1,
+        "source_month": "12",
+        "total_amount": 19.68,
+        "tpep_dropoff_datetime": "2025-03-23T22:52:56",
+        "tpep_pickup_datetime": "2025-03-23T20:42:06",
+        "trip_distance": 2.19
+      },
+      {
+        "DOLocationID": 233,
+        "PULocationID": 138,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 42.2,
+        "payment_type": 1,
+        "source_month": "06",
+        "total_amount": 73.07,
+        "tpep_dropoff_datetime": "2026-06-26T23:47:51",
+        "tpep_pickup_datetime": "2026-06-26T23:26:55",
+        "trip_distance": 10.96
+      },
+      {
+        "DOLocationID": 264,
+        "PULocationID": 233,
+        "audit_classification": "apparent_timestamp_corruption_or_implausible_year",
+        "fare_amount": 5.8,
+        "payment_type": 1,
+        "source_month": "06",
+        "total_amount": 13.5,
+        "tpep_dropoff_datetime": "2026-06-27T20:59:10",
+        "tpep_pickup_datetime": "2026-06-26T23:53:12",
+        "trip_distance": 0.56
+      }
+    ],
+    "total_records": 56
+  },
+  "passenger_count_payment_type_structure": {
+    "annual": {
+      "passenger_missing_payment_nonzero": 0,
+      "passenger_missing_payment_zero": 4091232,
+      "passenger_missing_total": 4091232,
+      "passenger_present_payment_zero": 0,
+      "payment_zero_total": 4091232
+    },
+    "interpretation": "Exact co-occurrence and aligned missingness in provider-related fields are evidence of systematic schema/provider structure rather than independent random missingness; no imputation or recoding was performed.",
+    "month_by_month": [
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 140162,
+        "passenger_missing_total": 140162,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 140162,
+        "source_month": "01"
+      },
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 185610,
+        "passenger_missing_total": 185610,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 185610,
+        "source_month": "02"
+      },
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 426190,
+        "passenger_missing_total": 426190,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 426190,
+        "source_month": "03"
+      },
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 408576,
+        "passenger_missing_total": 408576,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 408576,
+        "source_month": "04"
+      },
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 404666,
+        "passenger_missing_total": 404666,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 404666,
+        "source_month": "05"
+      },
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 410781,
+        "passenger_missing_total": 410781,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 410781,
+        "source_month": "06"
+      },
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 278989,
+        "passenger_missing_total": 278989,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 278989,
+        "source_month": "07"
+      },
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 258667,
+        "passenger_missing_total": 258667,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 258667,
+        "source_month": "08"
+      },
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 483731,
+        "passenger_missing_total": 483731,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 483731,
+        "source_month": "09"
+      },
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 393895,
+        "passenger_missing_total": 393895,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 393895,
+        "source_month": "10"
+      },
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 373674,
+        "passenger_missing_total": 373674,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 373674,
+        "source_month": "11"
+      },
+      {
+        "passenger_missing_payment_nonzero": 0,
+        "passenger_missing_payment_zero": 326291,
+        "passenger_missing_total": 326291,
+        "passenger_present_payment_zero": 0,
+        "payment_zero_total": 326291,
+        "source_month": "12"
+      }
+    ],
+    "other_field_missingness_by_payment_group": [
+      {
+        "Airport_fee_missing": 4091232,
+        "RatecodeID_missing": 4091232,
+        "VendorID_missing": 0,
+        "congestion_surcharge_missing": 4091232,
+        "payment_group": "payment_type_0",
+        "rows": 4091232,
+        "store_and_fwd_flag_missing": 4091232
+      },
+      {
+        "Airport_fee_missing": 0,
+        "RatecodeID_missing": 0,
+        "VendorID_missing": 0,
+        "congestion_surcharge_missing": 0,
+        "payment_group": "payment_type_nonzero",
+        "rows": 37078488,
+        "store_and_fwd_flag_missing": 0
+      }
+    ]
+  },
+  "performance": {
+    "approximate_peak_temporary_disk_bytes_sampled": 722321360,
+    "audit_runtime_seconds": 185.70958689998952,
+    "duckdb_memory_limit": "2GB",
+    "duckdb_streamed_row_count": 41169720,
+    "duckdb_threads": 1,
+    "duplicate_detection_strategy": "DuckDB computes 64-bit hashes only to discover candidate groups under the memory cap; every candidate is then grouped/compared on the complete 19-column row or complete 7-column composite key. A hash collision therefore cannot create a reported duplicate.",
+    "full_annual_pandas_load_used": false,
+    "method": "DuckDB out-of-core scans and GROUP BY/join operations over Parquet; PyArrow metadata only",
+    "temporary_disk_measurement_note": "Directory size sampled every 0.25 seconds; approximate, not an exact maximum.",
+    "temporary_storage_strategy": "Isolated OS temporary directory containing the DuckDB database and spill directory; automatically removed after the audit"
+  },
+  "raw_integrity": {
+    "all_12_raw_files_present": true,
+    "all_12_validation_reports_present": true,
+    "all_current_hashes_match_manifest_and_monthly_validation": true,
+    "annual_raw_file_size_bytes": 693001713,
+    "annual_raw_row_count": 41169720,
+    "annual_row_count_unchanged": true,
+    "files": [
+      {
+        "file_size_bytes": 49961641,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-01.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+          "manifest_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+          "manifest_validation_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+          "monthly_current_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+          "monthly_recorded_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510"
+        },
+        "month": "01",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 0,
+        "monthly_within_composite_duplicate_groups": 0,
+        "monthly_within_exact_duplicate_excess_rows": 0,
+        "monthly_within_exact_duplicate_groups": 0,
+        "parquet_metadata_rows": 2964624,
+        "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_01.validation.json"
+      },
+      {
+        "file_size_bytes": 50349284,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-02.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+          "manifest_sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+          "manifest_validation_sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+          "monthly_current_sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+          "monthly_recorded_sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20"
+        },
+        "month": "02",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 1,
+        "monthly_within_composite_duplicate_groups": 1,
+        "monthly_within_exact_duplicate_excess_rows": 1,
+        "monthly_within_exact_duplicate_groups": 1,
+        "parquet_metadata_rows": 3007526,
+        "sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_02.validation.json"
+      },
+      {
+        "file_size_bytes": 60078280,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-03.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+          "manifest_sha256": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+          "manifest_validation_sha256": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+          "monthly_current_sha256": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+          "monthly_recorded_sha256": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823"
+        },
+        "month": "03",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 0,
+        "monthly_within_composite_duplicate_groups": 0,
+        "monthly_within_exact_duplicate_excess_rows": 0,
+        "monthly_within_exact_duplicate_groups": 0,
+        "parquet_metadata_rows": 3582628,
+        "sha256": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_03.validation.json"
+      },
+      {
+        "file_size_bytes": 59133625,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-04.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+          "manifest_sha256": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+          "manifest_validation_sha256": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+          "monthly_current_sha256": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+          "monthly_recorded_sha256": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89"
+        },
+        "month": "04",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 0,
+        "monthly_within_composite_duplicate_groups": 0,
+        "monthly_within_exact_duplicate_excess_rows": 0,
+        "monthly_within_exact_duplicate_groups": 0,
+        "parquet_metadata_rows": 3514289,
+        "sha256": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_04.validation.json"
+      },
+      {
+        "file_size_bytes": 62553128,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-05.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+          "manifest_sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+          "manifest_validation_sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+          "monthly_current_sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+          "monthly_recorded_sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23"
+        },
+        "month": "05",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 0,
+        "monthly_within_composite_duplicate_groups": 0,
+        "monthly_within_exact_duplicate_excess_rows": 0,
+        "monthly_within_exact_duplicate_groups": 0,
+        "parquet_metadata_rows": 3723833,
+        "sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_05.validation.json"
+      },
+      {
+        "file_size_bytes": 59859922,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-06.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+          "manifest_sha256": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+          "manifest_validation_sha256": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+          "monthly_current_sha256": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+          "monthly_recorded_sha256": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c"
+        },
+        "month": "06",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 0,
+        "monthly_within_composite_duplicate_groups": 0,
+        "monthly_within_exact_duplicate_excess_rows": 0,
+        "monthly_within_exact_duplicate_groups": 0,
+        "parquet_metadata_rows": 3539193,
+        "sha256": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_06.validation.json"
+      },
+      {
+        "file_size_bytes": 52299432,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-07.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+          "manifest_sha256": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+          "manifest_validation_sha256": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+          "monthly_current_sha256": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+          "monthly_recorded_sha256": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070"
+        },
+        "month": "07",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 1,
+        "monthly_within_composite_duplicate_groups": 1,
+        "monthly_within_exact_duplicate_excess_rows": 1,
+        "monthly_within_exact_duplicate_groups": 1,
+        "parquet_metadata_rows": 3076903,
+        "sha256": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_07.validation.json"
+      },
+      {
+        "file_size_bytes": 51067350,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-08.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+          "manifest_sha256": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+          "manifest_validation_sha256": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+          "monthly_current_sha256": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+          "monthly_recorded_sha256": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb"
+        },
+        "month": "08",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 0,
+        "monthly_within_composite_duplicate_groups": 0,
+        "monthly_within_exact_duplicate_excess_rows": 0,
+        "monthly_within_exact_duplicate_groups": 0,
+        "parquet_metadata_rows": 2979183,
+        "sha256": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_08.validation.json"
+      },
+      {
+        "file_size_bytes": 61170186,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-09.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+          "manifest_sha256": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+          "manifest_validation_sha256": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+          "monthly_current_sha256": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+          "monthly_recorded_sha256": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843"
+        },
+        "month": "09",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 0,
+        "monthly_within_composite_duplicate_groups": 0,
+        "monthly_within_exact_duplicate_excess_rows": 0,
+        "monthly_within_exact_duplicate_groups": 0,
+        "parquet_metadata_rows": 3633030,
+        "sha256": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_09.validation.json"
+      },
+      {
+        "file_size_bytes": 64346071,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-10.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+          "manifest_sha256": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+          "manifest_validation_sha256": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+          "monthly_current_sha256": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+          "monthly_recorded_sha256": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650"
+        },
+        "month": "10",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 2,
+        "monthly_within_composite_duplicate_groups": 2,
+        "monthly_within_exact_duplicate_excess_rows": 2,
+        "monthly_within_exact_duplicate_groups": 2,
+        "parquet_metadata_rows": 3833771,
+        "sha256": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_10.validation.json"
+      },
+      {
+        "file_size_bytes": 60658709,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-11.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+          "manifest_sha256": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+          "manifest_validation_sha256": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+          "monthly_current_sha256": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+          "monthly_recorded_sha256": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b"
+        },
+        "month": "11",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 0,
+        "monthly_within_composite_duplicate_groups": 0,
+        "monthly_within_exact_duplicate_excess_rows": 0,
+        "monthly_within_exact_duplicate_groups": 0,
+        "parquet_metadata_rows": 3646369,
+        "sha256": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_11.validation.json"
+      },
+      {
+        "file_size_bytes": 61524085,
+        "local_relative_path": "data/raw/taxi/yellow_tripdata_2024-12.parquet",
+        "manifest_hash_fields_checked": {
+          "manifest_acquisition_sha256": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78",
+          "manifest_sha256": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78",
+          "manifest_validation_sha256": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78",
+          "monthly_current_sha256": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78",
+          "monthly_recorded_sha256": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78"
+        },
+        "month": "12",
+        "monthly_validation_status": "passed_with_warnings",
+        "monthly_within_composite_duplicate_excess_rows": 0,
+        "monthly_within_composite_duplicate_groups": 0,
+        "monthly_within_exact_duplicate_excess_rows": 0,
+        "monthly_within_exact_duplicate_groups": 0,
+        "parquet_metadata_rows": 3668371,
+        "sha256": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78",
+        "validation_report": "reports/data_validation/nyc_tlc_yellow_taxi_2024_12.validation.json"
+      }
+    ]
+  },
+  "safety": {
+    "notebook_modified": false,
+    "raw_files_modified": false,
+    "records_cleaned": false,
+    "records_deduplicated": false,
+    "statistical_models_modified": false
+  },
+  "tip_related_structure": {
+    "card_cash_and_payment_zero_diagnostics": {
+      "card_negative_tip_percent": 0.0006107941312141448,
+      "card_negative_tip_rows": 186,
+      "card_nonpositive_fare_rows": 1347,
+      "card_rows": 30452159,
+      "card_tip_percentage_undefined_or_unstable_rows": 1347,
+      "card_zero_fare_rows": 1108,
+      "cash_positive_tip_rows": 2173,
+      "cash_rows": 5540088,
+      "payment_zero_max_tip": 104.25,
+      "payment_zero_min_tip": -2.0,
+      "payment_zero_missing_tip": 0,
+      "payment_zero_negative_tip": 1,
+      "payment_zero_positive_tip": 660945,
+      "payment_zero_rows": 4091232,
+      "payment_zero_zero_tip": 3430286
+    },
+    "payment_type_distribution_by_month": [
+      {
+        "payment_type": 0,
+        "row_count": 140162,
+        "source_month": "01"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2319046,
+        "source_month": "01"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 439191,
+        "source_month": "01"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 19597,
+        "source_month": "01"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 46628,
+        "source_month": "01"
+      },
+      {
+        "payment_type": 0,
+        "row_count": 185610,
+        "source_month": "02"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2342010,
+        "source_month": "02"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 413254,
+        "source_month": "02"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 18911,
+        "source_month": "02"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 47741,
+        "source_month": "02"
+      },
+      {
+        "payment_type": 0,
+        "row_count": 426190,
+        "source_month": "03"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2597102,
+        "source_month": "03"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 477660,
+        "source_month": "03"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 23458,
+        "source_month": "03"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 58218,
+        "source_month": "03"
+      },
+      {
+        "payment_type": 0,
+        "row_count": 408576,
+        "source_month": "04"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2555569,
+        "source_month": "04"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 470436,
+        "source_month": "04"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 22610,
+        "source_month": "04"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 57096,
+        "source_month": "04"
+      },
+      {
+        "payment_type": 5,
+        "row_count": 2,
+        "source_month": "04"
+      },
+      {
+        "payment_type": 0,
+        "row_count": 404666,
+        "source_month": "05"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2727878,
+        "source_month": "05"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 502495,
+        "source_month": "05"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 24494,
+        "source_month": "05"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 64300,
+        "source_month": "05"
+      },
+      {
+        "payment_type": 0,
+        "row_count": 410781,
+        "source_month": "06"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2570324,
+        "source_month": "06"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 470031,
+        "source_month": "06"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 24282,
+        "source_month": "06"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 63775,
+        "source_month": "06"
+      },
+      {
+        "payment_type": 0,
+        "row_count": 278989,
+        "source_month": "07"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2252669,
+        "source_month": "07"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 454577,
+        "source_month": "07"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 24728,
+        "source_month": "07"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 65938,
+        "source_month": "07"
+      },
+      {
+        "payment_type": 5,
+        "row_count": 2,
+        "source_month": "07"
+      },
+      {
+        "payment_type": 0,
+        "row_count": 258667,
+        "source_month": "08"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2176509,
+        "source_month": "08"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 449387,
+        "source_month": "08"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 24997,
+        "source_month": "08"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 69623,
+        "source_month": "08"
+      },
+      {
+        "payment_type": 0,
+        "row_count": 483731,
+        "source_month": "09"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2604671,
+        "source_month": "09"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 445230,
+        "source_month": "09"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 25337,
+        "source_month": "09"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 74061,
+        "source_month": "09"
+      },
+      {
+        "payment_type": 0,
+        "row_count": 393895,
+        "source_month": "10"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2854092,
+        "source_month": "10"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 477350,
+        "source_month": "10"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 27546,
+        "source_month": "10"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 80888,
+        "source_month": "10"
+      },
+      {
+        "payment_type": 0,
+        "row_count": 373674,
+        "source_month": "11"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2718920,
+        "source_month": "11"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 449826,
+        "source_month": "11"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 26845,
+        "source_month": "11"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 77104,
+        "source_month": "11"
+      },
+      {
+        "payment_type": 0,
+        "row_count": 326291,
+        "source_month": "12"
+      },
+      {
+        "payment_type": 1,
+        "row_count": 2733369,
+        "source_month": "12"
+      },
+      {
+        "payment_type": 2,
+        "row_count": 490651,
+        "source_month": "12"
+      },
+      {
+        "payment_type": 3,
+        "row_count": 28938,
+        "source_month": "12"
+      },
+      {
+        "payment_type": 4,
+        "row_count": 89122,
+        "source_month": "12"
+      }
+    ],
+    "tip_amount_distribution_by_payment_type": [
+      {
+        "maximum_tip": 104.25,
+        "mean_tip": 0.75811544542058,
+        "median": 0.0,
+        "minimum_tip": -2.0,
+        "missing_tip": 0,
+        "negative_tip": 1,
+        "payment_type": 0,
+        "positive_tip": 660945,
+        "q25": 0.0,
+        "q75": 0.0,
+        "q95": 5.0,
+        "q99": 10.96,
+        "row_count": 4091232,
+        "zero_tip": 3430286
+      },
+      {
+        "maximum_tip": 999.99,
+        "mean_tip": 4.368150089631447,
+        "median": 3.25,
+        "minimum_tip": -92.35,
+        "missing_tip": 0,
+        "negative_tip": 186,
+        "payment_type": 1,
+        "positive_tip": 28673460,
+        "q25": 2.15,
+        "q75": 5.0,
+        "q95": 13.53,
+        "q99": 19.71,
+        "row_count": 30452159,
+        "zero_tip": 1778513
+      },
+      {
+        "maximum_tip": 297.3,
+        "mean_tip": 0.0030662653734020093,
+        "median": 0.0,
+        "minimum_tip": 0.0,
+        "missing_tip": 0,
+        "negative_tip": 0,
+        "payment_type": 2,
+        "positive_tip": 2173,
+        "q25": 0.0,
+        "q75": 0.0,
+        "q95": 0.0,
+        "q99": 0.0,
+        "row_count": 5540088,
+        "zero_tip": 5537915
+      },
+      {
+        "maximum_tip": 168.45,
+        "mean_tip": 0.022822689833175088,
+        "median": 0.0,
+        "minimum_tip": -88.08,
+        "missing_tip": 0,
+        "negative_tip": 637,
+        "payment_type": 3,
+        "positive_tip": 1362,
+        "q25": 0.0,
+        "q75": 0.0,
+        "q95": 0.0,
+        "q99": 0.0,
+        "row_count": 291743,
+        "zero_tip": 289744
+      },
+      {
+        "maximum_tip": 300.0,
+        "mean_tip": 0.050076979813566735,
+        "median": 0.0,
+        "minimum_tip": -300.0,
+        "missing_tip": 0,
+        "negative_tip": 507,
+        "payment_type": 4,
+        "positive_tip": 6342,
+        "q25": 0.0,
+        "q75": 0.0,
+        "q95": 0.0,
+        "q99": 0.0,
+        "row_count": 794494,
+        "zero_tip": 787645
+      },
+      {
+        "maximum_tip": 0.0,
+        "mean_tip": 0.0,
+        "median": 0.0,
+        "minimum_tip": 0.0,
+        "missing_tip": 0,
+        "negative_tip": 0,
+        "payment_type": 5,
+        "positive_tip": 0,
+        "q25": 0.0,
+        "q75": 0.0,
+        "q95": 0.0,
+        "q99": 0.0,
+        "row_count": 4,
+        "zero_tip": 4
+      }
+    ],
+    "unstable_tip_percentage_definition_for_audit": "Card row with missing/non-finite tip or missing/non-finite/nonpositive fare denominator. This is diagnostic and is not a final tip outcome definition."
+  },
+  "warnings": [
+    "Four exact/composite duplicate excess rows remain within monthly files; no cross-file duplicate group was found.",
+    "There are 364 same-year pickups stored in a nonmatching nominal month file, although none matches a row in its actual-month file on the full row or approved composite key.",
+    "There are 56 pickup timestamps outside calendar 2024 and 20 dropoffs beyond the immediate month boundary; these records were audited but not changed.",
+    "Missing passenger_count and payment_type=0 are exactly coextensive (4,091,232 rows), with aligned provider-related field missingness.",
+    "Tip-related edge cases include negative card tips, nonpositive card fares, positive cash tips, and nonzero tips on payment_type=0 records."
+  ]
+}
