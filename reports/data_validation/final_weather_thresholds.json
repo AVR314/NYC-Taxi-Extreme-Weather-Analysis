@@ -1,0 +1,1712 @@
+{
+  "analysis_period": {
+    "calendar_days": 366,
+    "end": "2024-12-31",
+    "start": "2024-01-01"
+  },
+  "event_overlap_summary": {
+    "dates_with_at_least_two_events": [
+      {
+        "date": "2024-01-16",
+        "event_count": 2,
+        "events": [
+          "extreme_cold",
+          "snow_day"
+        ]
+      },
+      {
+        "date": "2024-04-03",
+        "event_count": 2,
+        "events": [
+          "extreme_rain",
+          "extreme_wind"
+        ]
+      },
+      {
+        "date": "2024-08-06",
+        "event_count": 2,
+        "events": [
+          "extreme_rain",
+          "extreme_heat"
+        ]
+      },
+      {
+        "date": "2024-12-21",
+        "event_count": 2,
+        "events": [
+          "extreme_cold",
+          "snow_day"
+        ]
+      }
+    ],
+    "dates_with_exactly_one_event": 54,
+    "dates_with_exactly_three_events": 0,
+    "dates_with_exactly_two_events": 4,
+    "dates_with_four_or_more_events": 0,
+    "dates_with_zero_events": 308,
+    "mutually_exclusive_categories_created": false
+  },
+  "historical_period": {
+    "calendar_days": 3287,
+    "end": "2023-12-31",
+    "start": "2015-01-01"
+  },
+  "implementation_version": "1.0.0",
+  "input_provenance": {
+    "duplicate_station_date_rows": 0,
+    "frozen_specification_hashes": {
+      "C:/Users/avish/Desktop/Statistical_Theory_Final_Project/docs/final_weather_design_specification.md": "EA80D6F0BA9766851DE78FD10FF15BFC4DF9B51C1C5590C46289D3E56E6D47AD",
+      "C:/Users/avish/Desktop/Statistical_Theory_Final_Project/docs/final_weather_variable_specification.md": "E875685AE40DA1E782B64ACBEF4841DB8FC769E0FE06D7504EE9B45ADDCEB8CF"
+    },
+    "quality_flagged_counts": {
+      "USW00014732": {
+        "AWND": 0,
+        "PRCP": 0,
+        "SNOW": 0,
+        "TMAX": 0,
+        "TMIN": 0
+      },
+      "USW00014734": {
+        "AWND": 0,
+        "PRCP": 0,
+        "SNOW": 0,
+        "TMAX": 0,
+        "TMIN": 0
+      },
+      "USW00094728": {
+        "AWND": 0,
+        "PRCP": 0,
+        "SNOW": 0,
+        "TMAX": 0,
+        "TMIN": 0
+      },
+      "USW00094789": {
+        "AWND": 0,
+        "PRCP": 0,
+        "SNOW": 0,
+        "TMAX": 0,
+        "TMIN": 0
+      }
+    },
+    "raw_file_count": 50,
+    "upstream_characterization_sha256": "d90830e83ce8ce951b209705e1d7c042d5f59df4e2822b4e46addae41e95ca85"
+  },
+  "primary_2024_events": {
+    "extreme_cold": {
+      "event_count": 9,
+      "event_dates": [
+        "2024-01-16",
+        "2024-01-17",
+        "2024-01-18",
+        "2024-01-20",
+        "2024-01-21",
+        "2024-02-25",
+        "2024-12-21",
+        "2024-12-22",
+        "2024-12-23"
+      ],
+      "first_event_date": "2024-01-16",
+      "last_event_date": "2024-12-23",
+      "low_event_count_classification": "sparse_low_power",
+      "non_event_count": 357
+    },
+    "extreme_heat": {
+      "event_count": 18,
+      "event_dates": [
+        "2024-06-20",
+        "2024-06-21",
+        "2024-06-22",
+        "2024-06-23",
+        "2024-06-25",
+        "2024-06-26",
+        "2024-07-07",
+        "2024-07-08",
+        "2024-07-11",
+        "2024-07-15",
+        "2024-07-16",
+        "2024-07-31",
+        "2024-08-01",
+        "2024-08-02",
+        "2024-08-03",
+        "2024-08-05",
+        "2024-08-06",
+        "2024-08-28"
+      ],
+      "first_event_date": "2024-06-20",
+      "last_event_date": "2024-08-28",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 348
+    },
+    "extreme_rain": {
+      "event_count": 10,
+      "event_dates": [
+        "2024-01-09",
+        "2024-03-02",
+        "2024-03-06",
+        "2024-03-09",
+        "2024-03-23",
+        "2024-04-03",
+        "2024-07-13",
+        "2024-08-06",
+        "2024-08-18",
+        "2024-11-21"
+      ],
+      "first_event_date": "2024-01-09",
+      "last_event_date": "2024-11-21",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 356
+    },
+    "extreme_wind": {
+      "event_count": 16,
+      "event_dates": [
+        "2024-01-10",
+        "2024-01-13",
+        "2024-01-14",
+        "2024-02-14",
+        "2024-02-29",
+        "2024-03-10",
+        "2024-03-11",
+        "2024-03-21",
+        "2024-03-29",
+        "2024-04-03",
+        "2024-04-12",
+        "2024-04-13",
+        "2024-06-24",
+        "2024-11-12",
+        "2024-12-05",
+        "2024-12-12"
+      ],
+      "first_event_date": "2024-01-10",
+      "last_event_date": "2024-12-12",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 350
+    },
+    "snow_day": {
+      "event_count": 9,
+      "event_dates": [
+        "2024-01-06",
+        "2024-01-15",
+        "2024-01-16",
+        "2024-01-19",
+        "2024-02-13",
+        "2024-02-17",
+        "2024-12-20",
+        "2024-12-21",
+        "2024-12-24"
+      ],
+      "first_event_date": "2024-01-06",
+      "last_event_date": "2024-12-24",
+      "low_event_count_classification": "sparse_low_power",
+      "non_event_count": 357
+    }
+  },
+  "quantile_method": "numpy.quantile(method='linear')",
+  "safety": {
+    "inferential_models": false,
+    "p_values": false,
+    "station_membership_changed": false,
+    "taxi_data_read": false,
+    "taxi_join_performed": false,
+    "threshold_definition_changed": false,
+    "thresholds_use_2024": false,
+    "weather_demand_correlations": false
+  },
+  "snow_definitions": {
+    "mean": {
+      "comparison_operator": ">",
+      "composite_method": "mean",
+      "conceptual_variable": "snow",
+      "dataset_column": "snow_day",
+      "event_count": 9,
+      "event_dates": [
+        "2024-01-06",
+        "2024-01-15",
+        "2024-01-16",
+        "2024-01-19",
+        "2024-02-13",
+        "2024-02-17",
+        "2024-12-20",
+        "2024-12-21",
+        "2024-12-24"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-01-06",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-24",
+      "low_event_count_classification": "sparse_low_power",
+      "non_event_count": 357,
+      "numeric_threshold": 0.0,
+      "percentile": null,
+      "quantile_method": "not_applicable_fixed_zero_definition",
+      "role": "primary",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "mm",
+      "wet_day_conditioning": false
+    },
+    "median": {
+      "comparison_operator": ">",
+      "composite_method": "median",
+      "conceptual_variable": "snow",
+      "dataset_column": "median_snow_day",
+      "event_count": 8,
+      "event_dates": [
+        "2024-01-06",
+        "2024-01-15",
+        "2024-01-16",
+        "2024-01-19",
+        "2024-02-13",
+        "2024-02-17",
+        "2024-12-21",
+        "2024-12-24"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-01-06",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-24",
+      "low_event_count_classification": "sparse_low_power",
+      "non_event_count": 358,
+      "numeric_threshold": 0.0,
+      "percentile": null,
+      "quantile_method": "not_applicable_fixed_zero_definition",
+      "role": "primary",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "mm",
+      "wet_day_conditioning": false
+    }
+  },
+  "threshold_records": [
+    {
+      "comparison_operator": ">=",
+      "composite_method": "mean",
+      "conceptual_variable": "rain",
+      "dataset_column": "rain_q90",
+      "event_count": 17,
+      "event_dates": [
+        "2024-01-09",
+        "2024-01-13",
+        "2024-01-28",
+        "2024-03-02",
+        "2024-03-06",
+        "2024-03-09",
+        "2024-03-23",
+        "2024-04-02",
+        "2024-04-03",
+        "2024-07-13",
+        "2024-07-17",
+        "2024-08-03",
+        "2024-08-06",
+        "2024-08-18",
+        "2024-11-21",
+        "2024-12-11",
+        "2024-12-16"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-01-09",
+      "historical_observation_count": 1340,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-16",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 349,
+      "numeric_threshold": 22.5025,
+      "percentile": 0.9,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "mm",
+      "wet_day_conditioning": true
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "mean",
+      "conceptual_variable": "rain",
+      "dataset_column": "rain_q95",
+      "event_count": 10,
+      "event_dates": [
+        "2024-01-09",
+        "2024-03-02",
+        "2024-03-06",
+        "2024-03-09",
+        "2024-03-23",
+        "2024-04-03",
+        "2024-07-13",
+        "2024-08-06",
+        "2024-08-18",
+        "2024-11-21"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-01-09",
+      "historical_observation_count": 1340,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-11-21",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 356,
+      "numeric_threshold": 28.9525,
+      "percentile": 0.95,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "primary",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "mm",
+      "wet_day_conditioning": true
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "mean",
+      "conceptual_variable": "rain",
+      "dataset_column": "rain_q975",
+      "event_count": 6,
+      "event_dates": [
+        "2024-01-09",
+        "2024-03-09",
+        "2024-03-23",
+        "2024-04-03",
+        "2024-08-06",
+        "2024-08-18"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-01-09",
+      "historical_observation_count": 1340,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-08-18",
+      "low_event_count_classification": "sparse_low_power",
+      "non_event_count": 360,
+      "numeric_threshold": 38.12875,
+      "percentile": 0.975,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "mm",
+      "wet_day_conditioning": true
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "mean",
+      "conceptual_variable": "wind",
+      "dataset_column": "wind_q90",
+      "event_count": 25,
+      "event_dates": [
+        "2024-01-10",
+        "2024-01-13",
+        "2024-01-14",
+        "2024-01-20",
+        "2024-01-21",
+        "2024-02-14",
+        "2024-02-29",
+        "2024-03-10",
+        "2024-03-11",
+        "2024-03-21",
+        "2024-03-23",
+        "2024-03-29",
+        "2024-04-03",
+        "2024-04-06",
+        "2024-04-12",
+        "2024-04-13",
+        "2024-05-16",
+        "2024-06-24",
+        "2024-08-09",
+        "2024-11-12",
+        "2024-11-23",
+        "2024-12-05",
+        "2024-12-06",
+        "2024-12-12",
+        "2024-12-21"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-01-10",
+      "historical_observation_count": 3285,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-21",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 341,
+      "numeric_threshold": 7.16666666667,
+      "percentile": 0.9,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "m/s",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "mean",
+      "conceptual_variable": "wind",
+      "dataset_column": "wind_q95",
+      "event_count": 16,
+      "event_dates": [
+        "2024-01-10",
+        "2024-01-13",
+        "2024-01-14",
+        "2024-02-14",
+        "2024-02-29",
+        "2024-03-10",
+        "2024-03-11",
+        "2024-03-21",
+        "2024-03-29",
+        "2024-04-03",
+        "2024-04-12",
+        "2024-04-13",
+        "2024-06-24",
+        "2024-11-12",
+        "2024-12-05",
+        "2024-12-12"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-01-10",
+      "historical_observation_count": 3285,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-12",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 350,
+      "numeric_threshold": 7.99333333333,
+      "percentile": 0.95,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "primary",
+      "station_membership": [
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "m/s",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "mean",
+      "conceptual_variable": "wind",
+      "dataset_column": "wind_q975",
+      "event_count": 6,
+      "event_dates": [
+        "2024-01-10",
+        "2024-01-13",
+        "2024-02-14",
+        "2024-03-11",
+        "2024-03-29",
+        "2024-04-13"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-01-10",
+      "historical_observation_count": 3285,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-04-13",
+      "low_event_count_classification": "sparse_low_power",
+      "non_event_count": 360,
+      "numeric_threshold": 8.79666666667,
+      "percentile": 0.975,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "m/s",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "mean",
+      "conceptual_variable": "heat",
+      "dataset_column": "heat_q90",
+      "event_count": 30,
+      "event_dates": [
+        "2024-06-19",
+        "2024-06-20",
+        "2024-06-21",
+        "2024-06-22",
+        "2024-06-23",
+        "2024-06-25",
+        "2024-06-26",
+        "2024-07-05",
+        "2024-07-06",
+        "2024-07-07",
+        "2024-07-08",
+        "2024-07-09",
+        "2024-07-10",
+        "2024-07-11",
+        "2024-07-14",
+        "2024-07-15",
+        "2024-07-16",
+        "2024-07-17",
+        "2024-07-21",
+        "2024-07-28",
+        "2024-07-30",
+        "2024-07-31",
+        "2024-08-01",
+        "2024-08-02",
+        "2024-08-03",
+        "2024-08-05",
+        "2024-08-06",
+        "2024-08-10",
+        "2024-08-15",
+        "2024-08-28"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-06-19",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-08-28",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 336,
+      "numeric_threshold": 30.575,
+      "percentile": 0.9,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "mean",
+      "conceptual_variable": "heat",
+      "dataset_column": "heat_q95",
+      "event_count": 18,
+      "event_dates": [
+        "2024-06-20",
+        "2024-06-21",
+        "2024-06-22",
+        "2024-06-23",
+        "2024-06-25",
+        "2024-06-26",
+        "2024-07-07",
+        "2024-07-08",
+        "2024-07-11",
+        "2024-07-15",
+        "2024-07-16",
+        "2024-07-31",
+        "2024-08-01",
+        "2024-08-02",
+        "2024-08-03",
+        "2024-08-05",
+        "2024-08-06",
+        "2024-08-28"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-06-20",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-08-28",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 348,
+      "numeric_threshold": 32.225,
+      "percentile": 0.95,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "primary",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "mean",
+      "conceptual_variable": "heat",
+      "dataset_column": "heat_q975",
+      "event_count": 9,
+      "event_dates": [
+        "2024-06-21",
+        "2024-06-22",
+        "2024-06-23",
+        "2024-07-15",
+        "2024-07-16",
+        "2024-07-31",
+        "2024-08-01",
+        "2024-08-02",
+        "2024-08-28"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-06-21",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-08-28",
+      "low_event_count_classification": "sparse_low_power",
+      "non_event_count": 357,
+      "numeric_threshold": 33.475,
+      "percentile": 0.975,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": "<=",
+      "composite_method": "mean",
+      "conceptual_variable": "cold",
+      "dataset_column": "cold_q10",
+      "event_count": 25,
+      "event_dates": [
+        "2024-01-05",
+        "2024-01-14",
+        "2024-01-15",
+        "2024-01-16",
+        "2024-01-17",
+        "2024-01-18",
+        "2024-01-19",
+        "2024-01-20",
+        "2024-01-21",
+        "2024-01-22",
+        "2024-02-15",
+        "2024-02-17",
+        "2024-02-18",
+        "2024-02-20",
+        "2024-02-21",
+        "2024-02-25",
+        "2024-12-01",
+        "2024-12-13",
+        "2024-12-14",
+        "2024-12-15",
+        "2024-12-21",
+        "2024-12-22",
+        "2024-12-23",
+        "2024-12-26",
+        "2024-12-27"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-01-05",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-27",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 341,
+      "numeric_threshold": -2.25,
+      "percentile": 0.1,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": "<=",
+      "composite_method": "mean",
+      "conceptual_variable": "cold",
+      "dataset_column": "cold_q05",
+      "event_count": 9,
+      "event_dates": [
+        "2024-01-16",
+        "2024-01-17",
+        "2024-01-18",
+        "2024-01-20",
+        "2024-01-21",
+        "2024-02-25",
+        "2024-12-21",
+        "2024-12-22",
+        "2024-12-23"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-01-16",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-23",
+      "low_event_count_classification": "sparse_low_power",
+      "non_event_count": 357,
+      "numeric_threshold": -5.175,
+      "percentile": 0.05,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "primary",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": "<=",
+      "composite_method": "mean",
+      "conceptual_variable": "cold",
+      "dataset_column": "cold_q025",
+      "event_count": 2,
+      "event_dates": [
+        "2024-12-22",
+        "2024-12-23"
+      ],
+      "exposure_role": "primary",
+      "first_event_date": "2024-12-22",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-23",
+      "low_event_count_classification": "descriptive_only",
+      "non_event_count": 364,
+      "numeric_threshold": -8.075,
+      "percentile": 0.025,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "median",
+      "conceptual_variable": "rain",
+      "dataset_column": "median_rain_q90",
+      "event_count": 16,
+      "event_dates": [
+        "2024-01-09",
+        "2024-01-13",
+        "2024-01-28",
+        "2024-03-02",
+        "2024-03-06",
+        "2024-03-09",
+        "2024-03-23",
+        "2024-04-02",
+        "2024-04-03",
+        "2024-07-13",
+        "2024-07-17",
+        "2024-08-03",
+        "2024-08-06",
+        "2024-08-18",
+        "2024-11-21",
+        "2024-12-16"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-01-09",
+      "historical_observation_count": 1202,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-16",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 350,
+      "numeric_threshold": 23.25,
+      "percentile": 0.9,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "mm",
+      "wet_day_conditioning": true
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "median",
+      "conceptual_variable": "rain",
+      "dataset_column": "median_rain_q95",
+      "event_count": 10,
+      "event_dates": [
+        "2024-01-09",
+        "2024-03-02",
+        "2024-03-06",
+        "2024-03-09",
+        "2024-03-23",
+        "2024-04-03",
+        "2024-07-13",
+        "2024-08-06",
+        "2024-08-18",
+        "2024-11-21"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-01-09",
+      "historical_observation_count": 1202,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-11-21",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 356,
+      "numeric_threshold": 30.9925,
+      "percentile": 0.95,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "primary",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "mm",
+      "wet_day_conditioning": true
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "median",
+      "conceptual_variable": "rain",
+      "dataset_column": "median_rain_q975",
+      "event_count": 6,
+      "event_dates": [
+        "2024-01-09",
+        "2024-03-09",
+        "2024-03-23",
+        "2024-04-03",
+        "2024-08-06",
+        "2024-08-18"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-01-09",
+      "historical_observation_count": 1202,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-08-18",
+      "low_event_count_classification": "sparse_low_power",
+      "non_event_count": 360,
+      "numeric_threshold": 39.64375,
+      "percentile": 0.975,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "mm",
+      "wet_day_conditioning": true
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "median",
+      "conceptual_variable": "wind",
+      "dataset_column": "median_wind_q90",
+      "event_count": 27,
+      "event_dates": [
+        "2024-01-10",
+        "2024-01-13",
+        "2024-01-14",
+        "2024-01-17",
+        "2024-01-20",
+        "2024-01-21",
+        "2024-02-14",
+        "2024-02-29",
+        "2024-03-10",
+        "2024-03-11",
+        "2024-03-21",
+        "2024-03-23",
+        "2024-03-29",
+        "2024-03-30",
+        "2024-04-03",
+        "2024-04-12",
+        "2024-04-13",
+        "2024-05-16",
+        "2024-06-24",
+        "2024-08-09",
+        "2024-11-12",
+        "2024-11-23",
+        "2024-11-24",
+        "2024-12-05",
+        "2024-12-06",
+        "2024-12-12",
+        "2024-12-21"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-01-10",
+      "historical_observation_count": 3285,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-21",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 339,
+      "numeric_threshold": 7.2,
+      "percentile": 0.9,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "m/s",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "median",
+      "conceptual_variable": "wind",
+      "dataset_column": "median_wind_q95",
+      "event_count": 20,
+      "event_dates": [
+        "2024-01-10",
+        "2024-01-13",
+        "2024-01-14",
+        "2024-01-20",
+        "2024-02-14",
+        "2024-02-29",
+        "2024-03-10",
+        "2024-03-11",
+        "2024-03-21",
+        "2024-03-29",
+        "2024-04-03",
+        "2024-04-12",
+        "2024-04-13",
+        "2024-06-24",
+        "2024-08-09",
+        "2024-11-12",
+        "2024-11-23",
+        "2024-12-05",
+        "2024-12-12",
+        "2024-12-21"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-01-10",
+      "historical_observation_count": 3285,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-21",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 346,
+      "numeric_threshold": 8.1,
+      "percentile": 0.95,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "primary",
+      "station_membership": [
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "m/s",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "median",
+      "conceptual_variable": "wind",
+      "dataset_column": "median_wind_q975",
+      "event_count": 8,
+      "event_dates": [
+        "2024-01-10",
+        "2024-01-13",
+        "2024-01-20",
+        "2024-02-14",
+        "2024-03-11",
+        "2024-03-29",
+        "2024-04-03",
+        "2024-04-13"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-01-10",
+      "historical_observation_count": 3285,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-04-13",
+      "low_event_count_classification": "sparse_low_power",
+      "non_event_count": 358,
+      "numeric_threshold": 8.8,
+      "percentile": 0.975,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "m/s",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "median",
+      "conceptual_variable": "heat",
+      "dataset_column": "median_heat_q90",
+      "event_count": 29,
+      "event_dates": [
+        "2024-06-19",
+        "2024-06-20",
+        "2024-06-21",
+        "2024-06-22",
+        "2024-06-23",
+        "2024-06-25",
+        "2024-06-26",
+        "2024-07-04",
+        "2024-07-05",
+        "2024-07-06",
+        "2024-07-07",
+        "2024-07-08",
+        "2024-07-09",
+        "2024-07-10",
+        "2024-07-11",
+        "2024-07-14",
+        "2024-07-15",
+        "2024-07-16",
+        "2024-07-17",
+        "2024-07-21",
+        "2024-07-28",
+        "2024-07-31",
+        "2024-08-01",
+        "2024-08-02",
+        "2024-08-03",
+        "2024-08-05",
+        "2024-08-06",
+        "2024-08-15",
+        "2024-08-28"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-06-19",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-08-28",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 337,
+      "numeric_threshold": 30.85,
+      "percentile": 0.9,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "median",
+      "conceptual_variable": "heat",
+      "dataset_column": "median_heat_q95",
+      "event_count": 18,
+      "event_dates": [
+        "2024-06-20",
+        "2024-06-21",
+        "2024-06-22",
+        "2024-06-23",
+        "2024-06-25",
+        "2024-06-26",
+        "2024-07-06",
+        "2024-07-07",
+        "2024-07-08",
+        "2024-07-15",
+        "2024-07-16",
+        "2024-07-31",
+        "2024-08-01",
+        "2024-08-02",
+        "2024-08-03",
+        "2024-08-05",
+        "2024-08-06",
+        "2024-08-28"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-06-20",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-08-28",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 348,
+      "numeric_threshold": 32.5,
+      "percentile": 0.95,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "primary",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": ">=",
+      "composite_method": "median",
+      "conceptual_variable": "heat",
+      "dataset_column": "median_heat_q975",
+      "event_count": 13,
+      "event_dates": [
+        "2024-06-20",
+        "2024-06-21",
+        "2024-06-22",
+        "2024-06-23",
+        "2024-06-26",
+        "2024-07-08",
+        "2024-07-15",
+        "2024-07-16",
+        "2024-07-31",
+        "2024-08-01",
+        "2024-08-02",
+        "2024-08-03",
+        "2024-08-28"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-06-20",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-08-28",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 353,
+      "numeric_threshold": 33.6,
+      "percentile": 0.975,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": "<=",
+      "composite_method": "median",
+      "conceptual_variable": "cold",
+      "dataset_column": "median_cold_q10",
+      "event_count": 27,
+      "event_dates": [
+        "2024-01-05",
+        "2024-01-14",
+        "2024-01-15",
+        "2024-01-16",
+        "2024-01-17",
+        "2024-01-18",
+        "2024-01-19",
+        "2024-01-20",
+        "2024-01-21",
+        "2024-01-22",
+        "2024-02-06",
+        "2024-02-15",
+        "2024-02-17",
+        "2024-02-18",
+        "2024-02-20",
+        "2024-02-21",
+        "2024-02-25",
+        "2024-12-01",
+        "2024-12-13",
+        "2024-12-14",
+        "2024-12-15",
+        "2024-12-21",
+        "2024-12-22",
+        "2024-12-23",
+        "2024-12-25",
+        "2024-12-26",
+        "2024-12-27"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-01-05",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-27",
+      "low_event_count_classification": "standard_event_count",
+      "non_event_count": 339,
+      "numeric_threshold": -2.1,
+      "percentile": 0.1,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": "<=",
+      "composite_method": "median",
+      "conceptual_variable": "cold",
+      "dataset_column": "median_cold_q05",
+      "event_count": 9,
+      "event_dates": [
+        "2024-01-16",
+        "2024-01-17",
+        "2024-01-18",
+        "2024-01-20",
+        "2024-01-21",
+        "2024-02-25",
+        "2024-12-21",
+        "2024-12-22",
+        "2024-12-23"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-01-16",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-23",
+      "low_event_count_classification": "sparse_low_power",
+      "non_event_count": 357,
+      "numeric_threshold": -5.11,
+      "percentile": 0.05,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "primary",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    },
+    {
+      "comparison_operator": "<=",
+      "composite_method": "median",
+      "conceptual_variable": "cold",
+      "dataset_column": "median_cold_q025",
+      "event_count": 3,
+      "event_dates": [
+        "2024-01-17",
+        "2024-12-22",
+        "2024-12-23"
+      ],
+      "exposure_role": "robustness",
+      "first_event_date": "2024-01-17",
+      "historical_observation_count": 3287,
+      "historical_period": {
+        "end": "2023-12-31",
+        "start": "2015-01-01"
+      },
+      "last_event_date": "2024-12-23",
+      "low_event_count_classification": "descriptive_only",
+      "non_event_count": 363,
+      "numeric_threshold": -7.95,
+      "percentile": 0.025,
+      "quantile_method": "numpy.quantile(method='linear')",
+      "role": "sensitivity",
+      "station_membership": [
+        {
+          "station_id": "USW00094728",
+          "station_name": "Central Park"
+        },
+        {
+          "station_id": "USW00014732",
+          "station_name": "LaGuardia"
+        },
+        {
+          "station_id": "USW00014734",
+          "station_name": "Newark"
+        },
+        {
+          "station_id": "USW00094789",
+          "station_name": "JFK"
+        }
+      ],
+      "units": "degrees Celsius",
+      "wet_day_conditioning": false
+    }
+  ],
+  "thresholds_use_2024_values": false,
+  "tmean_reference_c": 13.8043200487,
+  "validation": {
+    "checks": {
+      "analysis_awnd_station_count_three": true,
+      "analysis_awnd_valid_366": true,
+      "analysis_calendar_bounds": true,
+      "analysis_primary_all_valid": true,
+      "analysis_rows_366": true,
+      "analysis_unique_dates": true,
+      "historical_calendar_bounds": true,
+      "historical_min2_awnd_valid_3287": true,
+      "historical_nonwind_valid_3287": true,
+      "historical_rows_3287": true,
+      "historical_strict_awnd_missing_exact": true,
+      "historical_strict_awnd_valid_3285": true,
+      "historical_unique_dates": true,
+      "indicators_binary": true,
+      "nonwind_counts_four": true,
+      "primary_aliases_equal": true,
+      "thresholds_exclude_2024": true
+    },
+    "status": "passed"
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "missingness_validation": {
+    "analysis_2024_primary_valid_counts": {
+      "awnd_ms": 366,
+      "prcp_mm": 366,
+      "snow_mm": 366,
+      "tmax_c": 366,
+      "tmin_c": 366
+    },
+    "historical_nonwind_valid_counts": {
+      "prcp_mm": 3287,
+      "snow_mm": 3287,
+      "tmax_c": 3287,
+      "tmin_c": 3287
+    }
+  },
+  "primary_event_overlap_summary": {
+    "dates_with_at_least_two_events": [
+      {
+        "date": "2024-01-16",
+        "event_count": 2,
+        "events": [
+          "extreme_cold",
+          "snow_day"
+        ]
+      },
+      {
+        "date": "2024-04-03",
+        "event_count": 2,
+        "events": [
+          "extreme_rain",
+          "extreme_wind"
+        ]
+      },
+      {
+        "date": "2024-08-06",
+        "event_count": 2,
+        "events": [
+          "extreme_rain",
+          "extreme_heat"
+        ]
+      },
+      {
+        "date": "2024-12-21",
+        "event_count": 2,
+        "events": [
+          "extreme_cold",
+          "snow_day"
+        ]
+      }
+    ],
+    "dates_with_exactly_one_event": 54,
+    "dates_with_exactly_three_events": 0,
+    "dates_with_exactly_two_events": 4,
+    "dates_with_four_or_more_events": 0,
+    "dates_with_zero_events": 308,
+    "mutually_exclusive_categories_created": false
+  },
+  "primary_vs_median_2024_event_classification": {
+    "extreme_cold": {
+      "both_event": 9,
+      "discordant_dates": [],
+      "mean_only": 0,
+      "median_only": 0,
+      "neither_event": 357,
+      "percent_agreement": 100.0
+    },
+    "extreme_heat": {
+      "both_event": 17,
+      "discordant_dates": [
+        "2024-07-06",
+        "2024-07-11"
+      ],
+      "mean_only": 1,
+      "median_only": 1,
+      "neither_event": 347,
+      "percent_agreement": 99.4535519126
+    },
+    "extreme_rain": {
+      "both_event": 10,
+      "discordant_dates": [],
+      "mean_only": 0,
+      "median_only": 0,
+      "neither_event": 356,
+      "percent_agreement": 100.0
+    },
+    "extreme_wind": {
+      "both_event": 16,
+      "discordant_dates": [
+        "2024-01-20",
+        "2024-08-09",
+        "2024-11-23",
+        "2024-12-21"
+      ],
+      "mean_only": 0,
+      "median_only": 4,
+      "neither_event": 346,
+      "percent_agreement": 98.9071038251
+    },
+    "snow_day": {
+      "both_event": 8,
+      "discordant_dates": [
+        "2024-12-20"
+      ],
+      "mean_only": 1,
+      "median_only": 0,
+      "neither_event": 357,
+      "percent_agreement": 99.7267759563
+    }
+  },
+  "primary_vs_median_daily_series": {
+    "analysis_2024": {
+      "AWND": {
+        "correlation": 0.989633366856,
+        "date_of_maximum_difference": "2024-01-20",
+        "maximum_absolute_difference": 1.23333333333,
+        "mean_absolute_difference": 0.175591985428,
+        "median_absolute_difference": 0.133333333333,
+        "paired_dates": 366
+      },
+      "PRCP": {
+        "correlation": 0.998284768207,
+        "date_of_maximum_difference": "2024-08-06",
+        "maximum_absolute_difference": 5.225,
+        "mean_absolute_difference": 0.167418032787,
+        "median_absolute_difference": 0.0,
+        "paired_dates": 366
+      },
+      "SNOW": {
+        "correlation": 0.999418369076,
+        "date_of_maximum_difference": "2024-02-17",
+        "maximum_absolute_difference": 4.25,
+        "mean_absolute_difference": 0.0512295081967,
+        "median_absolute_difference": 0.0,
+        "paired_dates": 366
+      },
+      "TMAX": {
+        "correlation": 0.999614719292,
+        "date_of_maximum_difference": "2024-07-06",
+        "maximum_absolute_difference": 1.375,
+        "mean_absolute_difference": 0.193647540984,
+        "median_absolute_difference": 0.15,
+        "paired_dates": 366
+      },
+      "TMIN": {
+        "correlation": 0.999704708459,
+        "date_of_maximum_difference": "2024-04-10",
+        "maximum_absolute_difference": 0.85,
+        "mean_absolute_difference": 0.151912568306,
+        "median_absolute_difference": 0.125,
+        "paired_dates": 366
+      }
+    },
+    "historical_2015_2023": {
+      "AWND": {
+        "correlation": 0.990856239981,
+        "date_of_maximum_difference": "2022-03-31",
+        "maximum_absolute_difference": 1.43333333333,
+        "mean_absolute_difference": 0.18097412481,
+        "median_absolute_difference": 0.133333333333,
+        "paired_dates": 3285
+      },
+      "PRCP": {
+        "correlation": 0.993763913971,
+        "date_of_maximum_difference": "2021-09-01",
+        "maximum_absolute_difference": 18.8,
+        "mean_absolute_difference": 0.269797687861,
+        "median_absolute_difference": 0.0,
+        "paired_dates": 3287
+      },
+      "SNOW": {
+        "correlation": 0.999402483017,
+        "date_of_maximum_difference": "2022-01-07",
+        "maximum_absolute_difference": 18.5,
+        "mean_absolute_difference": 0.0801642835412,
+        "median_absolute_difference": 0.0,
+        "paired_dates": 3287
+      },
+      "TMAX": {
+        "correlation": 0.999590104296,
+        "date_of_maximum_difference": "2018-02-21",
+        "maximum_absolute_difference": 1.675,
+        "mean_absolute_difference": 0.20228171585,
+        "median_absolute_difference": 0.15,
+        "paired_dates": 3287
+      },
+      "TMIN": {
+        "correlation": 0.99964617345,
+        "date_of_maximum_difference": "2020-03-20",
+        "maximum_absolute_difference": 1.4,
+        "mean_absolute_difference": 0.178916945543,
+        "median_absolute_difference": 0.15,
+        "paired_dates": 3287
+      }
+    }
+  },
+  "strict_vs_min2_awnd": {
+    "analysis_2024_min2_valid_dates": 366,
+    "analysis_2024_strict_valid_dates": 366,
+    "dates_recovered_by_min2_sensitivity": [
+      "2019-08-08",
+      "2023-10-04"
+    ],
+    "historical_min2_valid_dates": 3287,
+    "historical_strict_valid_dates": 3285,
+    "maximum_absolute_difference_on_shared_dates": 0.0,
+    "sensitivity_replaces_primary": false,
+    "strict_missing_dates": [
+      "2019-08-08",
+      "2023-10-04"
+    ]
+  }
+}
