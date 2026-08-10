@@ -103,6 +103,7 @@
       }
     ],
     "specification_sha256": "47fe37bdbd47b529ce91072edf5f111bedaf4afbc8bd84458cf1814a3ca74cab",
+    "tip_decision_sha256": "e4d1070d876f06423198947787c0f4ddb116ee4c0bb999a972e095e0d3a72810",
     "total_raw_bytes": 693001713,
     "total_raw_rows": 41169720
   },
@@ -154,15 +155,15 @@
   },
   "output_files": {
     "primary_csv": {
-      "file_size_bytes": 96622,
+      "file_size_bytes": 139446,
       "path": "C:/Users/avish/Desktop/Statistical_Theory_Final_Project/data/processed/taxi_daily_primary_2024.csv",
-      "sha256": "cb732324209722d1e4ced6674240e11ebf6338221ae481b7cb6b0ef5146d87ec"
+      "sha256": "225a7ea77cf00e8dd88ebdf4966f6e6479478318c5a78f8e790fc7f0ed3a85bb"
     },
     "primary_parquet": {
-      "file_size_bytes": 40285,
+      "file_size_bytes": 56658,
       "path": "C:/Users/avish/Desktop/Statistical_Theory_Final_Project/data/processed/taxi_daily_primary_2024.parquet",
       "row_count": 366,
-      "sha256": "b2f4e6a0e42e0ad846f9e2aefda5dde3e577f0f5f8499f48267040ed5b9306b8"
+      "sha256": "8b747593223d1b0d28e96df84d3c3b6dfd1877e0d1f4aa829945887273de7867"
     },
     "stage1_csv": {
       "file_size_bytes": 6487,
@@ -357,7 +358,7 @@
     "duckdb_memory_limit": "2GB",
     "duckdb_threads": 1,
     "full_annual_pandas_load_used": false,
-    "runtime_seconds": 481.33877059999213,
+    "runtime_seconds": 504.44071510000504,
     "temporary_storage": "Isolated OS temporary DuckDB database/spill directory removed after successful aggregation"
   },
   "pipeline_version": "1.0.0",

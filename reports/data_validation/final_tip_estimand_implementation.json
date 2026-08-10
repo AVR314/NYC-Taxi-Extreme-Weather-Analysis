@@ -1,0 +1,134 @@
+{
+  "annual_eligible_counts": {
+    "primary_card_tip_eligible": 30450777,
+    "signed_sensitivity_card_tip_eligible": 30450777
+  },
+  "cleaning_specification_sha256": "47fe37bdbd47b529ce91072edf5f111bedaf4afbc8bd84458cf1814a3ca74cab",
+  "daily_summary_statistics": {
+    "diagnostic_avg_tip_pct_card": {
+      "count": 366,
+      "maximum": 89.47317900727461,
+      "mean": 26.188099664793686,
+      "median": 25.13227078170029,
+      "minimum": 23.49561932204866,
+      "standard_deviation_sample": 4.51183715833006
+    },
+    "primary_tip_pct_card_ratio": {
+      "count": 366,
+      "maximum": 23.623767282576605,
+      "mean": 21.910226809868846,
+      "median": 21.992829446047008,
+      "minimum": 20.4759054448482,
+      "standard_deviation_sample": 0.5507664995316198
+    },
+    "robustness_median_tip_pct_card": {
+      "count": 366,
+      "maximum": 27.476635514018692,
+      "mean": 25.779810505167937,
+      "median": 25.88235294117647,
+      "minimum": 24.705882352941178,
+      "standard_deviation_sample": 0.4182755197157603
+    }
+  },
+  "decision_document_sha256": "e4d1070d876f06423198947787c0f4ddb116ee4c0bb999a972e095e0d3a72810",
+  "eligibility_definitions": {
+    "primary": [
+      "payment_type == 1",
+      "fare_amount is finite",
+      "fare_amount > 0",
+      "tip_amount is finite",
+      "tip_amount >= 0"
+    ],
+    "prohibited_transformations_applied": [],
+    "signed_sensitivity": [
+      "payment_type == 1",
+      "fare_amount is finite",
+      "fare_amount > 0",
+      "tip_amount is finite"
+    ]
+  },
+  "estimands": {
+    "diagnostic": {
+      "column": "avg_tip_pct_card_diagnostic",
+      "deprecated_compatibility_alias": "avg_tip_pct_card_candidate",
+      "formula": "mean(100 * tip_amount / fare_amount) over the same primary eligible card trips by pickup date",
+      "primary_outcome": false
+    },
+    "primary": {
+      "column": "tip_pct_card_ratio",
+      "formula": "100 * SUM(tip_amount) / SUM(fare_amount) over primary eligible card trips by pickup date"
+    },
+    "robustness": {
+      "column": "median_tip_pct_card",
+      "formula": "median(100 * tip_amount / fare_amount) over the same primary eligible card trips by pickup date"
+    },
+    "signed_sensitivity": {
+      "column": "tip_pct_card_ratio_signed_sensitivity",
+      "formula": "100 * SUM(tip_amount) / SUM(fare_amount) over signed sensitivity eligible card trips by pickup date"
+    }
+  },
+  "implementation_version": "1.0.0",
+  "safety": {
+    "historical_tip_gate_overwritten": false,
+    "inferential_model_run": false,
+    "p_values_calculated": false,
+    "raw_data_modified": false,
+    "weather_model_run": false
+  },
+  "test_result": {
+    "command": "python -m unittest discover -s tests -p *.py -v",
+    "failed": 0,
+    "passed": 41,
+    "skipped": 0,
+    "status": "passed"
+  },
+  "tip_gate_source_report": {
+    "path": "reports/data_validation/tip_influence_gate.json",
+    "preserved_without_overwrite": true,
+    "sha256": "a7bf50c3920730e1b2b8dd604176a483f62b5796b41e9d3f075b1c90ef0be2f9",
+    "tip_gate_status": "requires_human_review"
+  },
+  "validation_checks": {
+    "all_daily_primary_fare_sums_positive": true,
+    "daily_dates": 366,
+    "deprecated_candidate_alias_equals_diagnostic_exactly": true,
+    "historical_gate_reproduction": {
+      "diagnostic_avg_tip_pct_card": {
+        "absolute_differences": {
+          "count": 0.0,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "standard_deviation_sample": 0.0
+        },
+        "matches_historical_gate_within_tolerance": true
+      },
+      "primary_tip_pct_card_ratio": {
+        "absolute_differences": {
+          "count": 0.0,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "standard_deviation_sample": 0.0
+        },
+        "matches_historical_gate_within_tolerance": true
+      },
+      "robustness_median_tip_pct_card": {
+        "absolute_differences": {
+          "count": 0.0,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "standard_deviation_sample": 0.0
+        },
+        "matches_historical_gate_within_tolerance": true
+      }
+    },
+    "maximum_deprecated_alias_absolute_error": 0.0,
+    "maximum_primary_formula_absolute_error": 0.0,
+    "missing_tip_estimand_days": 0
+  }
+}

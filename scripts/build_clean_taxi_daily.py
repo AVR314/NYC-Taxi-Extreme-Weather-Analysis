@@ -17,7 +17,7 @@ import platform
 import tempfile
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -27,11 +27,15 @@ import pyarrow.parquet as pq
 
 
 PIPELINE_VERSION = "1.0.0"
+TIP_ESTIMAND_IMPLEMENTATION_VERSION = "1.0.0"
 ANALYSIS_YEAR = 2024
 MEMORY_LIMIT = "2GB"
 DUCKDB_THREADS = 1
 EXPECTED_SPEC_SHA256 = (
     "47fe37bdbd47b529ce91072edf5f111bedaf4afbc8bd84458cf1814a3ca74cab"
+)
+EXPECTED_TIP_DECISION_SHA256 = (
+    "e4d1070d876f06423198947787c0f4ddb116ee4c0bb999a972e095e0d3a72810"
 )
 EXPECTED_RAW_ROWS = 41_169_720
 EXPECTED_PRIMARY_ROWS = 41_169_660
@@ -98,6 +102,7 @@ class PipelineConfig:
     input_paths: tuple[Path, ...]
     manifest_path: Path
     specification_path: Path
+    tip_decision_path: Path
     processed_dir: Path
     report_dir: Path
     expected_raw_rows: int | None = EXPECTED_RAW_ROWS
@@ -105,6 +110,8 @@ class PipelineConfig:
     expected_stage1_rows: int | None = EXPECTED_STAGE1_ROWS
     expected_stage1_monthly: dict[str, int] | None = None
     expected_spec_sha256: str | None = EXPECTED_SPEC_SHA256
+    expected_tip_decision_sha256: str | None = EXPECTED_TIP_DECISION_SHA256
+    external_test_result: dict[str, Any] | None = None
     memory_limit: str = MEMORY_LIMIT
     threads: int = DUCKDB_THREADS
 
@@ -279,12 +286,23 @@ def verify_input_integrity(config: PipelineConfig) -> dict[str, Any]:
             "Frozen cleaning specification hash mismatch: "
             f"expected {config.expected_spec_sha256}, found {specification_hash}"
         )
+    tip_decision_hash = sha256_file(config.tip_decision_path)
+    if (
+        config.expected_tip_decision_sha256 is not None
+        and tip_decision_hash != config.expected_tip_decision_sha256.lower()
+    ):
+        raise RuntimeError(
+            "Frozen tip-estimand decision hash mismatch: "
+            f"expected {config.expected_tip_decision_sha256}, "
+            f"found {tip_decision_hash}"
+        )
     return {
         "files": files,
         "file_count": len(files),
         "total_raw_rows": total_rows,
         "total_raw_bytes": total_bytes,
         "specification_sha256": specification_hash,
+        "tip_decision_sha256": tip_decision_hash,
     }
 
 
@@ -441,7 +459,15 @@ def create_enriched_view(connection: duckdb.DuckDBPyConnection) -> None:
                    AND tip_amount IS NOT NULL
                    AND isfinite(tip_amount)
                    AND tip_amount >= 0
-               ) AS card_tip_eligible
+               ) AS card_tip_eligible,
+               (
+                   payment_type = 1
+                   AND fare_amount IS NOT NULL
+                   AND isfinite(fare_amount)
+                   AND fare_amount > 0
+                   AND tip_amount IS NOT NULL
+                   AND isfinite(tip_amount)
+               ) AS card_tip_signed_eligible
         FROM primary_general
         """
     )
@@ -471,11 +497,29 @@ def create_primary_daily(connection: duckdb.DuckDBPyConnection) -> None:
                    AS n_total_amount_eligible,
                median(total_amount) FILTER (WHERE total_amount_eligible)
                    AS median_total_amount,
+               100.0 * sum(tip_amount) FILTER (WHERE card_tip_eligible)
+                   / sum(fare_amount) FILTER (WHERE card_tip_eligible)
+                   AS tip_pct_card_ratio,
+               median(100.0 * tip_amount / fare_amount)
+                   FILTER (WHERE card_tip_eligible)
+                   AS median_tip_pct_card,
+               avg(100.0 * tip_amount / fare_amount)
+                   FILTER (WHERE card_tip_eligible)
+                   AS avg_tip_pct_card_diagnostic,
+               sum(tip_amount) FILTER (WHERE card_tip_eligible)
+                   AS sum_card_tip_amount,
+               sum(fare_amount) FILTER (WHERE card_tip_eligible)
+                   AS sum_card_fare_amount,
                avg(100.0 * tip_amount / fare_amount)
                    FILTER (WHERE card_tip_eligible)
                    AS avg_tip_pct_card_candidate,
                count(*) FILTER (WHERE card_tip_eligible)
                    AS n_card_tip_eligible,
+               100.0 * sum(tip_amount) FILTER (WHERE card_tip_signed_eligible)
+                   / sum(fare_amount) FILTER (WHERE card_tip_signed_eligible)
+                   AS tip_pct_card_ratio_signed_sensitivity,
+               count(*) FILTER (WHERE card_tip_signed_eligible)
+                   AS n_card_tip_signed_eligible,
                count(*) FILTER (WHERE payment_type <> 0)
                    AS daily_trips_excluding_payment_type_0,
                avg(duration_min) FILTER (
@@ -1210,6 +1254,128 @@ def validate_daily_tables(
     return {"primary": primary, "stage1_strict": stage1}
 
 
+def final_tip_implementation_summary(
+    connection: duckdb.DuckDBPyConnection,
+    tip_gate: dict[str, Any],
+) -> dict[str, Any]:
+    daily_rows = rows_as_dicts(
+        connection,
+        """
+        SELECT date,
+               tip_pct_card_ratio,
+               median_tip_pct_card,
+               avg_tip_pct_card_diagnostic
+        FROM daily_primary
+        ORDER BY date
+        """,
+    )
+    series_columns = {
+        "primary_tip_pct_card_ratio": "tip_pct_card_ratio",
+        "robustness_median_tip_pct_card": "median_tip_pct_card",
+        "diagnostic_avg_tip_pct_card": "avg_tip_pct_card_diagnostic",
+    }
+    descriptions = {
+        name: describe_small_series([float(row[column]) for row in daily_rows])
+        for name, column in series_columns.items()
+    }
+    checks = rows_as_dicts(
+        connection,
+        """
+        SELECT count(*) AS dates,
+               count(*) FILTER (
+                   WHERE sum_card_fare_amount IS NULL
+                      OR NOT isfinite(sum_card_fare_amount)
+                      OR sum_card_fare_amount <= 0
+               ) AS nonpositive_or_invalid_primary_fare_sum_days,
+               max(abs(
+                   tip_pct_card_ratio
+                   - 100.0 * sum_card_tip_amount / sum_card_fare_amount
+               )) AS maximum_primary_formula_absolute_error,
+               max(abs(
+                   avg_tip_pct_card_candidate
+                   - avg_tip_pct_card_diagnostic
+               )) AS maximum_deprecated_alias_absolute_error,
+               count(*) FILTER (
+                   WHERE tip_pct_card_ratio IS NULL
+                      OR median_tip_pct_card IS NULL
+                      OR avg_tip_pct_card_diagnostic IS NULL
+                      OR tip_pct_card_ratio_signed_sensitivity IS NULL
+               ) AS missing_tip_estimand_days,
+               sum(n_card_tip_eligible) AS primary_eligible_rows,
+               sum(n_card_tip_signed_eligible) AS signed_sensitivity_eligible_rows
+        FROM daily_primary
+        """,
+    )[0]
+    if int(checks["dates"]) != len(daily_rows):
+        raise RuntimeError("Internal daily tip date-count inconsistency")
+    if int(checks["nonpositive_or_invalid_primary_fare_sum_days"]) != 0:
+        raise RuntimeError("At least one day has a nonpositive primary card fare sum")
+    formula_error = float(checks["maximum_primary_formula_absolute_error"] or 0.0)
+    alias_error = float(checks["maximum_deprecated_alias_absolute_error"] or 0.0)
+    if formula_error > 1e-12:
+        raise RuntimeError(f"Primary card-tip ratio formula mismatch: {formula_error}")
+    if alias_error != 0.0:
+        raise RuntimeError(f"Deprecated candidate alias mismatch: {alias_error}")
+    if int(checks["missing_tip_estimand_days"]) != 0:
+        raise RuntimeError("At least one day is missing a card-tip estimand")
+
+    gate_mapping = {
+        "primary_tip_pct_card_ratio": "ratio_of_sums",
+        "robustness_median_tip_pct_card": "median_trip_percentage",
+        "diagnostic_avg_tip_pct_card": "arithmetic_mean_trip_percentages",
+    }
+    gate_comparisons: dict[str, Any] = {}
+    comparison_fields = [
+        "count",
+        "minimum",
+        "maximum",
+        "mean",
+        "median",
+        "standard_deviation_sample",
+    ]
+    for implementation_name, gate_name in gate_mapping.items():
+        observed = descriptions[implementation_name]
+        expected = tip_gate["daily_estimand_descriptions"][gate_name]
+        differences: dict[str, float] = {}
+        matches = True
+        for field in comparison_fields:
+            observed_value = observed[field]
+            expected_value = expected[field]
+            difference = abs(float(observed_value) - float(expected_value))
+            differences[field] = difference
+            tolerance = 0.0 if field == "count" else 1e-10
+            if difference > tolerance:
+                matches = False
+        gate_comparisons[implementation_name] = {
+            "matches_historical_gate_within_tolerance": matches,
+            "absolute_differences": differences,
+        }
+        if not matches:
+            raise RuntimeError(
+                f"Final tip series does not reproduce historical gate: "
+                f"{implementation_name}"
+            )
+
+    return {
+        "annual_eligible_counts": {
+            "primary_card_tip_eligible": int(checks["primary_eligible_rows"]),
+            "signed_sensitivity_card_tip_eligible": int(
+                checks["signed_sensitivity_eligible_rows"]
+            ),
+        },
+        "daily_summary_statistics": descriptions,
+        "validation_checks": {
+            "daily_dates": int(checks["dates"]),
+            "all_daily_primary_fare_sums_positive": True,
+            "maximum_primary_formula_absolute_error": formula_error,
+            "deprecated_candidate_alias_equals_diagnostic_exactly": True,
+            "maximum_deprecated_alias_absolute_error": alias_error,
+            "missing_tip_estimand_days": int(checks["missing_tip_estimand_days"]),
+            "historical_gate_reproduction": gate_comparisons,
+        },
+    }
+
+
 def copy_table_atomic(
     connection: duckdb.DuckDBPyConnection,
     table: str,
@@ -1271,8 +1437,19 @@ def run_pipeline(config: PipelineConfig) -> dict[str, Any]:
         "stage1_csv": config.processed_dir / "taxi_daily_stage1_strict_2024.csv",
         "attrition": config.report_dir / "final_cleaning_attrition.json",
         "tip_gate": config.report_dir / "tip_influence_gate.json",
+        "tip_implementation": config.report_dir
+        / "final_tip_estimand_implementation.json",
         "stage1_report": config.report_dir / "stage1_strict_reproduction.json",
     }
+    historical_tip_gate_existed = outputs["tip_gate"].is_file()
+    historical_tip_gate_sha256 = (
+        sha256_file(outputs["tip_gate"]) if historical_tip_gate_existed else None
+    )
+    historical_tip_gate = (
+        json.loads(outputs["tip_gate"].read_text(encoding="utf-8"))
+        if historical_tip_gate_existed
+        else None
+    )
     with tempfile.TemporaryDirectory(
         prefix="nyc_taxi_cleaning_pipeline_", ignore_cleanup_errors=True
     ) as temporary_name:
@@ -1331,6 +1508,9 @@ def run_pipeline(config: PipelineConfig) -> dict[str, Any]:
                 overlaps = overlap_and_monthly(connection)
                 sensitivities = sensitivity_summary(connection)
                 tip_gate = tip_influence_gate(connection)
+                tip_implementation = final_tip_implementation_summary(
+                    connection, historical_tip_gate or tip_gate
+                )
                 daily_validation = validate_daily_tables(
                     connection,
                     config.expected_primary_rows,
@@ -1363,6 +1543,8 @@ def run_pipeline(config: PipelineConfig) -> dict[str, Any]:
         raise RuntimeError("Input integrity metadata changed during pipeline execution")
     if sha256_file(config.specification_path) != integrity_before["specification_sha256"]:
         raise RuntimeError("Frozen specification changed during pipeline execution")
+    if sha256_file(config.tip_decision_path) != integrity_before["tip_decision_sha256"]:
+        raise RuntimeError("Frozen tip decision changed during pipeline execution")
 
     raw_rows = integrity_before["total_raw_rows"]
     general_report = {
@@ -1385,7 +1567,8 @@ def run_pipeline(config: PipelineConfig) -> dict[str, Any]:
     output_file_metadata = {
         name: output_metadata(path)
         for name, path in outputs.items()
-        if name not in {"attrition", "tip_gate", "stage1_report"}
+        if name
+        not in {"attrition", "tip_gate", "tip_implementation", "stage1_report"}
     }
     attrition_report = {
         "pipeline_version": PIPELINE_VERSION,
@@ -1438,9 +1621,95 @@ def run_pipeline(config: PipelineConfig) -> dict[str, Any]:
             "daily_candidate_output_column": "avg_tip_pct_card_candidate",
         }
     )
+    if historical_tip_gate_existed:
+        current_tip_gate_hash = sha256_file(outputs["tip_gate"])
+        if current_tip_gate_hash != historical_tip_gate_sha256:
+            raise RuntimeError("Historical Tip Influence Gate was modified")
+    else:
+        write_json_atomic(outputs["tip_gate"], json_safe(tip_gate))
+        current_tip_gate_hash = sha256_file(outputs["tip_gate"])
+
+    tip_implementation_report = {
+        "implementation_version": TIP_ESTIMAND_IMPLEMENTATION_VERSION,
+        "decision_document_sha256": integrity_before["tip_decision_sha256"],
+        "cleaning_specification_sha256": integrity_before[
+            "specification_sha256"
+        ],
+        "tip_gate_source_report": {
+            "path": outputs["tip_gate"].relative_to(config.project_root).as_posix(),
+            "sha256": current_tip_gate_hash,
+            "tip_gate_status": (historical_tip_gate or tip_gate)["tip_gate_status"],
+            "preserved_without_overwrite": historical_tip_gate_existed,
+        },
+        "estimands": {
+            "primary": {
+                "column": "tip_pct_card_ratio",
+                "formula": (
+                    "100 * SUM(tip_amount) / SUM(fare_amount) over primary "
+                    "eligible card trips by pickup date"
+                ),
+            },
+            "robustness": {
+                "column": "median_tip_pct_card",
+                "formula": (
+                    "median(100 * tip_amount / fare_amount) over the same "
+                    "primary eligible card trips by pickup date"
+                ),
+            },
+            "diagnostic": {
+                "column": "avg_tip_pct_card_diagnostic",
+                "formula": (
+                    "mean(100 * tip_amount / fare_amount) over the same "
+                    "primary eligible card trips by pickup date"
+                ),
+                "primary_outcome": False,
+                "deprecated_compatibility_alias": "avg_tip_pct_card_candidate",
+            },
+            "signed_sensitivity": {
+                "column": "tip_pct_card_ratio_signed_sensitivity",
+                "formula": (
+                    "100 * SUM(tip_amount) / SUM(fare_amount) over signed "
+                    "sensitivity eligible card trips by pickup date"
+                ),
+            },
+        },
+        "eligibility_definitions": {
+            "primary": [
+                "payment_type == 1",
+                "fare_amount is finite",
+                "fare_amount > 0",
+                "tip_amount is finite",
+                "tip_amount >= 0",
+            ],
+            "signed_sensitivity": [
+                "payment_type == 1",
+                "fare_amount is finite",
+                "fare_amount > 0",
+                "tip_amount is finite",
+            ],
+            "prohibited_transformations_applied": [],
+        },
+        **tip_implementation,
+        "test_result": config.external_test_result
+        or {
+            "status": "not_recorded_by_this_pipeline_invocation",
+            "passed": None,
+            "failed": None,
+            "skipped": None,
+        },
+        "safety": {
+            "inferential_model_run": False,
+            "weather_model_run": False,
+            "p_values_calculated": False,
+            "raw_data_modified": False,
+            "historical_tip_gate_overwritten": False,
+        },
+    }
     write_json_atomic(outputs["attrition"], json_safe(attrition_report))
     write_json_atomic(outputs["stage1_report"], json_safe(stage1_report))
-    write_json_atomic(outputs["tip_gate"], json_safe(tip_gate))
+    write_json_atomic(
+        outputs["tip_implementation"], json_safe(tip_implementation_report)
+    )
     return {
         "general_sample": general_report,
         "outcome_specific": outcomes,
@@ -1448,6 +1717,7 @@ def run_pipeline(config: PipelineConfig) -> dict[str, Any]:
         "stage1_monthly": stage1_monthly,
         "daily_validation": daily_validation,
         "tip_gate_status": tip_gate["tip_gate_status"],
+        "tip_implementation": tip_implementation,
         "outputs": {
             name: str(path.relative_to(config.project_root))
             if path.is_relative_to(config.project_root)
@@ -1468,6 +1738,7 @@ def default_config(project_root: Path) -> PipelineConfig:
         input_paths=paths,
         manifest_path=project_root / "data_manifest.json",
         specification_path=project_root / "docs" / "final_cleaning_specification.md",
+        tip_decision_path=project_root / "docs" / "final_tip_estimand_decision.md",
         processed_dir=project_root / "data" / "processed",
         report_dir=project_root / "reports" / "data_validation",
         expected_stage1_monthly=EXPECTED_STAGE1_MONTHLY,
@@ -1481,12 +1752,40 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path(__file__).resolve().parents[1],
     )
+    parser.add_argument("--verified-tests-passed", type=int)
+    parser.add_argument("--verified-tests-failed", type=int)
+    parser.add_argument("--verified-tests-skipped", type=int)
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
     config = default_config(args.project_root.resolve())
+    test_values = (
+        args.verified_tests_passed,
+        args.verified_tests_failed,
+        args.verified_tests_skipped,
+    )
+    if any(value is not None for value in test_values):
+        if not all(value is not None for value in test_values):
+            raise ValueError(
+                "All three verified test-result arguments must be supplied together"
+            )
+        if any(value < 0 for value in test_values):
+            raise ValueError("Verified test-result counts cannot be negative")
+        config = replace(
+            config,
+            external_test_result={
+                "status": "passed"
+                if args.verified_tests_failed == 0
+                and args.verified_tests_skipped == 0
+                else "not_passed",
+                "passed": args.verified_tests_passed,
+                "failed": args.verified_tests_failed,
+                "skipped": args.verified_tests_skipped,
+                "command": "python -m unittest discover -s tests -p *.py -v",
+            },
+        )
     result = run_pipeline(config)
     print(json.dumps(json_safe(result), indent=2, sort_keys=True))
     return 0

@@ -114,6 +114,10 @@ class CleaningPipelineIntegrationTests(unittest.TestCase):
         spec_path = cls.root / "docs" / "final_cleaning_specification.md"
         spec_path.parent.mkdir(parents=True)
         spec_path.write_text("synthetic frozen specification\n", encoding="utf-8")
+        tip_decision_path = cls.root / "docs" / "final_tip_estimand_decision.md"
+        tip_decision_path.write_text(
+            "synthetic frozen tip-estimand decision\n", encoding="utf-8"
+        )
 
         duplicate = trip(
             "2024-01-01 10:00:00",
@@ -124,12 +128,23 @@ class CleaningPipelineIntegrationTests(unittest.TestCase):
             duplicate,
             duplicate.copy(),
             trip("2024-02-01 08:00:00", "2024-02-01 08:10:00", distance=2),
-            trip("2024-01-02 10:00:00", "2024-01-02 09:59:00", distance=3),
-            trip("2024-01-02 11:00:00", "2024-01-02 11:20:00", distance=0),
+            trip(
+                "2024-01-02 10:00:00",
+                "2024-01-02 09:59:00",
+                distance=3,
+                tip=0,
+            ),
+            trip(
+                "2024-01-02 11:00:00",
+                "2024-01-02 11:20:00",
+                distance=0,
+                tip=1,
+            ),
             trip(
                 "2024-01-02 12:00:00",
                 "2024-01-02 12:30:00",
                 distance=4,
+                tip=10,
                 total=-5,
             ),
             trip(
@@ -185,6 +200,8 @@ class CleaningPipelineIntegrationTests(unittest.TestCase):
                 "2024-01-02 13:00:00",
                 "2024-01-02 13:10:00",
                 distance=2.5,
+                fare=20,
+                tip=40,
                 total=25,
             ),
             trip("2024-01-04 08:00:00", "2024-01-04 12:00:00", distance=10),
@@ -239,6 +256,7 @@ class CleaningPipelineIntegrationTests(unittest.TestCase):
             input_paths=cls.paths,
             manifest_path=manifest_path,
             specification_path=spec_path,
+            tip_decision_path=tip_decision_path,
             processed_dir=processed_dir,
             report_dir=report_dir,
             expected_raw_rows=18,
@@ -246,6 +264,7 @@ class CleaningPipelineIntegrationTests(unittest.TestCase):
             expected_stage1_rows=9,
             expected_stage1_monthly=None,
             expected_spec_sha256=sha256_file(spec_path),
+            expected_tip_decision_sha256=sha256_file(tip_decision_path),
             memory_limit="512MB",
             threads=1,
         )
@@ -266,6 +285,11 @@ class CleaningPipelineIntegrationTests(unittest.TestCase):
         )
         cls.tip_gate = json.loads(
             (report_dir / "tip_influence_gate.json").read_text(encoding="utf-8")
+        )
+        cls.tip_implementation = json.loads(
+            (report_dir / "final_tip_estimand_implementation.json").read_text(
+                encoding="utf-8"
+            )
         )
 
     @classmethod
@@ -304,6 +328,11 @@ class CleaningPipelineIntegrationTests(unittest.TestCase):
         row = self.primary_by_date["2024-01-03"]
         self.assertEqual(row["n_card_tip_eligible"], 1)
         self.assertEqual(row["avg_tip_pct_card_candidate"], 0.0)
+        self.assertEqual(row["avg_tip_pct_card_diagnostic"], 0.0)
+        self.assertEqual(row["median_tip_pct_card"], 0.0)
+        self.assertEqual(row["tip_pct_card_ratio"], 0.0)
+        self.assertEqual(row["sum_card_tip_amount"], 0.0)
+        self.assertEqual(row["sum_card_fare_amount"], 20.0)
         details = self.attrition["outcome_specific"]["card_tip_candidate"]
         self.assertEqual(details["negative_tip_failures_after_positive_fare"], 1)
         self.assertEqual(details["marginal_negative_tip_rows"], 1)
@@ -311,8 +340,67 @@ class CleaningPipelineIntegrationTests(unittest.TestCase):
         self.assertEqual(details["marginal_nonpositive_fare_rows"], 1)
         self.assertEqual(details["nonpositive_fare_and_negative_tip_overlap"], 0)
 
+    def test_primary_ratio_of_sums_components_and_diagnostic_mean(self):
+        row = self.primary_by_date["2024-01-02"]
+        self.assertEqual(row["n_card_tip_eligible"], 4)
+        self.assertAlmostEqual(row["sum_card_tip_amount"], 51.0)
+        self.assertAlmostEqual(row["sum_card_fare_amount"], 50.0)
+        self.assertAlmostEqual(row["tip_pct_card_ratio"], 102.0)
+        self.assertAlmostEqual(
+            row["tip_pct_card_ratio"],
+            100.0 * row["sum_card_tip_amount"] / row["sum_card_fare_amount"],
+        )
+        self.assertAlmostEqual(row["avg_tip_pct_card_diagnostic"], 77.5)
+        self.assertEqual(
+            row["avg_tip_pct_card_candidate"],
+            row["avg_tip_pct_card_diagnostic"],
+        )
+        self.assertNotEqual(
+            row["tip_pct_card_ratio"], row["avg_tip_pct_card_diagnostic"]
+        )
+
+    def test_robustness_median_uses_combined_underlying_trips(self):
+        row = self.primary_by_date["2024-01-02"]
+        # Underlying percentages span both source files: 0, 10, 100, 200.
+        self.assertAlmostEqual(row["median_tip_pct_card"], 55.0)
+        # Source-file medians are 10 and 200; their median would be 105.
+        self.assertNotAlmostEqual(row["median_tip_pct_card"], 105.0)
+
+    def test_signed_tip_sensitivity_includes_negative_tip_only(self):
+        row = self.primary_by_date["2024-01-03"]
+        self.assertEqual(row["n_card_tip_eligible"], 1)
+        self.assertEqual(row["n_card_tip_signed_eligible"], 2)
+        self.assertAlmostEqual(row["tip_pct_card_ratio_signed_sensitivity"], -2.5)
+        # The fare-zero trip is excluded from both primary and signed samples.
+        self.assertEqual(row["sum_card_fare_amount"], 20.0)
+
+    def test_tip_implementation_report_records_formulas_and_checks(self):
+        report = self.tip_implementation
+        self.assertEqual(report["estimands"]["primary"]["column"], "tip_pct_card_ratio")
+        self.assertEqual(
+            report["estimands"]["robustness"]["column"], "median_tip_pct_card"
+        )
+        checks = report["validation_checks"]
+        self.assertTrue(checks["all_daily_primary_fare_sums_positive"])
+        self.assertEqual(checks["maximum_primary_formula_absolute_error"], 0.0)
+        self.assertTrue(
+            checks["deprecated_candidate_alias_equals_diagnostic_exactly"]
+        )
+        self.assertFalse(report["safety"]["inferential_model_run"])
+        self.assertFalse(report["safety"]["weather_model_run"])
+
     def test_outcome_specific_denominators_and_combined_medians(self):
         row = self.primary_by_date["2024-01-02"]
+        self.assertAlmostEqual(row["median_duration_min"], 20.0)
+        self.assertAlmostEqual(row["median_trip_distance"], 3.0)
+        self.assertAlmostEqual(row["median_total_amount"], 15.0)
+
+    def test_existing_non_tip_daily_outputs_remain_unchanged(self):
+        row = self.primary_by_date["2024-01-02"]
+        self.assertEqual(row["daily_trips"], 4)
+        self.assertEqual(row["n_duration_eligible"], 3)
+        self.assertEqual(row["n_distance_eligible"], 3)
+        self.assertEqual(row["n_total_amount_eligible"], 3)
         self.assertAlmostEqual(row["median_duration_min"], 20.0)
         self.assertAlmostEqual(row["median_trip_distance"], 3.0)
         self.assertAlmostEqual(row["median_total_amount"], 15.0)
