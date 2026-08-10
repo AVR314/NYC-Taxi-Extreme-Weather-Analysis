@@ -1,0 +1,112 @@
+{
+  "analysis_role_hierarchy": [
+    "confirmatory",
+    "prespecified_secondary",
+    "robustness",
+    "exploratory"
+  ],
+  "bootstrap": {
+    "block_lengths": [
+      7,
+      14
+    ],
+    "replications_per_block": 2000,
+    "seed": 20240621
+  },
+  "causal_claim_made": false,
+  "covariance": {
+    "kernel": "bartlett",
+    "primary_maxlags": 7,
+    "type": "HAC",
+    "use_correction": true,
+    "use_t": true
+  },
+  "formulas": {
+    "continuous": "log_daily_trips ~ prcp_10mm + awnd_ms + tmean_centered_c + tmean_centered_sq + snow_day + C(month, Treatment(reference=1)) + C(day_of_week_num, Treatment(reference=0)) + is_calendar_special_day",
+    "primary": "log_daily_trips ~ extreme_rain + extreme_wind + snow_day + extreme_heat + extreme_cold + C(month, Treatment(reference=1)) + C(day_of_week_num, Treatment(reference=0)) + is_calendar_special_day",
+    "stage1": "log_daily_trips ~ extreme_rain + extreme_wind + snow_day + extreme_hot + extreme_cold + is_holiday + C(dow_cat) + C(month_cat)"
+  },
+  "implementation_version": "1.0.0",
+  "input_hashes": {
+    "NYC_Taxi_Extreme_Weather_FINAL_clean_Avishay_Ofir (1).ipynb": "E2C15C117BAF4496773736A3256FB1779E87FF2FA472F924142F8617A1C66E67",
+    "data/processed/taxi_daily_primary_2024.csv": "225A7EA77CF00E8DD88EBDF4966F6E6479478318C5A78F8E790FC7F0ED3A85BB",
+    "data/processed/taxi_daily_stage1_strict_2024.csv": "CCD7C542A3042DAD390C533FCF58680482009D8A067C45F212E514A81B27C59A",
+    "data/processed/weather_daily_final_2024.csv": "A0DFDF4A64B0E2C61959E8F84BCBADE401308CB1A9537AD58668E7ADDC1520AC",
+    "docs/final_statistical_model_specification.md": "2D17BD7DA5DFA1D92C5F045BFC194C658B42D5595C5F1DD7476716EFC3500E5D",
+    "docs/final_weather_design_specification.md": "EA80D6F0BA9766851DE78FD10FF15BFC4DF9B51C1C5590C46289D3E56E6D47AD",
+    "docs/final_weather_variable_specification.md": "E875685AE40DA1E782B64ACBEF4841DB8FC769E0FE06D7504EE9B45ADDCEB8CF",
+    "reports/data_validation/final_weather_robustness.json": "5AB1D5CBAB97E9728D971760AE2EAC49D31548E60A84207FE33D8E6ED153B502",
+    "reports/data_validation/final_weather_thresholds.json": "B3E5BC56967D3476DF49CA6FA6BFEAE0F1D60D66602159B7CEBD97596E5A0E95",
+    "reports/data_validation/stage1_strict_reproduction.json": "AA0DD3A7A243C62F117DC379822482BE6A452DAB7240BF57965CBACC31CDB46E",
+    "reports/data_validation/stage1_weather_replication.json": "E5D607501AADCD0B3CAD267CB8AD4B0D50FF9D8B55B00C6194370D76B106CA69"
+  },
+  "join_validation": {
+    "duplicate_taxi_date_rows": 0,
+    "duplicate_weather_date_rows": 0,
+    "join_type": "one_to_one_inner_on_date",
+    "many_to_many_join": false,
+    "maximum_date": "2024-12-31",
+    "minimum_date": "2024-01-01",
+    "rows_after_join": 366,
+    "taxi_rows_before_join": 366,
+    "unique_dates_after_join": 366,
+    "unique_taxi_dates": 366,
+    "unique_weather_dates": 366,
+    "unmatched_taxi_dates": [],
+    "unmatched_weather_dates": [],
+    "weather_rows_before_join": 366
+  },
+  "multiple_testing_families": {
+    "behavior": 20,
+    "continuous": 4,
+    "primary": 5,
+    "unadjusted_mann_whitney": 5,
+    "weekend_interactions": 5
+  },
+  "outcome_descriptives": {
+    "daily_trips": {
+      "count": 366,
+      "maximum": 159845.0,
+      "mean": 112485.40983606558,
+      "median": 112325.0,
+      "minimum": 54764.0,
+      "q25": 99377.75,
+      "q75": 127969.0,
+      "sample_standard_deviation": 18876.45007290465
+    },
+    "log_daily_trips": {
+      "count": 366,
+      "maximum": 11.981959874674413,
+      "mean": 11.61575445986016,
+      "median": 11.62915128866258,
+      "minimum": 10.910788322753646,
+      "q25": 11.506683035748662,
+      "q75": 11.759542782554053,
+      "sample_standard_deviation": 0.17536548522720613
+    }
+  },
+  "outcome_driven_selection_performed": false,
+  "package_versions": {
+    "matplotlib": "3.11.1",
+    "numpy": "2.5.2",
+    "pandas": "3.0.1",
+    "python": "3.12.13",
+    "scipy": "1.18.0",
+    "statsmodels": "0.14.6"
+  },
+  "primary_formula_changed": false,
+  "weather_validation": {
+    "all_indicators_binary": true,
+    "event_counts": {
+      "extreme_cold": 9,
+      "extreme_heat": 18,
+      "extreme_rain": 10,
+      "extreme_wind": 16,
+      "snow_day": 9
+    },
+    "event_definitions_changed": false,
+    "extreme_cold_classification": "sparse_low_power",
+    "missing_primary_weather_values": 0,
+    "snow_day_classification": "sparse_low_power"
+  }
+}

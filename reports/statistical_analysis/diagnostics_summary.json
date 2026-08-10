@@ -1,0 +1,122 @@
+{
+  "breusch_pagan_f_p": 8.99107147542881e-12,
+  "breusch_pagan_f_statistic": 4.94575497247964,
+  "breusch_pagan_lm_p": 4.212795284116231e-10,
+  "breusch_pagan_lm_statistic": 91.35084886757704,
+  "design_column_names": [
+    "Intercept",
+    "C(month, Treatment(reference=1))[T.2]",
+    "C(month, Treatment(reference=1))[T.3]",
+    "C(month, Treatment(reference=1))[T.4]",
+    "C(month, Treatment(reference=1))[T.5]",
+    "C(month, Treatment(reference=1))[T.6]",
+    "C(month, Treatment(reference=1))[T.7]",
+    "C(month, Treatment(reference=1))[T.8]",
+    "C(month, Treatment(reference=1))[T.9]",
+    "C(month, Treatment(reference=1))[T.10]",
+    "C(month, Treatment(reference=1))[T.11]",
+    "C(month, Treatment(reference=1))[T.12]",
+    "C(day_of_week_num, Treatment(reference=0))[T.1]",
+    "C(day_of_week_num, Treatment(reference=0))[T.2]",
+    "C(day_of_week_num, Treatment(reference=0))[T.3]",
+    "C(day_of_week_num, Treatment(reference=0))[T.4]",
+    "C(day_of_week_num, Treatment(reference=0))[T.5]",
+    "C(day_of_week_num, Treatment(reference=0))[T.6]",
+    "extreme_rain",
+    "extreme_wind",
+    "snow_day",
+    "extreme_heat",
+    "extreme_cold",
+    "is_calendar_special_day"
+  ],
+  "design_matrix_columns": 24,
+  "design_matrix_rank": 24,
+  "durbin_watson": 0.769216584611861,
+  "influence_flag_counts": {
+    "absolute_studentized_external_gt3": 7,
+    "high_cooks_distance": 26,
+    "high_leverage": 23
+  },
+  "influence_flag_thresholds": {
+    "absolute_studentized": 3.0,
+    "cooks_distance": 0.01092896174863388,
+    "leverage": 0.13114754098360656
+  },
+  "jarque_bera_p": 2.485537876923065e-98,
+  "jarque_bera_statistic": 449.4857000556473,
+  "most_influential_dates_descriptive_only": {
+    "absolute_studentized_external": [
+      {
+        "date": "2024-12-25",
+        "studentized_external": -5.486663121632009
+      },
+      {
+        "date": "2024-12-26",
+        "studentized_external": -5.341915293986311
+      },
+      {
+        "date": "2024-02-13",
+        "studentized_external": -3.7598949005171995
+      },
+      {
+        "date": "2024-12-27",
+        "studentized_external": -3.52607739981425
+      },
+      {
+        "date": "2024-12-28",
+        "studentized_external": -3.242909507909723
+      }
+    ],
+    "cooks_distance": [
+      {
+        "cooks_distance": 0.141951668379949,
+        "date": "2024-12-25"
+      },
+      {
+        "cooks_distance": 0.11009859846015406,
+        "date": "2024-02-13"
+      },
+      {
+        "cooks_distance": 0.061122619653453794,
+        "date": "2024-12-26"
+      },
+      {
+        "cooks_distance": 0.04786719951786399,
+        "date": "2024-02-15"
+      },
+      {
+        "cooks_distance": 0.040915072221568455,
+        "date": "2024-07-04"
+      }
+    ],
+    "leverage": [
+      {
+        "date": "2024-12-21",
+        "leverage": 0.22542970116680658
+      },
+      {
+        "date": "2024-01-16",
+        "leverage": 0.21070534812335745
+      },
+      {
+        "date": "2024-04-03",
+        "leverage": 0.20373044385898192
+      },
+      {
+        "date": "2024-12-24",
+        "leverage": 0.1873710716264765
+      },
+      {
+        "date": "2024-01-15",
+        "leverage": 0.18599439676002005
+      }
+    ]
+  },
+  "observations_removed": 0,
+  "omnibus_normality_p": 1.9854089461589397e-25,
+  "omnibus_normality_statistic": 113.75760482742947,
+  "raw_condition_number": 14.783097346621032,
+  "residual_excess_kurtosis_bias_corrected": 4.8351277632292,
+  "residual_skewness_bias_corrected": -1.3172428103780545,
+  "standardized_non_intercept_condition_number": 4.437737537651724
+}

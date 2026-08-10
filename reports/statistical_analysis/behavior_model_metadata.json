@@ -1,0 +1,34 @@
+{
+  "bh_family_size": 20,
+  "days_weighted_equally": true,
+  "models": {
+    "avg_duration_min": {
+      "adjusted_r_squared": 0.7520107280976022,
+      "model_degrees_of_freedom": 23.0,
+      "n": 366,
+      "r_squared": 0.7676374493407669,
+      "residual_degrees_of_freedom": 342.0
+    },
+    "avg_total_amount": {
+      "adjusted_r_squared": 0.6844821116738705,
+      "model_degrees_of_freedom": 23.0,
+      "n": 366,
+      "r_squared": 0.7043640608012705,
+      "residual_degrees_of_freedom": 342.0
+    },
+    "avg_trip_distance": {
+      "adjusted_r_squared": 0.7279352520980396,
+      "model_degrees_of_freedom": 23.0,
+      "n": 366,
+      "r_squared": 0.7450790581302178,
+      "residual_degrees_of_freedom": 342.0
+    },
+    "tip_pct_card_ratio": {
+      "adjusted_r_squared": 0.8095493917536157,
+      "model_degrees_of_freedom": 23.0,
+      "n": 366,
+      "r_squared": 0.8215503889855796,
+      "residual_degrees_of_freedom": 342.0
+    }
+  }
+}

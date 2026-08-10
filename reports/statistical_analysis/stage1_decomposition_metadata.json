@@ -1,0 +1,38 @@
+{
+  "A_exact_stage1": "original strict taxi + Central Park weather + original model/calendar/HAC",
+  "B_taxi_layer_update": "final taxi only; original weather/model/calendar/HAC held fixed",
+  "B_to_C_inference_reporting_changes": {
+    "bh_family": "six_terms_including_calendar_special_day_to_five_weather_terms",
+    "hac_finite_sample_correction": "false_to_true",
+    "p_values_confidence_intervals_and_significance_isolate_weather_exposure": false,
+    "use_t_reference_distribution": "false_to_true"
+  },
+  "B_to_C_point_estimate_design_comparison": {
+    "design_matrix_dimensions": [
+      366,
+      24
+    ],
+    "maximum_aligned_nonweather_column_difference": 0.0,
+    "only_weather_exposure_columns_differ": true,
+    "rows": 366,
+    "same_17_date_calendar_special_day_control": true,
+    "same_intercept": true,
+    "same_log_daily_trips_outcome": true,
+    "same_month_dummy_controls": 11,
+    "same_weekday_dummy_controls": 6
+  },
+  "C_final_design": "final taxi + final multi-station weather + identical point-estimate calendar structure + final HAC/five-weather BH reporting",
+  "adjusted_r_squared": 0.5977854421357265,
+  "comparison_taxi_update_changes_only_taxi_layer": true,
+  "covariance_type": "HAC",
+  "hac_maxlags": 7,
+  "hac_use_correction": false,
+  "inferential_attribution": "weather_exposure_plus_inference_reporting_changes",
+  "point_estimate_attribution": "weather_exposure_only",
+  "point_estimates_separated_from_inferential_reporting": true,
+  "presentation_reproduced": true,
+  "r_squared": 0.6231304690696396,
+  "strict_days": 366,
+  "strict_total_trips": 39119562,
+  "use_t": false
+}

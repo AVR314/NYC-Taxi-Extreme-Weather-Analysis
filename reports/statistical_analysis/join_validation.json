@@ -1,0 +1,16 @@
+{
+  "duplicate_taxi_date_rows": 0,
+  "duplicate_weather_date_rows": 0,
+  "join_type": "one_to_one_inner_on_date",
+  "many_to_many_join": false,
+  "maximum_date": "2024-12-31",
+  "minimum_date": "2024-01-01",
+  "rows_after_join": 366,
+  "taxi_rows_before_join": 366,
+  "unique_dates_after_join": 366,
+  "unique_taxi_dates": 366,
+  "unique_weather_dates": 366,
+  "unmatched_taxi_dates": [],
+  "unmatched_weather_dates": [],
+  "weather_rows_before_join": 366
+}

@@ -1,0 +1,5 @@
+concept,source_terms,raw_p,bh_adjusted_p,bh_significant_q05
+precipitation,prcp_10mm,0.124563415973,0.249126831947,False
+wind,awnd_ms,0.0460960650758,0.184384260303,False
+temperature_joint_2df,tmean_centered_c + tmean_centered_sq,0.950481282149,0.950481282149,False
+snow,snow_day,0.46240093714,0.616534582853,False

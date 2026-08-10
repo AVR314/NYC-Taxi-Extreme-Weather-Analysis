@@ -1,0 +1,13 @@
+{
+  "adjusted_r_squared": 0.6042272663749413,
+  "continuous_bh_family_size": 4,
+  "formula": "log_daily_trips ~ prcp_10mm + awnd_ms + tmean_centered_c + tmean_centered_sq + snow_day + C(month, Treatment(reference=1)) + C(day_of_week_num, Treatment(reference=0)) + is_calendar_special_day",
+  "model_degrees_of_freedom": 23.0,
+  "n": 366,
+  "r_squared": 0.6291663701376162,
+  "residual_degrees_of_freedom": 342.0,
+  "temperature_joint_wald_denominator_df": 342.0,
+  "temperature_joint_wald_numerator_df": 2.0,
+  "temperature_joint_wald_p": 0.9504812821488547,
+  "temperature_joint_wald_statistic": 0.0507943524439435
+}

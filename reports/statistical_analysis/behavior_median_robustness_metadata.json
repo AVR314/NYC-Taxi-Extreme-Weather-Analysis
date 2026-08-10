@@ -1,0 +1,9 @@
+{
+  "available_outcomes": [
+    "median_duration_min",
+    "median_trip_distance",
+    "median_total_amount",
+    "median_tip_pct_card"
+  ],
+  "unavailable_outcomes": []
+}

@@ -1,0 +1,45 @@
+{
+  "analysis_role": "prespecified_robustness_sensitivity_only",
+  "block_lengths": {
+    "14": {
+      "attempted_replications": 2000,
+      "blocks_sampled": 27,
+      "failed_replications": 0,
+      "failure_reasons": {},
+      "raw_sampled_indices": 378,
+      "stable_at_prespecified_minimum": true,
+      "successful_replications": 2000,
+      "truncated_to_observations": 366,
+      "truncation_rule": "first_366_observations"
+    },
+    "7": {
+      "attempted_replications": 2000,
+      "blocks_sampled": 53,
+      "failed_replications": 0,
+      "failure_reasons": {},
+      "raw_sampled_indices": 371,
+      "stable_at_prespecified_minimum": true,
+      "successful_replications": 2000,
+      "truncated_to_observations": 366,
+      "truncation_rule": "first_366_observations"
+    }
+  },
+  "block_start_positions": "sampled_uniformly_with_replacement",
+  "bootstrap_type": "circular_moving_block_residual_bootstrap",
+  "circular_indexing": "modulo_366",
+  "coefficient_estimation": "fixed_design_pseudoinverse",
+  "design_columns": 24,
+  "design_matrix_fixed": true,
+  "design_rank": 24,
+  "fixed_design_matrix": true,
+  "interval_type": "two_sided_95_percent_percentile_interval",
+  "method": "circular_moving_block_residual_bootstrap",
+  "methodological_qualification": "The residual block bootstrap preserves local temporal residual structure but is not the primary heteroskedasticity-robust inferential procedure. Primary inference remains HAC/Newey-West. The block bootstrap is a prespecified robustness/sensitivity analysis only.",
+  "no_bootstrap_draw_silently_discarded": true,
+  "primary_inference": "HAC_Newey_West",
+  "quantile_convention": "numpy_linear",
+  "residual_centering_method": "residual - mean(residual)",
+  "residuals_centered": true,
+  "rng": "numpy.random.default_rng(20240621)",
+  "synthetic_response": "y_star = fitted_values + resampled_centered_residuals"
+}

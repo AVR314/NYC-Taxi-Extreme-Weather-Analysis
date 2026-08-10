@@ -1,0 +1,161 @@
+{
+  "output_count_excluding_manifest": 39,
+  "outputs": {
+    "reports/statistical_analysis/analysis_daily_joined_2024.csv": {
+      "file_size_bytes": 186198,
+      "sha256": "0A135FCEF938D398E36996B08F12038612C198C6AA05B730D43E10CC34A25626"
+    },
+    "reports/statistical_analysis/analysis_metadata.json": {
+      "file_size_bytes": 4391,
+      "sha256": "A7862A5CC2EDAA6BA6923EA2D054CA29FA52B4C78AE913F06CD2B75EC49C871B"
+    },
+    "reports/statistical_analysis/behavior_median_robustness.csv": {
+      "file_size_bytes": 5289,
+      "sha256": "82B724A9D6CB898C545C53B823F49737A5476BFA11011D0B162F7AD8EA922661"
+    },
+    "reports/statistical_analysis/behavior_median_robustness_metadata.json": {
+      "file_size_bytes": 172,
+      "sha256": "29611E6BAD66C64B0FA4EB7AF5AC07DFBB8EE51AC05D0397A25D0EB7CADFFD4D"
+    },
+    "reports/statistical_analysis/behavior_model_metadata.json": {
+      "file_size_bytes": 957,
+      "sha256": "27B147F1EDD68AEE9EFC8D8070575BEA23F5FE493A74DECBA6D83D004F4B9C2E"
+    },
+    "reports/statistical_analysis/behavior_model_results_raw_p.csv": {
+      "file_size_bytes": 5661,
+      "sha256": "0FC2C57FE36F763992B924C5DB752704F9D2B4C7617B7DD3760767AC5A39FB6B"
+    },
+    "reports/statistical_analysis/behavior_twenty_hypothesis_bh_results.csv": {
+      "file_size_bytes": 6112,
+      "sha256": "8F4D65C3EAA2336F8C95304EC1A9A55882955B660B67914D48218FBC3EDAC64F"
+    },
+    "reports/statistical_analysis/block_bootstrap_metadata.json": {
+      "file_size_bytes": 1898,
+      "sha256": "5A1218414B6794CDF9BE129E238B84FDF08E8EBCC2C58C3DC79846E6572C2035"
+    },
+    "reports/statistical_analysis/block_bootstrap_results.csv": {
+      "file_size_bytes": 1772,
+      "sha256": "86295BFC34E546097E11B3B6F9996442F957BEE84B29C848076FD15BCC91A22F"
+    },
+    "reports/statistical_analysis/continuous_four_hypothesis_bh_results.csv": {
+      "file_size_bytes": 314,
+      "sha256": "D468602BEF43AFC8E07C8C366280A34BC4BC69317C4E669E9C404D02C2C878F3"
+    },
+    "reports/statistical_analysis/continuous_model_coefficients.csv": {
+      "file_size_bytes": 1075,
+      "sha256": "358080CF45852EDA679D65C5CDFA7B741D4B8CBCF49FAB9A2DF0D5FEDC34B12B"
+    },
+    "reports/statistical_analysis/continuous_model_metadata.json": {
+      "file_size_bytes": 618,
+      "sha256": "23CD7F03D0CD6979C0324FE6B5637D859445FD2B96F4EA7732B098822DAD1851"
+    },
+    "reports/statistical_analysis/diagnostic_figures/diagnostic_cooks_distance.png": {
+      "file_size_bytes": 69685,
+      "sha256": "51865C903369EB8A82C5DCC2722E2CBD2E7E2C9B9B346F337B47A248EF598D1B"
+    },
+    "reports/statistical_analysis/diagnostic_figures/diagnostic_residual_acf.png": {
+      "file_size_bytes": 39167,
+      "sha256": "9C328709A570D52371AF37BFFF27FCC91DBEB49B2FAE79905B9FA3D6E81563E9"
+    },
+    "reports/statistical_analysis/diagnostic_figures/diagnostic_residual_histogram.png": {
+      "file_size_bytes": 32058,
+      "sha256": "47E9BBDFE15AD70FC76B6C97E1D24CF76BA517036AB4F4F4ED1F6196DAE5B803"
+    },
+    "reports/statistical_analysis/diagnostic_figures/diagnostic_residual_pacf.png": {
+      "file_size_bytes": 37056,
+      "sha256": "DA2BE97EA21F09EE7DE30C29E4F8D973C67EAAE8E1512452B75614C31BB42455"
+    },
+    "reports/statistical_analysis/diagnostic_figures/diagnostic_residual_qq.png": {
+      "file_size_bytes": 58360,
+      "sha256": "1546140704E6D87C5E48E97819A38D8ABF7C2BC6BD8D51BE2BFE6DE1AB86255F"
+    },
+    "reports/statistical_analysis/diagnostic_figures/diagnostic_residual_vs_fitted.png": {
+      "file_size_bytes": 97693,
+      "sha256": "B907698DA8D147CF92506FAD2005557ECFFBD2565662155206BFF65F3E85A5C6"
+    },
+    "reports/statistical_analysis/diagnostics_summary.json": {
+      "file_size_bytes": 3571,
+      "sha256": "F35F7EC584821306755437045FE1E2ABB13EDCC7E1B67E0B7E0BF03D77B109C1"
+    },
+    "reports/statistical_analysis/final_analysis_summary.md": {
+      "file_size_bytes": 5082,
+      "sha256": "E0A2F824FDEB00CD29F049D55D1B435A71404FCCB92E3F7DA838DDB4E00B8F68"
+    },
+    "reports/statistical_analysis/hac_lag_sensitivity.csv": {
+      "file_size_bytes": 5439,
+      "sha256": "8DA44E95286E0E11E6ABB97903A3FD3638372D09A11686276231460CA5D24EF0"
+    },
+    "reports/statistical_analysis/influential_observations.csv": {
+      "file_size_bytes": 33999,
+      "sha256": "33CC313D9A6672F577DE9036287F24D8C5F4E05FA8FB7F9D28578862FE8F6F34"
+    },
+    "reports/statistical_analysis/join_validation.json": {
+      "file_size_bytes": 458,
+      "sha256": "9018E065A411A99D6BA79A64450B1335C28A06217FAD56E1B4BCED17762CA9E7"
+    },
+    "reports/statistical_analysis/ljung_box.csv": {
+      "file_size_bytes": 126,
+      "sha256": "769B7981B5DC64AA710A51BF22B160A7EEF34AB96D2337D208741159ED0148AB"
+    },
+    "reports/statistical_analysis/median_weather_robustness.csv": {
+      "file_size_bytes": 1538,
+      "sha256": "964C91A3DBEE86E040E23ED25114112BA0B82004EE8FABB9BFD804D942A41A07"
+    },
+    "reports/statistical_analysis/predictor_correlation_matrix.csv": {
+      "file_size_bytes": 1746,
+      "sha256": "1A8E21583BD6EE61E1C138772ADEB0E9853018E3F6217EA774848C9DED140DDC"
+    },
+    "reports/statistical_analysis/primary_binary_model_results.csv": {
+      "file_size_bytes": 1174,
+      "sha256": "23662C36542A2B00FEB5E1E487A60AD6E9510E13232C6FDF56672D251671DADE"
+    },
+    "reports/statistical_analysis/primary_five_weather_bh_results.csv": {
+      "file_size_bytes": 290,
+      "sha256": "EF678DCE4656383A647E63D324B801D51103A3A76B02716A9FFC00D5617C7910"
+    },
+    "reports/statistical_analysis/primary_joint_robust_wald.json": {
+      "file_size_bytes": 356,
+      "sha256": "A77D948343FB93EE8EB589D694A6D27A9057098D04CD38A28D3F81F4550D4CC9"
+    },
+    "reports/statistical_analysis/primary_model_fit.json": {
+      "file_size_bytes": 169,
+      "sha256": "E02DFEC182842B6266B77DAFE28341ED84CAFDACBA7B8479A5D19CF2A27E96B3"
+    },
+    "reports/statistical_analysis/residual_acf_pacf.csv": {
+      "file_size_bytes": 997,
+      "sha256": "B361070FF64E866138C82CD87069BF6669CE32BD204D1748DF6C79BEB0147409"
+    },
+    "reports/statistical_analysis/secondary_temperature_curve.png": {
+      "file_size_bytes": 86768,
+      "sha256": "4620397C977D29B4414CC0284A41D706DA5B7D19864C16EE6EBDDD7B389C675E"
+    },
+    "reports/statistical_analysis/stage1_decomposition.csv": {
+      "file_size_bytes": 1353,
+      "sha256": "C5257537A9E325506BF486A7E40D4CDC6EF290C135973A14ACD743E54A45D7A2"
+    },
+    "reports/statistical_analysis/stage1_decomposition_metadata.json": {
+      "file_size_bytes": 1625,
+      "sha256": "E1749CD3C164921CF5D939663E280DB92133248AE3671145511A2B5F71E78C19"
+    },
+    "reports/statistical_analysis/temperature_curve_data.csv": {
+      "file_size_bytes": 37245,
+      "sha256": "5D7DF580354353B34EBDEBDEAD119BF0B0924909CD60A426BA19ED38770BB68A"
+    },
+    "reports/statistical_analysis/threshold_robustness.csv": {
+      "file_size_bytes": 3673,
+      "sha256": "8DFF0222BC8E57DB9DB8ED735E3167539BB5B90D885F2D9FF303BF9D27A7D9BA"
+    },
+    "reports/statistical_analysis/unadjusted_descriptive_benchmark.csv": {
+      "file_size_bytes": 1077,
+      "sha256": "06A38F591AC0DEDEAD8493A555A2FBC7C3A21B74122CCCB1AA51288C3EADBFE7"
+    },
+    "reports/statistical_analysis/vif.csv": {
+      "file_size_bytes": 2817,
+      "sha256": "2C791932A3478A4E07028F88A700B9C81A8029BEC9715018338E7778B08476C1"
+    },
+    "reports/statistical_analysis/weekend_interactions.csv": {
+      "file_size_bytes": 1684,
+      "sha256": "C05BF672A142A1AFB928AD6A9AA8FDA1658F427602675E933F1CCEA63B499584"
+    }
+  }
+}

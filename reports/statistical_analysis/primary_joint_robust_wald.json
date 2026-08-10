@@ -1,0 +1,15 @@
+{
+  "denominator_df": 342.0,
+  "hypothesis": "beta_rain = beta_wind = beta_snow = beta_heat = beta_cold = 0",
+  "numerator_df": 5.0,
+  "p_value": 0.00021333653092073197,
+  "statistic": 4.958586368745555,
+  "target_terms": [
+    "extreme_rain",
+    "extreme_wind",
+    "snow_day",
+    "extreme_heat",
+    "extreme_cold"
+  ],
+  "test": "robust_HAC_Wald_F"
+}

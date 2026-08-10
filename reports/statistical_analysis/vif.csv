@@ -1,0 +1,24 @@
+design_term,vif,interpretation_note
+"C(month, Treatment(reference=1))[T.2]",1.85644567784,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(month, Treatment(reference=1))[T.3]",2.0042181921,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(month, Treatment(reference=1))[T.4]",1.94889073903,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(month, Treatment(reference=1))[T.5]",2.00443254336,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(month, Treatment(reference=1))[T.6]",2.04448420292,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(month, Treatment(reference=1))[T.7]",2.07123937748,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(month, Treatment(reference=1))[T.8]",2.08233597681,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(month, Treatment(reference=1))[T.9]",1.97591323382,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(month, Treatment(reference=1))[T.10]",2.00431927098,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(month, Treatment(reference=1))[T.11]",1.97115005364,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(month, Treatment(reference=1))[T.12]",1.8581295497,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(day_of_week_num, Treatment(reference=0))[T.1]",1.76126997237,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(day_of_week_num, Treatment(reference=0))[T.2]",1.74881390998,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(day_of_week_num, Treatment(reference=0))[T.3]",1.73717370849,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(day_of_week_num, Treatment(reference=0))[T.4]",1.76978797416,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(day_of_week_num, Treatment(reference=0))[T.5]",1.82439622644,Dummy-set VIFs are retained; required controls are not removed by VIF.
+"C(day_of_week_num, Treatment(reference=0))[T.6]",1.78285834859,Dummy-set VIFs are retained; required controls are not removed by VIF.
+extreme_rain,1.08380703437,Dummy-set VIFs are retained; required controls are not removed by VIF.
+extreme_wind,1.07075284632,Dummy-set VIFs are retained; required controls are not removed by VIF.
+snow_day,1.16312059947,Dummy-set VIFs are retained; required controls are not removed by VIF.
+extreme_heat,1.18902929693,Dummy-set VIFs are retained; required controls are not removed by VIF.
+extreme_cold,1.16254518734,Dummy-set VIFs are retained; required controls are not removed by VIF.
+is_calendar_special_day,1.12857295688,Dummy-set VIFs are retained; required controls are not removed by VIF.
