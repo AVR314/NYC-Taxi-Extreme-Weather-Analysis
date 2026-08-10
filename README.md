@@ -3,6 +3,10 @@
 **Authors:** Avishay Rachmany and Ofir Aharoni  
 **Course:** Statistical Theory final project
 
+## Final paper
+
+**[Open the final submitted paper (PDF)](FINAL_REPORT.pdf)**
+
 ## Research question
 
 How are different types of extreme weather associated with daily NYC Yellow Taxi trip volume and trip characteristics?
@@ -16,11 +20,12 @@ Completed trips measure **realized taxi activity** or **observed taxi-trip volum
 - [NYC Taxi and Limousine Commission Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page): 2024 monthly Yellow Taxi Parquet files and the Taxi Zone Lookup.
 - [NOAA Global Historical Climatology Network Daily](https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily): daily precipitation, wind, temperature, and snow observations for 2015–2024.
 
-Large raw inputs are obtained from those official sources and are intentionally excluded from ordinary Git. The four small, frozen processed CSVs under `data/processed/` are tracked and are the canonical inputs for exact manuscript-result reproduction. See [data/README.md](data/README.md) for provenance and layout details.
+All four frozen datasets required to reproduce the reported manuscript results are included under `data/processed/` and are the canonical inputs for exact reproduction. Large raw TLC and NOAA files are intentionally excluded from ordinary Git and are obtained from official sources using the documented acquisition workflow. See [data/README.md](data/README.md) for provenance and layout details.
 
 ## Repository structure
 
 ```text
+FINAL_REPORT.pdf              Final submitted manuscript
 data/
   processed/                 Frozen CSV inputs for canonical reproduction
   raw/                       Locally acquired official inputs; Git-ignored
@@ -113,6 +118,6 @@ Key frozen SHA-256 values are:
 
 `NYC_Taxi_Extreme_Weather_FINAL_clean_Avishay_Ofir (1).ipynb` is the **Legacy Stage-1 exploratory notebook - retained for provenance, not the canonical final reproduction entry point.** The scripted workflow above supersedes its machine-specific and exploratory execution path.
 
-The final submitted manuscript is available at [`paper/main.pdf`](paper/main.pdf), with LaTeX source at [`paper/main.tex`](paper/main.tex) and figure assets under [`paper/figures/`](paper/figures/).
+The final submitted manuscript is available at [`FINAL_REPORT.pdf`](FINAL_REPORT.pdf), with LaTeX source at [`paper/main.tex`](paper/main.tex) and figure assets under [`paper/figures/`](paper/figures/).
 
 No software license is included at this packaging stage.

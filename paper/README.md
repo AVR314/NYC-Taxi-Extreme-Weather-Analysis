@@ -3,7 +3,7 @@
 This folder contains the final submitted manuscript source and compiled PDF for the Statistical Theory project.
 
 - `main.tex`: LaTeX source
-- `main.pdf`: compiled manuscript
+- [`../FINAL_REPORT.pdf`](../FINAL_REPORT.pdf): compiled manuscript
 - `figures/`: manuscript figure assets
 
 The manuscript links to the public reproducibility repository:
