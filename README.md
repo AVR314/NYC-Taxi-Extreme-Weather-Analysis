@@ -113,6 +113,6 @@ Key frozen SHA-256 values are:
 
 `NYC_Taxi_Extreme_Weather_FINAL_clean_Avishay_Ofir (1).ipynb` is the **Legacy Stage-1 exploratory notebook - retained for provenance, not the canonical final reproduction entry point.** The scripted workflow above supersedes its machine-specific and exploratory execution path.
 
-The final manuscript PDF and source will be added after the public repository URL is known.
+The final submitted manuscript is available at [`paper/main.pdf`](paper/main.pdf), with LaTeX source at [`paper/main.tex`](paper/main.tex) and figure assets under [`paper/figures/`](paper/figures/).
 
 No software license is included at this packaging stage.
