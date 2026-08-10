@@ -28,7 +28,7 @@ This record collects approved scientific and presentation freeze anchors. SHA-25
 | `docs/final_weather_design_specification.md` | `EA80D6F0BA9766851DE78FD10FF15BFC4DF9B51C1C5590C46289D3E56E6D47AD` |
 | `docs/final_weather_variable_specification.md` | `E875685AE40DA1E782B64ACBEF4841DB8FC769E0FE06D7504EE9B45ADDCEB8CF` |
 | `docs/final_statistical_model_specification.md` | `2D17BD7DA5DFA1D92C5F045BFC194C658B42D5595C5F1DD7476716EFC3500E5D` |
-| `NYC_Taxi_Extreme_Weather_FINAL_clean_Avishay_Ofir (1).ipynb` | `E2C15C117BAF4496773736A3256FB1779E87FF2FA472F924142F8617A1C66E67` |
+| `archive/stage1_exploratory_notebook.ipynb` — Historical Stage-1 exploratory notebook - retained for provenance, not part of the final analysis entry point. | `E2C15C117BAF4496773736A3256FB1779E87FF2FA472F924142F8617A1C66E67` |
 
 ## Frozen processed data
 

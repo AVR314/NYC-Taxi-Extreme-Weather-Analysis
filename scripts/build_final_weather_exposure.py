@@ -512,7 +512,7 @@ def assert_stage1_counts(observed: dict[str, int]) -> None:
 
 
 def stage1_replication(project_root: Path) -> dict[str, Any]:
-    notebook_path = project_root / "NYC_Taxi_Extreme_Weather_FINAL_clean_Avishay_Ofir (1).ipynb"
+    notebook_path = project_root / "archive" / "stage1_exploratory_notebook.ipynb"
     notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
     source_cells = {
         index: "".join(cell.get("source", []))

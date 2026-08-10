@@ -25,17 +25,16 @@ All four frozen datasets required to reproduce the reported manuscript results a
 ## Repository structure
 
 ```text
-FINAL_REPORT.pdf              Final submitted manuscript
-data/
-  processed/                 Frozen CSV inputs for canonical reproduction
-  raw/                       Locally acquired official inputs; Git-ignored
-docs/                        Prespecified methods and reproducibility records
-reports/
-  data_validation/           Acquisition, cleaning, and weather validation
-  statistical_analysis/      Frozen model results and output manifest
-  final_paper/               Figure/table candidates and literature evidence
-scripts/                     Acquisition, validation, analysis, and figures
-tests/                       Standard-library unittest suite
+FINAL_REPORT.pdf              Final submitted paper
+README.md                     Project overview and reproduction instructions
+archive/                      Historical Stage-1 provenance only
+data/                         Frozen processed datasets and data documentation
+data_manifest.json            Raw-data acquisition provenance
+docs/                         Statistical and reproducibility documentation
+reports/                      Frozen validation and statistical outputs
+requirements.txt              Pinned Python dependencies
+scripts/                      Acquisition, cleaning, analysis, and figure code
+tests/                        Validation test suite
 ```
 
 ## Environment setup
@@ -114,10 +113,6 @@ Key frozen SHA-256 values are:
 - Final-paper figure/source manifest: `B4965DCBD98E18205301133B6138BC22684532387D3A358146F01CD6A8B0F07D`
 - Results Freeze commit: `d69bd8d81d79ce0001f03b01fc1829aae14888f0`
 
-## Legacy notebook and manuscript
-
-`NYC_Taxi_Extreme_Weather_FINAL_clean_Avishay_Ofir (1).ipynb` is the **Legacy Stage-1 exploratory notebook - retained for provenance, not the canonical final reproduction entry point.** The scripted workflow above supersedes its machine-specific and exploratory execution path.
-
-The final submitted manuscript is available at [`FINAL_REPORT.pdf`](FINAL_REPORT.pdf), with LaTeX source at [`paper/main.tex`](paper/main.tex) and figure assets under [`paper/figures/`](paper/figures/).
+Historical Stage-1 exploratory material is retained under `archive/` for provenance and is not part of the final analysis workflow.
 
 No software license is included at this packaging stage.
