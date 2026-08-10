@@ -1,0 +1,7 @@
+{
+  "daily_spread_2024": "Daily maximum-minus-minimum spread among eligible stations during 2024.",
+  "mean_vs_median": "Daily arithmetic-mean and station-median candidate series; the 45-degree line indicates equality.",
+  "pairwise_correlation_heatmaps": "Pearson agreement among eligible stations over 2015–2024; Central Park is excluded from AWND.",
+  "station_distribution_boxplots": "Station distributions shown with 5th/25th/50th/75th/95th percentiles in converted diagnostic units.",
+  "station_locations": "Geographic scatter of the four shortlisted NOAA stations. Coordinates come from the frozen eligibility inventory."
+}
