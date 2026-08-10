@@ -1,0 +1,10 @@
+item,value,notes
+Final primary taxi trips,"41,169,660",Validated 2024 demand records after pickup-year restriction and exact deduplication
+Inferential unit,366 city-days,2024-01-01 through 2024-12-31
+Historical weather reference,2015-2023,2024 was not used to estimate thresholds
+Primary spatial exposure,Equally weighted multi-station mean,"Four stations for PRCP/TMAX/TMIN/SNOW; LaGuardia/Newark/JFK for AWND"
+Extreme rain,10 event days,Wet-day PRCP mean-composite Q95 >= 28.9525 mm
+Extreme wind,16 event days,Strict AWND mean-composite Q95 >= 7.99333333333 m/s
+Snow,9 event days,SNOW mean-composite > 0 mm; sparse/low-power
+Extreme heat,18 event days,TMAX mean-composite Q95 >= 32.225 degrees Celsius
+Extreme cold,9 event days,TMIN mean-composite Q05 <= -5.175 degrees Celsius; sparse/low-power
