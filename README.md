@@ -74,7 +74,7 @@ Source URLs, expected layout, and provenance notes are in
 | 5. Station characterization | `scripts/characterize_shortlisted_weather_stations.py` | Describes agreement, spread, and missingness across the four shortlisted stations | `reports/data_validation/noaa_shortlist_*`, `reports/figures/weather_diagnostics/` |
 | 6. Weather exposure | `scripts/build_final_weather_exposure.py` | Builds multi-station composites, derives 2015-2023 thresholds, and emits event indicators | `data/processed/weather_*.csv`, `reports/data_validation/final_weather_*.json` |
 | 7. Statistical analysis | `scripts/run_final_statistical_analysis.py` | Single inference entry point: primary, continuous-dose, interaction, robustness, bootstrap, and secondary models with diagnostics | `reports/statistical_analysis/` |
-| 8. Paper figures | `scripts/build_final_paper_figures.py` | Generates the frozen manuscript and supporting figures from approved statistical outputs without fitting new models | `reports/final_paper/figure_candidates/` |
+| 8. Paper figures | `scripts/build_final_paper_figures.py` | Generates the frozen manuscript figures and supporting visual materials from approved statistical outputs without fitting new models. | `reports/final_paper/figure_candidates/` |
 | 9. Validation tests | `tests/` | 107 tests covering cleaning, weather construction, inference, and environment guarantees | Test report |
 
 Stages 6 to 8 verify the SHA-256 checksum of their frozen inputs before writing
