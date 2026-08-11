@@ -1,11 +1,11 @@
 # Course reference material (not part of the NYC taxi project)
 /course_reference/
 
-# Local presentation and reference PDFs
-/פרזנטציה.pdf
-/פרזנטציה.pptx
-/הוראות פרויקט סוף תאוריה סטטיסטית (1).pdf
-/דוגמא לעבודת סוף טובה.pdf
+# Local presentation and reference documents kept outside the submission.
+# The submitted manuscript is the one exception and stays tracked.
+/*.pdf
+/*.pptx
+!/FINAL_REPORT.pdf
 
 # Python bytecode, caches, and test artifacts
 __pycache__/
@@ -36,7 +36,7 @@ ENV/
 /processed_data/
 /generated/
 
-# Large raw data and archives (pending final data strategy)
+# Large raw data and archives
 /raw_data/
 /data/raw/
 *.parquet

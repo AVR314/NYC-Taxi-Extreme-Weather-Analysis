@@ -1,6 +1,10 @@
 # Reproducibility guide
 
-This project has two deliberate reproduction paths. Run commands from the repository root in Windows PowerShell. The validated environment is Python 3.12.13.
+This guide holds the technical detail behind the two reproduction paths summarised
+in the top-level [README](../README.md): expected raw layout, known edge cases,
+and how to verify a run against the approved freeze. Run all commands from the
+repository root in Windows PowerShell. The validated environment is Python
+3.12.13.
 
 ## Environment
 
@@ -77,9 +81,26 @@ The taxi script performs the prespecified cleaning and daily aggregation. The st
 
 `run_final_statistical_analysis.py` is the single canonical inference entry point. It fits the primary binary-weather demand model, all prespecified robustness and continuous-dose models, secondary trip-characteristic models, and diagnostics. `build_final_paper_figures.py` uses only frozen statistical outputs.
 
-## Historical path strings in frozen artifacts
+## Historical strings in frozen artifacts
 
-Four frozen provenance reports preserve historical local strings beginning with `C:/Users/avish/...`. They are retained byte-for-byte to preserve approved hashes. These strings are metadata describing the development run; they are not execution dependencies and do not need to exist on another machine. The public workflow resolves project paths from the repository root.
+Some frozen provenance reports preserve historical strings that describe the
+original development run rather than the current workflow. They are retained
+byte-for-byte because editing them would change approved scientific hashes. None
+of them is an execution dependency, and none needs to exist on another machine.
+
+- Four provenance reports contain local paths beginning with `C:/Users/avish/...`.
+  The public workflow resolves all project paths from the repository root.
+- `reports/statistical_analysis/analysis_metadata.json` and
+  `reports/data_validation/stage1_weather_replication.json` name the historical
+  Stage-1 exploratory notebook, `NYC_Taxi_Extreme_Weather_FINAL_clean_Avishay_Ofir (1).ipynb`,
+  together with its SHA-256. That notebook is not part of the repository and is
+  never opened, parsed, or executed. `scripts/build_final_weather_exposure.py`
+  recomputes the Stage-1 thresholds and event indicators directly from the raw
+  Central Park GHCN-Daily file, and carries the notebook name, hash, and original
+  cell indices as declared provenance constants. `scripts/run_final_statistical_analysis.py`
+  keeps the same entry in `HISTORICAL_PROVENANCE_HASHES`, which is metadata only
+  and is kept separate from `FROZEN_HASHES`, the set of current runtime inputs
+  that are verified against files on disk before and after every analysis run.
 
 ## Verification anchors
 

@@ -67,7 +67,7 @@ data/
         noaa_daily_summaries_nyc_2024_batch_05.csv
 ```
 
-The four zero-byte `data/raw/weather/candidates/*.part` remnants observed in the development workspace are incomplete temporary artifacts. They are **not inputs**, are excluded from the required layout, and must not be copied into a public reproduction dataset.
+Interrupted downloads can leave zero-byte `*.part` files under `data/raw/weather/candidates/`. These are incomplete temporary artifacts, not inputs. They are excluded from the required layout above and can be deleted safely.
 
 ## Acquisition commands
 

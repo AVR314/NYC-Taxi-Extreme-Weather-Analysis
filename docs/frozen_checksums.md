@@ -28,7 +28,21 @@ This record collects approved scientific and presentation freeze anchors. SHA-25
 | `docs/final_weather_design_specification.md` | `EA80D6F0BA9766851DE78FD10FF15BFC4DF9B51C1C5590C46289D3E56E6D47AD` |
 | `docs/final_weather_variable_specification.md` | `E875685AE40DA1E782B64ACBEF4841DB8FC769E0FE06D7504EE9B45ADDCEB8CF` |
 | `docs/final_statistical_model_specification.md` | `2D17BD7DA5DFA1D92C5F045BFC194C658B42D5595C5F1DD7476716EFC3500E5D` |
-| `archive/stage1_exploratory_notebook.ipynb` — Historical Stage-1 exploratory notebook - retained for provenance, not part of the final analysis entry point. | `E2C15C117BAF4496773736A3256FB1779E87FF2FA472F924142F8617A1C66E67` |
+
+## Historical Stage-1 provenance
+
+The Stage-1 exploratory notebook that preceded this study is not part of the
+repository and is not read by any script. Its identity is recorded here, and in
+`analysis_metadata.json` and `stage1_weather_replication.json`, so that the
+Stage-1 comparison reported in the paper remains attributable to a specific
+historical artifact. The Stage-1 weather thresholds and event indicators used in
+that comparison are recomputed from raw Central Park observations by
+`scripts/build_final_weather_exposure.py`; the notebook itself is never executed
+or parsed.
+
+| Historical artifact | SHA-256 |
+|---|---|
+| `NYC_Taxi_Extreme_Weather_FINAL_clean_Avishay_Ofir (1).ipynb` | `E2C15C117BAF4496773736A3256FB1779E87FF2FA472F924142F8617A1C66E67` |
 
 ## Frozen processed data
 

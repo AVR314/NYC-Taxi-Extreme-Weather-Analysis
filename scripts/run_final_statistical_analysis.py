@@ -83,7 +83,6 @@ FROZEN_HASHES = {
     "docs/final_statistical_model_specification.md": "2D17BD7DA5DFA1D92C5F045BFC194C658B42D5595C5F1DD7476716EFC3500E5D",
     "docs/final_weather_design_specification.md": "EA80D6F0BA9766851DE78FD10FF15BFC4DF9B51C1C5590C46289D3E56E6D47AD",
     "docs/final_weather_variable_specification.md": "E875685AE40DA1E782B64ACBEF4841DB8FC769E0FE06D7504EE9B45ADDCEB8CF",
-    "archive/stage1_exploratory_notebook.ipynb": "E2C15C117BAF4496773736A3256FB1779E87FF2FA472F924142F8617A1C66E67",
     "data/processed/taxi_daily_primary_2024.csv": "225A7EA77CF00E8DD88EBDF4966F6E6479478318C5A78F8E790FC7F0ED3A85BB",
     "data/processed/taxi_daily_stage1_strict_2024.csv": "CCD7C542A3042DAD390C533FCF58680482009D8A067C45F212E514A81B27C59A",
     "data/processed/weather_daily_final_2024.csv": "A0DFDF4A64B0E2C61959E8F84BCBADE401308CB1A9537AD58668E7ADDC1520AC",
@@ -91,6 +90,14 @@ FROZEN_HASHES = {
     "reports/data_validation/final_weather_robustness.json": "5AB1D5CBAB97E9728D971760AE2EAC49D31548E60A84207FE33D8E6ED153B502",
     "reports/data_validation/stage1_weather_replication.json": "E5D607501AADCD0B3CAD267CB8AD4B0D50FF9D8B55B00C6194370D76B106CA69",
     "reports/data_validation/stage1_strict_reproduction.json": "AA0DD3A7A243C62F117DC379822482BE6A452DAB7240BF57965CBACC31CDB46E",
+}
+# Historical provenance, not a runtime input. The Stage-1 exploratory notebook is
+# no longer carried in the repository and is never read by this script; its
+# identity is recorded so that the published metadata still names the artifact the
+# Stage-1 benchmark originated from. FROZEN_HASHES above is verified against files
+# on disk; the entry below is metadata only.
+HISTORICAL_PROVENANCE_HASHES = {
+    "NYC_Taxi_Extreme_Weather_FINAL_clean_Avishay_Ofir (1).ipynb": "E2C15C117BAF4496773736A3256FB1779E87FF2FA472F924142F8617A1C66E67",
 }
 STAGE1_EXPECTED = {
     "extreme_rain": {"beta": 0.0793, "p": 0.0028, "ci_low": 0.0274, "ci_high": 0.1313},
@@ -1246,7 +1253,7 @@ def run_analysis(project_root: Path, output_dir: Path | None = None) -> dict[str
     analysis_metadata = {
         "implementation_version": IMPLEMENTATION_VERSION,
         "analysis_role_hierarchy": ["confirmatory", "prespecified_secondary", "robustness", "exploratory"],
-        "input_hashes": frozen_hashes,
+        "input_hashes": {**frozen_hashes, **HISTORICAL_PROVENANCE_HASHES},
         "formulas": {"primary": PRIMARY_FORMULA, "continuous": CONTINUOUS_FORMULA, "stage1": STAGE1_FORMULA},
         "covariance": {"type": "HAC", "primary_maxlags": 7, "kernel": "bartlett", "use_correction": True, "use_t": True},
         "multiple_testing_families": {"primary": 5, "unadjusted_mann_whitney": 5, "continuous": 4, "behavior": 20, "weekend_interactions": 5},

@@ -7,7 +7,6 @@ fits models, or calculates inferential p-values.
 from __future__ import annotations
 
 import argparse
-import json
 import math
 import sys
 from pathlib import Path
@@ -42,6 +41,15 @@ from characterize_shortlisted_weather_stations import (  # noqa: E402
 
 VERSION = "1.0.0"
 ANALYSIS_START = pd.Timestamp("2024-01-01")
+# Historical Stage-1 provenance. The Stage-1 exploratory notebook identified below
+# is not part of the reproducible workflow and is not read at run time; its weather
+# definitions are recomputed from raw Central Park observations in
+# stage1_replication(). These constants record which historical artifact those
+# definitions were transcribed from.
+STAGE1_SOURCE_NOTEBOOK = "NYC_Taxi_Extreme_Weather_FINAL_clean_Avishay_Ofir (1).ipynb"
+STAGE1_SOURCE_NOTEBOOK_SHA256 = "e2c15c117baf4496773736a3256fb1779e87ff2fa472f924142f8617a1c66e67"
+STAGE1_THRESHOLD_CODE_CELL_INDEX = 10
+STAGE1_INDICATOR_CODE_CELL_INDEX = 11
 EXPECTED_STAGE1_COUNTS = {
     "extreme_rain": 9,
     "extreme_wind": 13,
@@ -512,21 +520,14 @@ def assert_stage1_counts(observed: dict[str, int]) -> None:
 
 
 def stage1_replication(project_root: Path) -> dict[str, Any]:
-    notebook_path = project_root / "archive" / "stage1_exploratory_notebook.ipynb"
-    notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
-    source_cells = {
-        index: "".join(cell.get("source", []))
-        for index, cell in enumerate(notebook["cells"])
-        if cell.get("cell_type") == "code"
-    }
-    threshold_cell = next(
-        index for index, source in source_cells.items()
-        if 'rain_thr = q(baseline.loc[baseline["prcp_mm"] > 0, "prcp_mm"], 0.95)' in source
-    )
-    indicator_cell = next(
-        index for index, source in source_cells.items()
-        if 'wx["extreme_hot"]' in source and 'wx["snow_day"]' in source
-    )
+    """Recompute the historical Stage-1 weather definitions for comparison only.
+
+    Stage-1 defined its exposures from the single Central Park GHCN-Daily station:
+    2015-2023 quantiles of positive precipitation (0.95), wind (0.95) and maximum
+    temperature (0.95), the 0.05 quantile of minimum temperature, and any positive
+    snowfall. Those rules are re-derived here directly from the raw Central Park
+    file, so the result is a live recomputation rather than a transcribed answer.
+    """
     raw_path = project_root / "data/raw/weather/USW00094728.csv"
     raw = pd.read_csv(
         raw_path,
@@ -572,10 +573,10 @@ def stage1_replication(project_root: Path) -> dict[str, Any]:
     assert_stage1_counts(observed_counts)
     return {
         "role": "comparison_only",
-        "source_notebook": notebook_path.name,
-        "source_notebook_sha256": sha256_file(notebook_path),
-        "threshold_code_cell_index": threshold_cell,
-        "indicator_code_cell_index": indicator_cell,
+        "source_notebook": STAGE1_SOURCE_NOTEBOOK,
+        "source_notebook_sha256": STAGE1_SOURCE_NOTEBOOK_SHA256,
+        "threshold_code_cell_index": STAGE1_THRESHOLD_CODE_CELL_INDEX,
+        "indicator_code_cell_index": STAGE1_INDICATOR_CODE_CELL_INDEX,
         "historical_period": {"start": "2015-01-01", "end": "2023-12-31"},
         "quantile_implementation": "pandas.Series.quantile default linear interpolation",
         "definitions": events,
