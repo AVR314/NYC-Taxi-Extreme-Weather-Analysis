@@ -219,18 +219,3 @@ reported associations describe how taxi activity differs on extreme-weather days
 after calendar adjustment; they do not establish causal effects of weather on
 travel behavior.
 
-## Reproducibility verification
-
-| Anchor | Value |
-|---|---|
-| Inferential sample | 366 NYC city-days |
-| Validated completed trips | 41,169,660 |
-| Statistical output manifest SHA-256 | `6834474CE9E17294F91198A7D55061D98CF16DF01218B4D77B15A94FD286CD6A` |
-| Paper figure manifest SHA-256 | `B4965DCBD98E18205301133B6138BC22684532387D3A358146F01CD6A8B0F07D` |
-| Test baseline | 107 passed, 0 failed, 0 skipped |
-
-A reproduction run is correct when
-`reports/statistical_analysis/output_manifest.json` matches the value above; that
-manifest records the hash and size of every other statistical output. Checksums
-for the processed datasets and frozen specifications are in
-[docs/frozen_checksums.md](docs/frozen_checksums.md).
